@@ -6,6 +6,7 @@ import { HerramientasAgentes } from '@/lib/herramientas-agentes'
 import { NavFlotante } from '@/components/home/nav-flotante'
 import { AvisoMuseo } from '@/components/ui/aviso-museo'
 import { Topbar } from '@/components/home/topbar'
+import { FondoMarino } from '@/components/ui/fondo-marino'
 import { DevMode } from '@/dev/dev-mode'
 
 // [2026-12-01, auditoría de rendimiento pedida por Samuel] CADA PÁGINA EN SU
@@ -182,6 +183,10 @@ function App() {
       {/* [2026-12-02] Herramientas WebMCP para agentes de IA (no pinta nada).
           Ver lib/herramientas-agentes.tsx. */}
       <HerramientasAgentes />
+      {/* [2026-11-25, Sr. Fernando] El agua con burbujas detrás de todas las
+          páginas públicas (menos museo, Food & Bar, Fiesta on Deck y el
+          funnel). Ver components/ui/fondo-marino.tsx y styles/marino.css. */}
+      <FondoMarino />
       {/* Fuera de <Routes>: en flujo normal (no fixed, a diferencia de
           NavFlotante), así queda ANTES del hero de cada página con su propio
           fondo blanco — nunca dentro de la caja del hero. */}
