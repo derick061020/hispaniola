@@ -5,6 +5,7 @@ import { medirVideo } from '@/lib/medir-video'
 import { useDevFlag } from '@/dev/use-dev-flag'
 import { useOrigenExpansion } from '@/lib/use-expansion-flip'
 import { t } from '@/lib/i18n'
+import { tituloVideo } from '@/data/fotos-seo'
 
 // Video que acompaña el scroll de la ficha (correcciones v2, plan 01 §11 —
 // slide 10: «esto que vaya bajando según el cliente hace scroll»).
@@ -114,7 +115,9 @@ export function VideoAcompanante({
               setExpandido(true)
               medirVideo(src, 'abierto')
             }}
-            aria-label={`Ver el video de ${etiqueta} en grande`}
+            // [2026-11-27, Guía SEO de fotografías] Estaba en español fijo; ahora es el título del vídeo.
+            aria-label={tituloVideo(src, `Watch the video of ${etiqueta}`)}
+            title={tituloVideo(src, etiqueta)}
             className="absolute inset-0 grid place-items-center bg-navy/0 transition-colors group-hover:bg-navy/35"
           >
             <Maximize2

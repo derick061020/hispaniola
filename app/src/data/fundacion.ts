@@ -204,7 +204,7 @@ export const FUNDACION = traducible({
       'Creating the ecological conditions needed for the restoration and growth of coral reefs, through environmental monitoring and protection.',
     fotos: [
       {
-        src: 'galeria-snorkel-lovers-4-v2',
+        src: 'coral-quest-artificial-reef-tropical-fish',
         alt: 'Artificial reef blocks on the seabed, surrounded by fish',
       },
       {

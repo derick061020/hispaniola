@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { Header } from '@/components/home/header'
 import { CHIPS_FOD, FIESTAS_ON_DECK, SLUGS_FOD, type FiestaOnDeck } from '@/data/fiesta-on-deck'
 import { t } from '@/lib/i18n'
+import { tituloVideo } from '@/data/fotos-seo'
 
 // Hero de Fiesta on Deck (2026-11-24). Lo que se conserva de la referencia de
 // Marketing: el manuscrito encima, «FIESTA» lleno + «ON DECK» hueco + la
@@ -95,6 +96,8 @@ export function HeroFod({ fiesta }: { fiesta: FiestaOnDeck }) {
               autoPlay
               preload="metadata"
               aria-hidden="true"
+              // [2026-11-27, Guía SEO de fotografías] Va mudo y de adorno (aria-hidden), pero lleva título.
+              title={tituloVideo(fiesta.heroVideo, fiesta.nombre)}
             >
               <source src={fiesta.heroVideo} type="video/mp4" />
             </video>

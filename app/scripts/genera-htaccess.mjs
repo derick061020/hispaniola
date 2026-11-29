@@ -50,6 +50,18 @@ for (const r of vercel.redirects) {
   lineas.push(`RewriteRule "^${origen}/?$" "${r.destination}" [${flags}]`)
 }
 
+// [2026-11-27, Guía SEO de fotografías del Sr. Fernando] Las fotos de las
+// fichas y los eventos pasaron a nombres descriptivos. La guía pide «evitar
+// cambiar URLs existentes sin gestionar redirecciones»: cada ruta vieja (la
+// que Google ya tiene indexada, o la que haya en un correo o en Odoo) va con
+// 301 a la nueva. La lista la escribe quien renombra, en fotos-renombradas.json.
+const fotos = JSON.parse(readFileSync(join(raiz, 'scripts', 'fotos-renombradas.json'), 'utf8'))
+lineas.push('', `# --- ${fotos.length} fotos renombradas (Guia SEO de fotografias, 27/11) ---`)
+for (const r of fotos) {
+  const origen = r.source.replace(/^\//, '').replace(/\./g, '\\.')
+  lineas.push(`RewriteRule "^${origen}$" "${r.destination}" [R=301,L]`)
+}
+
 lineas.push(
   '',
   '# --- SPA: toda ruta que no sea un fichero real la pinta React ---',
@@ -88,4 +100,6 @@ writeFileSync(join(raiz, 'dist', '.htaccess'), lineas.join('\n'))
 // viejo a quien caiga en una URL inexistente.
 copyFileSync(join(raiz, 'dist', 'index.html'), join(raiz, 'dist', '404.html'))
 
-console.log(`.htaccess + 404.html generados: ${vercel.redirects.length} redirecciones + SPA + cache`)
+console.log(
+  `.htaccess + 404.html generados: ${vercel.redirects.length} redirecciones + ${fotos.length} fotos renombradas + SPA + cache`,
+)

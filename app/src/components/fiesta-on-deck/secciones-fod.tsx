@@ -19,6 +19,7 @@ import { formatoDinero } from '@/data/home'
 // (las barras salen de barrasFod: la carta de cócteles cambia por temático)
 import { TarjetasBarraFod } from '@/components/fiesta-on-deck/tarjetas-barra-fod'
 import { t } from '@/lib/i18n'
+import { atributosFoto, tituloVideo } from '@/data/fotos-seo'
 
 // Las secciones de las landings de Fiesta on Deck (2026-11-24). Mismo orden
 // que las referencias de Marketing; cada una conserva su titular, su copy y
@@ -156,7 +157,7 @@ export function SonidoFod({ fiesta }: { fiesta: FiestaOnDeck }) {
         <div>
           <img
             src={`/fotos/fiesta-on-deck/${s.foto.foto}.webp`}
-            alt={s.foto.alt}
+            {...atributosFoto(`fiesta-on-deck/${s.foto.foto}`, s.foto.alt)}
             loading="lazy"
             className="fod-marco aspect-[4/5] w-full rotate-2 object-cover"
           />
@@ -230,7 +231,7 @@ export function ComidaFod({ fiesta }: { fiesta: FiestaOnDeck }) {
         <figure className="relative">
           <img
             src={`/fotos/fiesta-on-deck/${c.foto.foto}.webp`}
-            alt={c.foto.alt}
+            {...atributosFoto(`fiesta-on-deck/${c.foto.foto}`, c.foto.alt)}
             loading="lazy"
             className="h-full min-h-72 w-full object-cover"
           />
@@ -251,8 +252,9 @@ export function ComidaFod({ fiesta }: { fiesta: FiestaOnDeck }) {
           </ol>
           <div className="mt-6 flex items-center gap-4">
             <img
-              src="/fotos/fiesta-on-deck/03-comida.webp"
-              alt={t('Food served on a real Hispaniola charter')}
+              src="/fotos/fiesta-on-deck/fries-shrimp-skewers-wings-party-boat.webp"
+              // [2026-11-27, Guía SEO de fotografías] alt y title del registro (data/fotos-seo.ts).
+              {...atributosFoto('fiesta-on-deck/fries-shrimp-skewers-wings-party-boat')}
               loading="lazy"
               className="size-16 shrink-0 border-2 border-fod-acento object-cover"
             />
@@ -438,7 +440,7 @@ export function GaleriaFod({ fiesta }: { fiesta: FiestaOnDeck }) {
           >
             <img
               src={`/fotos/fiesta-on-deck/${f.foto}.webp`}
-              alt={f.alt}
+              {...atributosFoto(`fiesta-on-deck/${f.foto}`, f.alt)}
               loading="lazy"
               className="size-full object-cover transition-transform duration-500 hover:scale-105"
             />
@@ -466,6 +468,9 @@ export function DiaRealFod({ fiesta }: { fiesta: FiestaOnDeck }) {
           className="fod-marco mx-auto aspect-[9/16] w-64 -rotate-2 bg-fod-panel object-cover md:w-full"
           src={d.video}
           poster={d.cartel}
+          // [2026-11-27, Guía SEO de fotografías] Título y nombre accesible del vídeo.
+          title={tituloVideo(d.video, d.fecha)}
+          aria-label={tituloVideo(d.video, d.fecha)}
           controls
           playsInline
           preload="none"

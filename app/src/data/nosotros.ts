@@ -505,7 +505,7 @@ export const INTRO_NOSOTROS = traducible({
     "Unlike many tour operators, we don't rely on third-party boats. Every vessel in our fleet is our own, professionally maintained by our in-house team and continuously upgraded to meet the highest standards.",
     "Below, you'll find detailed specifications, onboard features, and technical fact sheets for each vessel, so you know exactly what to expect before you step aboard.",
   ],
-  foto: 'galeria-charter-privado-4',
+  foto: 'private-catamaran-charter-palm-beach-punta-cana',
   fotoAlt: 'Catamaran anchored off a palm-lined beach',
 })
 
@@ -541,7 +541,7 @@ export const EXPERIENCIA_ABORDO: ParadaExperiencia[] = traducible([
     titulo: 'Snorkeling at the coral nursery',
     texto:
       'Our first stop is a coral nursery where the Bávaro Reefs Foundation restores the marine habitat. You’ll swim surrounded by colorful fish in crystal-clear water.',
-    foto: 'galeria-semi-privado-4-v2',
+    foto: 'caribbean-escape-guided-snorkeling-bavaro',
     fotoAlt: 'Snorkeling among tropical fish at the coral nursery',
     chip: 'Reef restoration · Bávaro Reefs Foundation',
   },

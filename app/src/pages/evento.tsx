@@ -21,6 +21,7 @@ import { EVENTOS } from '@/data/eventos'
 import { Meta } from '@/components/seo/meta'
 import { useDevFlag } from '@/dev/use-dev-flag'
 import { t } from '@/lib/i18n'
+import { atributosFoto } from '@/data/fotos-seo'
 
 // Landings de eventos v2 (PLAN-EVENTOS.md) — UNA plantilla data-driven
 // para las 3 landings con destino propio (party-boat, bodas, empresas),
@@ -268,7 +269,7 @@ export function EventoPage() {
                   <div className="grid gap-4 lg:grid-cols-[1.1fr_1fr] lg:items-center lg:gap-6">
                     <img
                       src={`/fotos/${evento.barcoInsignia.foto}.webp`}
-                      alt={evento.barcoInsignia.fotoAlt}
+                      {...atributosFoto(evento.barcoInsignia.foto, evento.barcoInsignia.fotoAlt)}
                       loading="lazy"
                       className="h-56 w-full rounded-card object-cover lg:h-72"
                     />

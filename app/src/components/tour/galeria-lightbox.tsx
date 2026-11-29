@@ -4,6 +4,7 @@ import * as CompactButton from '@/components/alignui/compact-button'
 import * as Modal from '@/components/alignui/modal'
 import { useExpansionFlip, type RectOrigen } from '@/lib/use-expansion-flip'
 import { t } from '@/lib/i18n'
+import { seoFoto, tituloVideo } from '@/data/fotos-seo'
 
 // Lightbox de la galería de la ficha (wireframe A1: "Ver 33 fotos →").
 //
@@ -183,18 +184,38 @@ export function GaleriaLightbox({
                 controlsList="nodownload"
                 playsInline
                 preload="none"
-                aria-label={`${etiqueta}, video`}
+                aria-label={tituloVideo(video.src, `${etiqueta}, video`)}
+                title={tituloVideo(video.src, etiqueta)}
                 onClick={(e) => e.stopPropagation()}
                 className="max-h-full max-w-full rounded-card object-contain"
               />
             ) : (
-              <img
-                ref={refExpansion}
-                src={`/fotos/${fotos[indice - desfase]}.webp`}
-                alt={alts?.[indice - desfase] ?? `${etiqueta}, ${t('photo')} ${indice + 1 - desfase} ${t('of')} ${fotos.length}`}
-                onClick={(e) => e.stopPropagation()}
-                className="max-h-full max-w-full rounded-card object-contain"
-              />
+              // [2026-11-27, Guía SEO de fotografías] alt y title del registro
+              // (data/fotos-seo.ts) y, si la foto tiene caption, se ENSEÑA debajo:
+              // la guía pide la descripción «visible cuando aporte valor».
+              // `alts` (el que pasa quien abre) sigue mandando sobre el registro.
+              <figure className="flex max-h-full min-h-0 max-w-full flex-col items-center gap-2">
+                <img
+                  ref={refExpansion}
+                  src={`/fotos/${fotos[indice - desfase]}.webp`}
+                  alt={
+                    alts?.[indice - desfase] ??
+                    seoFoto(fotos[indice - desfase])?.alt ??
+                    `${etiqueta}, ${t('photo')} ${indice + 1 - desfase} ${t('of')} ${fotos.length}`
+                  }
+                  title={seoFoto(fotos[indice - desfase])?.title}
+                  onClick={(e) => e.stopPropagation()}
+                  className="min-h-0 max-w-full flex-1 rounded-card object-contain"
+                />
+                {seoFoto(fotos[indice - desfase])?.caption ? (
+                  <figcaption
+                    onClick={(e) => e.stopPropagation()}
+                    className="max-w-2xl px-2 text-center text-sm text-white/80"
+                  >
+                    {seoFoto(fotos[indice - desfase])?.caption}
+                  </figcaption>
+                ) : null}
+              </figure>
             )}
           </div>
 

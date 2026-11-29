@@ -81,7 +81,31 @@ const [TOURS] = await datos('home.ts', ['TOURS'])
 const [EVENTOS] = await datos('eventos.ts', ['EVENTOS_ORDEN'])
 const [ARTICULOS] = await datos('blog.ts', ['ARTICULOS'])
 // [2026-11-24] Las dos landings de Fiesta on Deck (/events/fiesta-on-deck-*).
-const [SLUGS_FOD] = await datos('fiesta-on-deck.ts', ['SLUGS_FOD'])
+const [SLUGS_FOD, FIESTAS_ON_DECK] = await datos('fiesta-on-deck.ts', ['SLUGS_FOD', 'FIESTAS_ON_DECK'])
+// [2026-11-27, Guía SEO de fotografías] Sitemap de IMÁGENES: cada ficha y cada
+// evento declaran sus fotos (<image:image>), para que Google las asocie a su
+// página aunque la galería se pinte con JS. Solo `image:loc`: Google retiró en
+// 2022 los campos caption/title del sitemap; el texto vive en el alt del <img>.
+const [FICHAS] = await datos('tours.ts', ['FICHAS'])
+const fotosDe = {}
+const anota = (ruta, nombres) => {
+  const lista = (fotosDe[ruta] ??= [])
+  for (const n of nombres) if (n && !lista.includes(n)) lista.push(n)
+}
+for (const t of TOURS) {
+  const ficha = FICHAS[t.slug]
+  anota(`/tours/${t.slug}`, [t.foto, ...(ficha?.galeriaCompleta ?? [])])
+}
+for (const e of EVENTOS) {
+  anota(`/events/${e.slug}`, [e.foto, ...(e.galeria ?? []), ...(e.fotosMenu ?? []), ...(e.formatos ?? []).map((f) => f.foto)])
+}
+for (const slug of SLUGS_FOD) {
+  const f = FIESTAS_ON_DECK[slug]
+  anota(
+    `/events/${slug}`,
+    [f.sonido.foto.foto, f.comida.foto.foto, ...f.galeria.fotos.map((x) => x.foto)].map((n) => `fiesta-on-deck/${n}`),
+  )
+}
 
 const urls = [
   ...FIJAS.map(([ruta, prioridad, frecuencia]) => ({ ruta, prioridad, frecuencia })),
@@ -108,7 +132,9 @@ const cuerpo = urls
     <loc>${DOMINIO}${u.ruta}</loc>
     <lastmod>${hoy}</lastmod>
     <changefreq>${u.frecuencia}</changefreq>
-    <priority>${u.prioridad.toFixed(1)}</priority>
+    <priority>${u.prioridad.toFixed(1)}</priority>${(fotosDe[u.ruta] ?? [])
+      .map((n) => `\n    <image:image><image:loc>${DOMINIO}/fotos/${n}.webp</image:loc></image:image>`)
+      .join('')}
   </url>`,
   )
   .join('\n')
@@ -119,7 +145,7 @@ const xml = `<?xml version="1.0" encoding="UTF-8"?>
   Se rehace en cada \`npm run build\` desde las rutas y los datos reales.
   Lo que NO entra y por que, en la cabecera de ese script.
 -->
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 ${cuerpo}
 </urlset>
 `

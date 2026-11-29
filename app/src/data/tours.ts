@@ -578,28 +578,28 @@ export const FICHAS: Record<string, FichaTour> = traducible({
     // producto se anuncia como semi-privado —«no more than 35% of the
     // catamaran's capacity», «Limited Participants», «plenty of personal
     // space»— y tres de las cinco lo contradicen o lo despistan:
-    //   · `tour-escape-14` y `tour-escape-15` enseñan un barco LLENO de gente.
+    //   · `santa-maria-catamaran-group-punta-cana` y `catamaran-guests-anchored-beach-bavaro` enseñan un barco LLENO de gente.
     //     La 14 es además del «SANTA MARIA», que es un barco del charter.
-    //   · `tour-escape-16` está tomada en una LANCHA, no en el catamarán.
+    //   · `guests-tasting-seafood-boat-punta-cana` está tomada en una LANCHA, no en el catamarán.
     // Se publican porque el cliente las manda para esta ficha, y el último
     // lugar limita el daño. Si alguna sobra, son esas tres.
     galeriaCompleta: [
-      'tour-escape-5',
-      'tour-escape-1',
-      'tour-escape-11',
-      'tour-escape-10',
-      'tour-escape-7',
-      'tour-escape-3',
-      'tour-escape-8',
-      'tour-escape-9',
-      'tour-escape-2',
-      'tour-escape-4',
-      'tour-escape-6',
-      'tour-escape-12',
-      'tour-escape-13',
-      'tour-escape-14',
-      'tour-escape-15',
-      'tour-escape-16',
+      'guided-snorkeling-coral-reef-bavaro',
+      'couple-coconuts-beach-punta-cana',
+      'snorkelers-coral-reef-bavaro',
+      'tropical-fish-coral-reef-bavaro',
+      'angelfish-coral-nursery-snorkeling-bavaro',
+      'natural-pools-bavaro-punta-cana',
+      'floating-kitchen-seafood-lunch-punta-cana',
+      'couple-catamaran-cruise-punta-cana',
+      'seafood-lunch-aboard-catamaran-punta-cana',
+      'guests-coral-nursery-tanks-punta-cana',
+      'sea-turtle-punta-cana-protected-waters',
+      'small-group-catamaran-punta-cana',
+      'sailing-catamaran-palm-beach-punta-cana',
+      'santa-maria-catamaran-group-punta-cana',
+      'catamaran-guests-anchored-beach-bavaro',
+      'guests-tasting-seafood-boat-punta-cana',
     ],
     // [2026-11-19, Sr. Fernando] Los 5 reels de arriba. Reparto en data/reels-producto.ts.
     reels: REELS_PRODUCTO.caribbeanEscape,
@@ -855,18 +855,18 @@ export const FICHAS: Record<string, FichaTour> = traducible({
     // vivas en las páginas que también las usaban.
     // El orden es EDITORIAL: las primeras son las que se ven sin abrir el visor.
     galeriaCompleta: [
-      'tour-coral-9',
-      'tour-coral-5',
-      'tour-coral-7',
-      'tour-coral-10',
-      'tour-coral-8',
-      'tour-coral-1',
-      'tour-coral-3',
-      'tour-coral-6',
-      'tour-coral-12',
-      'tour-coral-4',
-      'tour-coral-11',
-      'tour-coral-2',
+      'coral-nursery-snorkeling-bavaro',
+      'artificial-reef-tropical-fish-punta-cana',
+      'kids-guided-snorkeling-punta-cana',
+      'snorkeler-coral-reef-wall-bavaro',
+      'sea-turtles-shallow-water-punta-cana',
+      'marine-conservation-education-punta-cana',
+      'guide-showing-coral-family-catamaran',
+      'kid-catamaran-ladder-snorkeling-punta-cana',
+      'coral-nursery-tanks-visitors-punta-cana',
+      'family-catamaran-excursion-punta-cana',
+      'coral-restoration-exhibit-punta-cana',
+      'kids-coral-reef-restoration-punta-cana',
     ],
     // [2026-11-19, Sr. Fernando] Los 5 reels de arriba. Reparto en data/reels-producto.ts.
     reels: REELS_PRODUCTO.coralQuest,
@@ -1389,7 +1389,7 @@ export const FICHAS: Record<string, FichaTour> = traducible({
     // Van en 4ª y 8ª posición y no al final, porque el final de esta lista es lo
     // que solo se ve abriendo el visor y las dos son de las mejores del grupo:
     // la mesa montada a bordo y el grupo en la proa.
-    // ⚠️ `tour-charter-11` es BYTE A BYTE la misma imagen que `ev-weddings-6`
+    // ⚠️ `large-group-natural-pool-punta-cana` es BYTE A BYTE la misma imagen que `large-group-natural-pool-catamarans-bavaro`
     // (mismo md5; el cliente puso `_MG_9277.jpg` en las carpetas de bodas y de
     // charter a la vez). Sale, por tanto, en /events/weddings y aquí. Tiene
     // sentido —una boda a bordo de un charter privado es las dos cosas— pero
@@ -1397,33 +1397,33 @@ export const FICHAS: Record<string, FichaTour> = traducible({
     // [2026-09-01, 3ª entrega] 12 → 18: entran las 6 de `PRIVATE CHARTER/AGREGAR`.
     // Las seis son de GRUPO, que es exactamente lo que vende esta ficha («the
     // whole catamaran for your group»), así que aquí no hay la tensión que sí
-    // tienen las de Caribbean Escape. `tour-charter-13` (la proa bajo el
+    // tienen las de Caribbean Escape. `friends-private-catamaran-rainbow-punta-cana` (la proa bajo el
     // arcoíris) abre el bloque nuevo: es la mejor foto de toda la entrega.
-    // ⚠️ `tour-charter-18` es BYTE A BYTE la misma imagen que `tour-escape-13`
+    // ⚠️ `sailing-catamaran-palm-beach-punta-cana` es BYTE A BYTE la misma imagen que `sailing-catamaran-palm-beach-punta-cana`
     // (md5 abb59445): el cliente puso `_DSC0082.jpg` en las dos carpetas, así
-    // que sale en los dos tours. Es el segundo caso —`tour-charter-11` ya era
-    // idéntica a `ev-weddings-6`— y queda anotado por si molesta verla repetida.
-    // ⚠️ `tour-charter-17` es de una boda a bordo (hay novia con vestido). Cabe
+    // que sale en los dos tours. Es el segundo caso —`large-group-natural-pool-punta-cana` ya era
+    // idéntica a `large-group-natural-pool-catamarans-bavaro`— y queda anotado por si molesta verla repetida.
+    // ⚠️ `bride-guests-private-catamaran-punta-cana` es de una boda a bordo (hay novia con vestido). Cabe
     // en un charter privado, pero si se quiere separar bodas de charter, es esa.
     galeriaCompleta: [
-      'tour-charter-8',
-      'tour-charter-6',
-      'tour-charter-5',
-      'tour-charter-12',
-      'tour-charter-1',
-      'tour-charter-2',
-      'tour-charter-3',
-      'tour-charter-11',
-      'tour-charter-9',
-      'tour-charter-4',
-      'tour-charter-7',
-      'tour-charter-10',
-      'tour-charter-13',
-      'tour-charter-14',
-      'tour-charter-15',
-      'tour-charter-16',
-      'tour-charter-17',
-      'tour-charter-18',
+      'customized-private-boat-celebration-punta-cana',
+      'private-catamaran-cruise-bavaro-coast',
+      'friends-coconuts-beach-private-boat-punta-cana',
+      'guests-natural-pool-private-catamarans-bavaro',
+      'private-catamaran-waterslide-punta-cana',
+      'friends-lunch-private-catamaran-punta-cana',
+      'crew-serving-lobster-private-catamaran',
+      'large-group-natural-pool-punta-cana',
+      'group-party-hats-private-catamaran-punta-cana',
+      'natural-pools-bavaro-punta-cana',
+      'aerial-private-sailing-catamaran-punta-cana',
+      'sea-turtle-punta-cana-protected-waters',
+      'friends-private-catamaran-rainbow-punta-cana',
+      'group-coconuts-beach-punta-cana',
+      'decorated-private-catamaran-palm-beach',
+      'private-catamaran-charter-punta-cana',
+      'bride-guests-private-catamaran-punta-cana',
+      'sailing-catamaran-palm-beach-punta-cana',
     ],
     // [2026-11-17, MARKETING WEB / Sr. Fernando] El montaje de los botes
     // privados reemplaza al placeholder `/video/hero.mp4`. Es el mismo clip que

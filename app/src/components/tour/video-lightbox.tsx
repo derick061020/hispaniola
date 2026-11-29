@@ -5,6 +5,7 @@ import * as Modal from '@/components/alignui/modal'
 import { useExpansionFlip, type RectOrigen } from '@/lib/use-expansion-flip'
 import { t } from '@/lib/i18n'
 import { medirProgreso } from '@/lib/medir-video'
+import { tituloVideo } from '@/data/fotos-seo'
 
 // Reproductor a pantalla completa del video del mosaico (Samuel, 2026-07-22:
 // «el video del grid, que al darle click se abra y se reproduzca»).
@@ -124,6 +125,9 @@ export function VideoLightbox({
             }}
             src={src}
             poster={poster}
+            // [2026-11-27, Guía SEO de fotografías] Título y nombre accesible del vídeo.
+            title={tituloVideo(src, etiqueta)}
+            aria-label={tituloVideo(src, etiqueta)}
             controls
             playsInline
             preload="metadata"
@@ -159,7 +163,6 @@ export function VideoLightbox({
                 v.style.aspectRatio = `${v.videoWidth} / ${v.videoHeight}`
               }
             }}
-            aria-label={`Video de ${etiqueta}`}
             onClick={(e) => e.stopPropagation()}
             // `object-cover` (no `contain`): la caja ya tiene la proporción
             // del encuadre de la celda, así que el fotograma la RELLENA

@@ -89,13 +89,13 @@ export const COMIDA_Y_BAR = traducible({
     // party boat y bodas son las mismas con otro nombre) + las dos de la
     // cocina flotante. Las 5 primeras forman el mosaico; todas van al visor.
     fotos: [
-      { id: 'ev-corporate-menu-1', alt: 'Grilled lobster, fish steak and calamari on a plate' },
+      { id: 'grilled-lobster-fish-octopus-platter-catamaran', alt: 'Grilled lobster, fish steak and calamari on a plate' },
       { id: 'cocina-flotante', alt: 'Our chefs with freshly grilled plates in the floating kitchen' },
-      { id: 'ev-corporate-menu-11', alt: 'A tray of grilled lobster' },
-      { id: 'ev-corporate-menu-16', alt: 'Grilled lobster and chicken skewers' },
+      { id: 'grilled-lobster-tray-onboard-catering', alt: 'A tray of grilled lobster' },
+      { id: 'grilled-lobster-mixed-skewers-plate', alt: 'Grilled lobster and chicken skewers' },
       { id: 'cocina-flotante-plataforma', alt: 'The floating kitchen platform anchored at the natural pool' },
-      { id: 'ev-corporate-menu-4', alt: 'Grilled lobster tails with skewers' },
-      { id: 'ev-corporate-menu-3', alt: 'Grilled lobster with calamari and fish' },
+      { id: 'grilled-lobster-chicken-skewers-catamaran', alt: 'Grilled lobster tails with skewers' },
+      { id: 'lobster-fish-calamari-plate-catamaran', alt: 'Grilled lobster with calamari and fish' },
     ] satisfies FotoComida[],
   },
   menus: {

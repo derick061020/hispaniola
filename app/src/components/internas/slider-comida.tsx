@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { t } from '@/lib/i18n'
+import { atributosFoto } from '@/data/fotos-seo'
 
 // Slider de fotos de comida (correcciones v2, plan 01 §10 — slide 7).
 //
@@ -75,8 +76,8 @@ export function SliderComida({
         <img
           key={f}
           src={`/fotos/${f}.webp`}
-          alt=""
-          aria-hidden="true"
+          // [2026-11-27, Guía SEO de fotografías] alt y title del registro (data/fotos-seo.ts).
+          {...atributosFoto(f)}
           loading="lazy"
           className={`absolute inset-0 size-full object-cover transition-opacity duration-700 motion-reduce:transition-none ${
             i === indice ? 'opacity-100' : 'opacity-0'

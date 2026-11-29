@@ -1,6 +1,7 @@
 import { TituloSeccion } from '@/components/tour/titulo-seccion'
 import { BLOQUE_FICHA } from '@/components/tour/bloque-ficha'
 import type { FichaEvento } from '@/data/eventos'
+import { atributosFoto } from '@/data/fotos-seo'
 
 // "Qué ofrecemos" de las landings de eventos (PLAN-EVENTOS.md) — 3 cards
 // de formato/incentivo. Mismo lenguaje visual que la ficha de tour (cards
@@ -29,7 +30,8 @@ export function QueOfrecemos({ evento }: { evento: FichaEvento }) {
             <div className="aspect-[4/3] overflow-hidden bg-papel-hueso">
               <img
                 src={`/fotos/${f.foto}.webp`}
-                alt={f.fotoAlt}
+                // [2026-11-27, Guía SEO de fotografías] alt y title del registro (data/fotos-seo.ts).
+                {...atributosFoto(f.foto, f.fotoAlt)}
                 loading="lazy"
                 className="size-full object-cover"
               />

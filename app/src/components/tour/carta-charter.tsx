@@ -6,6 +6,7 @@ import { estadoDeFranja, type SeleccionAddOns } from '@/lib/tarifas'
 import { useOrigenExpansion } from '@/lib/use-expansion-flip'
 import type { CartaCharter as CartaCharterDatos } from '@/data/tours'
 import { t } from '@/lib/i18n'
+import { atributosFoto } from '@/data/fotos-seo'
 
 // LA CARTA DEL CHARTER — «El menú a medida».
 //
@@ -95,8 +96,8 @@ function PlatoCarta({
     >
       <img
         src={`/fotos/${plato.foto}.webp`}
-        alt=""
-        aria-hidden="true"
+        // [2026-11-27, Guía SEO de fotografías] alt y title del registro (data/fotos-seo.ts).
+        {...atributosFoto(plato.foto ?? '')}
         loading="lazy"
         className="carta-foto size-full object-cover transition-transform duration-500 group-hover:scale-105"
       />

@@ -15,6 +15,7 @@ import type {
   PlatoMenu,
 } from '@/data/tours'
 import { t } from '@/lib/i18n'
+import { atributosFoto } from '@/data/fotos-seo'
 
 // «Tu menú, a tu elección» (wireframe A4) — el diferenciador estrella: fotos
 // reales de los platos, un activo que ningún competidor tiene. Solo en
@@ -85,8 +86,8 @@ function PlatoCard({ plato, piel = 'claro' }: { plato: PlatoMenu; piel?: 'claro'
       {plato.foto ? (
         <img
           src={`/fotos/${plato.foto}.webp`}
-          alt=""
-          aria-hidden="true"
+          // [2026-11-27, Guía SEO de fotografías] alt y title del registro (data/fotos-seo.ts).
+          {...atributosFoto(plato.foto)}
           loading="lazy"
           className="h-36 w-full rounded-lg object-cover"
         />

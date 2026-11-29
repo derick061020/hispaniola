@@ -32,8 +32,18 @@ const ICONO_COCINA: Record<string, ComponentType<{ className?: string }>> = {
 }
 
 // Versión ligera de cada foto (la de 720 px si existe). El visor carga el original.
+// [2026-11-27, Guía SEO de fotografías] Las `ev-corporate-menu-*` pasaron a
+// llamarse por lo que muestran; sus copias de 720 px (en /fotos/comida-bar)
+// conservan el nombre viejo, así que se emparejan aquí.
+const MINIATURA_720: Record<string, string> = {
+  'grilled-lobster-fish-octopus-platter-catamaran': 'ev-corporate-menu-1',
+  'lobster-fish-calamari-plate-catamaran': 'ev-corporate-menu-3',
+  'grilled-lobster-chicken-skewers-catamaran': 'ev-corporate-menu-4',
+  'grilled-lobster-tray-onboard-catering': 'ev-corporate-menu-11',
+  'grilled-lobster-mixed-skewers-plate': 'ev-corporate-menu-16',
+}
 const miniatura = (id: string) =>
-  id.startsWith('ev-corporate-menu') ? `/fotos/comida-bar/${id}-720.webp` : `/fotos/${id}.webp`
+  MINIATURA_720[id] ? `/fotos/comida-bar/${MINIATURA_720[id]}-720.webp` : `/fotos/${id}.webp`
 
 export function CocinaV3() {
   const sellos = FICHAS['private-charter'].menuCharter?.cocina ?? []

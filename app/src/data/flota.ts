@@ -95,7 +95,7 @@ export const FAMILIA_FLOTA = traducible({
   // ── Media del lado derecho ──────────────────────────────────────────────
   // El slide pone una foto grande con el badge de TripAdvisor flotando arriba
   // y una card más pequeña anidada abajo a la derecha («Nuestros huéspedes»).
-  foto: 'galeria-charter-privado-4',
+  foto: 'private-catamaran-charter-palm-beach-punta-cana',
   fotoAlt: 'Hispaniola catamaran anchored off a palm-lined beach',
   fotoAnidada: 'galeria-semi-privado-3',
   fotoAnidadaAlt: 'Guests enjoying a day on board with the crew',
@@ -247,7 +247,7 @@ export const MEDIA_FLOTA: Record<string, MediaBarco[]> = traducible(Object.fromE
         ['galeria-isla-saona-3', 'At anchor', 'The catamaran anchored over shallow turquoise water'],
       ],
       [
-        ['galeria-snorkel-lovers-4-v2', 'The snorkeling stop', 'Colorful fish over the reef at the snorkeling stop'],
+        ['coral-quest-artificial-reef-tropical-fish', 'The snorkeling stop', 'Colorful fish over the reef at the snorkeling stop'],
         ['galeria-semi-privado-2-v2', 'On board', 'Two guests sitting on the rail with their drinks'],
         ['galeria-isla-saona-7', 'Lunch on the beach', 'Long table with lunch served under the palm trees'],
       ],
@@ -257,7 +257,7 @@ export const MEDIA_FLOTA: Record<string, MediaBarco[]> = traducible(Object.fromE
         ['galeria-snorkel-lovers-9-v2', 'On deck', 'Guests getting their gear ready on the aft deck'],
       ],
       [
-        ['events-3', 'Floating bar', 'The floating bar with guests around it, standing in the water'],
+        ['floating-bar-guests-natural-pool', 'Floating bar', 'The floating bar with guests around it, standing in the water'],
         ['galeria-charter-privado-5', 'On board', 'Group toasting on the boat’s deck'],
         ['bar-flotante', 'Bar in the water', 'The floating bar during drinks service'],
       ],

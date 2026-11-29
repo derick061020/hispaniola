@@ -7,6 +7,7 @@ import { SliderComida } from '@/components/internas/slider-comida'
 import { VideoLightbox } from '@/components/tour/video-lightbox'
 import { useDevFlag } from '@/dev/use-dev-flag'
 import { t, tp } from '@/lib/i18n'
+import { atributosFoto, tituloVideo } from '@/data/fotos-seo'
 
 // Mosaico de fotos reales del tour/evento — vive DENTRO del contenido, no en
 // el hero (2026-07-17: la iteración que lo incrustó en el hero desalineaba el
@@ -218,7 +219,8 @@ export function GaleriaMosaico({
             // con las flechas, y desde cualquier foto se vuelve al video.
             setLightbox(0)
           }}
-          aria-label={`Watch the ${etiqueta} video`}
+          aria-label={tituloVideo(videoProducto!.src, `Watch the ${etiqueta} video`)}
+          title={tituloVideo(videoProducto!.src, etiqueta)}
           className={`group relative overflow-hidden bg-navy ${span}`}
         >
           {/* Bucle mudo = cartel animado. Los navegadores no autoreproducen
@@ -272,10 +274,14 @@ export function GaleriaMosaico({
         aria-label={tp('Open photo {n} of {total} in the gallery', { n: pieza.i + 1, total: fotos.length })}
         className={`group relative overflow-hidden bg-papel-hueso ${span}`}
       >
+        {/* [2026-11-27, Guía SEO de fotografías] La foto lleva ya su alt y su
+            title reales (data/fotos-seo.ts): Google lee el alt del <img>, y con
+            alt vacío las fotos de la galería no existían para él. El nombre
+            accesible del BOTÓN sigue siendo el aria-label de arriba, que manda
+            sobre el contenido, así que el lector de pantalla no lo lee dos veces. */}
         <img
           src={`/fotos/${fotos[pieza.i]}.webp`}
-          alt=""
-          aria-hidden="true"
+          {...atributosFoto(fotos[pieza.i])}
           loading="lazy"
           className="size-full object-cover transition-transform duration-300 group-hover:scale-105"
         />
@@ -326,7 +332,8 @@ export function GaleriaMosaico({
         setVideoAbierto({ src, poster: cartel?.poster ?? `/fotos/${fotos[0]}.webp`, apaisado })
         medirVideo(src, 'abierto')
       }}
-      aria-label={`Watch the video of ${etiqueta}`}
+      aria-label={tituloVideo(src, `Watch the video of ${etiqueta}`)}
+      title={tituloVideo(src, etiqueta)}
       className={`group relative overflow-hidden rounded-card-grande bg-papel-hueso ${clase}`}
     >
       {/* Bucle mudo = cartel animado. El poster es la foto de portada: el hueco

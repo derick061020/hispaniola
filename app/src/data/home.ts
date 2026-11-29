@@ -127,9 +127,9 @@ export const TOURS: Tour[] = traducible([
     descripcionCorta:
       // [2026-10-30] PDF HAA-LEG-002 §8: edad mínima 15, no «solo adultos».
       'An intimate Caribbean experience for guests aged 15 and over, featuring protected reef snorkeling, an exclusive underwater museum, a secluded beach, and chef-prepared cuisine from our floating kitchen.',
-    foto: 'galeria-semi-privado-4-v2',
+    foto: 'caribbean-escape-guided-snorkeling-bavaro',
     galeria: [
-      'galeria-semi-privado-4-v2',
+      'caribbean-escape-guided-snorkeling-bavaro',
       'galeria-semi-privado-1-v2',
       'galeria-semi-privado-2-v2',
       'galeria-semi-privado-3',
@@ -169,9 +169,9 @@ export const TOURS: Tour[] = traducible([
     // [v3] Copy APROBADO (WEBSITE - INICIO, pág. 2).
     descripcionCorta:
       'An all-ages experience where coral restoration, symbolic coral planting, an exclusive underwater museum, and protected reefs inspire unforgettable memories.',
-    foto: 'galeria-snorkel-lovers-4-v2',
+    foto: 'coral-quest-artificial-reef-tropical-fish',
     galeria: [
-      'galeria-snorkel-lovers-4-v2',
+      'coral-quest-artificial-reef-tropical-fish',
       'galeria-snorkel-lovers-1',
       'galeria-snorkel-lovers-2-v2',
       'galeria-snorkel-lovers-3',
@@ -208,9 +208,9 @@ export const TOURS: Tour[] = traducible([
     // [v3] Copy APROBADO (WEBSITE - INICIO, pág. 2).
     descripcionCorta:
       'Your boat. Your people. Private charters with catamarans for every group size, style, and budget.',
-    foto: 'galeria-charter-privado-4',
+    foto: 'private-catamaran-charter-palm-beach-punta-cana',
     galeria: [
-      'galeria-charter-privado-4',
+      'private-catamaran-charter-palm-beach-punta-cana',
       'galeria-charter-privado-1-v2',
       'galeria-charter-privado-2',
       'galeria-charter-privado-3',
