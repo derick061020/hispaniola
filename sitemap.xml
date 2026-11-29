@@ -4,280 +4,440 @@
   Se rehace en cada `npm run build` desde las rutas y los datos reales.
   Lo que NO entra y por que, en la cabecera de ese script.
 -->
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://hispaniolaaquaticadventures.com/</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://hispaniolaaquaticadventures.com/tours</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://hispaniolaaquaticadventures.com/events</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://hispaniolaaquaticadventures.com/tours-and-events</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://hispaniolaaquaticadventures.com/competitive-advantage</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://hispaniolaaquaticadventures.com/foundation</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://hispaniolaaquaticadventures.com/crew</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://hispaniolaaquaticadventures.com/facilities</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://hispaniolaaquaticadventures.com/fleet</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://hispaniolaaquaticadventures.com/food-and-bar</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://hispaniolaaquaticadventures.com/faq</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://hispaniolaaquaticadventures.com/guides</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://hispaniolaaquaticadventures.com/blog</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://hispaniolaaquaticadventures.com/contact</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://hispaniolaaquaticadventures.com/travel-agents</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://hispaniolaaquaticadventures.com/careers</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
     <loc>https://hispaniolaaquaticadventures.com/marine-park</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://hispaniolaaquaticadventures.com/underwater-museum</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://hispaniolaaquaticadventures.com/tours/caribbean-escape</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/caribbean-escape-guided-snorkeling-bavaro.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/guided-snorkeling-coral-reef-bavaro.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/couple-coconuts-beach-punta-cana.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/snorkelers-coral-reef-bavaro.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/tropical-fish-coral-reef-bavaro.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/angelfish-coral-nursery-snorkeling-bavaro.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/natural-pools-bavaro-punta-cana.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/floating-kitchen-seafood-lunch-punta-cana.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/couple-catamaran-cruise-punta-cana.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/seafood-lunch-aboard-catamaran-punta-cana.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/guests-coral-nursery-tanks-punta-cana.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/sea-turtle-punta-cana-protected-waters.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/small-group-catamaran-punta-cana.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/sailing-catamaran-palm-beach-punta-cana.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/santa-maria-catamaran-group-punta-cana.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/catamaran-guests-anchored-beach-bavaro.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/guests-tasting-seafood-boat-punta-cana.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://hispaniolaaquaticadventures.com/tours/coral-quest</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/coral-quest-artificial-reef-tropical-fish.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/coral-nursery-snorkeling-bavaro.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/artificial-reef-tropical-fish-punta-cana.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/kids-guided-snorkeling-punta-cana.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/snorkeler-coral-reef-wall-bavaro.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/sea-turtles-shallow-water-punta-cana.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/marine-conservation-education-punta-cana.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/guide-showing-coral-family-catamaran.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/kid-catamaran-ladder-snorkeling-punta-cana.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/coral-nursery-tanks-visitors-punta-cana.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/family-catamaran-excursion-punta-cana.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/coral-restoration-exhibit-punta-cana.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/kids-coral-reef-restoration-punta-cana.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://hispaniolaaquaticadventures.com/tours/private-charter</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/private-catamaran-charter-palm-beach-punta-cana.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/customized-private-boat-celebration-punta-cana.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/private-catamaran-cruise-bavaro-coast.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/friends-coconuts-beach-private-boat-punta-cana.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/guests-natural-pool-private-catamarans-bavaro.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/private-catamaran-waterslide-punta-cana.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/friends-lunch-private-catamaran-punta-cana.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/crew-serving-lobster-private-catamaran.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/large-group-natural-pool-punta-cana.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/group-party-hats-private-catamaran-punta-cana.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/natural-pools-bavaro-punta-cana.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/aerial-private-sailing-catamaran-punta-cana.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/sea-turtle-punta-cana-protected-waters.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/friends-private-catamaran-rainbow-punta-cana.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/group-coconuts-beach-punta-cana.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/decorated-private-catamaran-palm-beach.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/private-catamaran-charter-punta-cana.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/bride-guests-private-catamaran-punta-cana.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/sailing-catamaran-palm-beach-punta-cana.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://hispaniolaaquaticadventures.com/tours/saona-island</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/galeria-isla-saona-1.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/galeria-isla-saona-2.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/galeria-isla-saona-3.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/galeria-isla-saona-4.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/galeria-isla-saona-5.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/galeria-isla-saona-6.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/galeria-isla-saona-7.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/galeria-isla-saona-8.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/galeria-isla-saona-9.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/galeria-isla-saona-10.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/galeria-isla-saona-11.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://hispaniolaaquaticadventures.com/events/party-boat</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/party-boat-punta-cana.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/large-group-catamaran-party-punta-cana.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/group-snorkeling-party-boat-punta-cana.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/champagne-toast-private-party-catamaran.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/private-party-boat-experience-punta-cana.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/floating-bar-natural-pool-punta-cana.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/aerial-party-boat-reef-punta-cana.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/guests-dancing-caribbean-party-boat.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/guests-buffet-party-boat-punta-cana.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/crew-dancing-guests-party-boat-punta-cana.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/party-boat-deck-decorations-punta-cana.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/snorkelers-coral-reef-bavaro.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/sea-turtles-shallow-water-punta-cana.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/grilled-lobster-fish-octopus-platter-catamaran.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/seafood-platter-catamaran-deck-sea-view.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/lobster-fish-calamari-plate-catamaran.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/grilled-lobster-chicken-skewers-catamaran.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/onboard-buffet-guests-catamaran-punta-cana.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/canape-platter-onboard-buffet.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/sushi-rolls-canapes-catamaran-punta-cana.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/chef-ceviche-cups-onboard-buffet.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/lobster-skewers-plate-sea-view-catamaran.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/grilled-lobster-mixed-skewers-plate.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/guests-dancing-crew-party-boat-deck.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/floating-bar-guests-natural-pool.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/event-buffet-catamaran-deck-punta-cana.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://hispaniolaaquaticadventures.com/events/weddings</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/pre-wedding-boat-party-punta-cana.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/wedding-ceremony-private-catamaran-punta-cana.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/couple-heart-sand-beach-punta-cana.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/bride-bridesmaids-sashes-punta-cana.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/group-celebration-signs-beach-punta-cana.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/bride-groom-wedding-catamaran-punta-cana.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/group-party-hats-private-catamaran-punta-cana.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/large-group-bow-private-catamaran-punta-cana.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/wedding-guests-matching-shirts-beach-punta-cana.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/large-group-natural-pool-catamarans-bavaro.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/large-group-catamaran-dusk-punta-cana.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/crew-serving-lobster-private-catamaran.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/guests-drinks-natural-pool-punta-cana.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/couple-underwater-kiss-snorkeling-punta-cana.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/sea-turtles-shallow-water-punta-cana.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/grilled-lobster-fish-octopus-platter-catamaran.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/seafood-platter-catamaran-deck-sea-view.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/lobster-fish-calamari-plate-catamaran.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/grilled-lobster-chicken-skewers-catamaran.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/onboard-buffet-guests-catamaran-punta-cana.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/canape-platter-onboard-buffet.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/sushi-rolls-canapes-catamaran-punta-cana.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/chef-ceviche-cups-onboard-buffet.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/lobster-skewers-plate-sea-view-catamaran.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/grilled-lobster-mixed-skewers-plate.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/natural-pool-crowd-catamarans-punta-cana.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/couple-coconuts-beach-catamaran-punta-cana.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/group-toast-beach-signs-punta-cana.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://hispaniolaaquaticadventures.com/events/corporate</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/corporate-catamaran-event-punta-cana.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/corporate-incentive-trip-private-catamaran.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/large-corporate-boat-event-punta-cana.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/large-group-bow-catamaran-punta-cana.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/corporate-event-catering-private-catamaran.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/guests-buffet-plates-corporate-event.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/group-personalized-life-rings-event-punta-cana.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/team-building-boat-experience-punta-cana.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/sea-turtle-punta-cana-protected-waters.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/grilled-lobster-fish-octopus-platter-catamaran.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/seafood-platter-catamaran-deck-sea-view.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/lobster-fish-calamari-plate-catamaran.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/grilled-lobster-chicken-skewers-catamaran.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/onboard-buffet-guests-catamaran-punta-cana.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/canape-platter-onboard-buffet.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/sushi-rolls-canapes-catamaran-punta-cana.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/chef-ceviche-cups-onboard-buffet.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/fruit-skewers-onboard-catering.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/croquettes-onboard-catering-buffet.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/grilled-lobster-tray-onboard-catering.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/catering-buffet-line-guests-on-board.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/plate-lobster-sushi-onboard-buffet.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/serving-grilled-lobster-onboard-buffet.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/lobster-skewers-plate-sea-view-catamaran.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/grilled-lobster-mixed-skewers-plate.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/corporate-team-bow-private-catamaran.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/canape-buffet-event-catamaran-deck.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/ceviche-cups-canapes-event-buffet.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://hispaniolaaquaticadventures.com/events/fiesta-on-deck-afro</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/fiesta-on-deck/guests-dancing-caribbean-music-fiesta-on-deck.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/fiesta-on-deck/afro-caribbean-classic-menu-illustrative.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/fiesta-on-deck/aerial-afro-caribbean-party-boat-punta-cana.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/fiesta-on-deck/friends-coconuts-afro-caribbean-party-boat.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/fiesta-on-deck/three-friends-fiesta-on-deck-party-boat.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/fiesta-on-deck/guests-fresh-coconuts-party-catamaran.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/fiesta-on-deck/afro-caribbean-group-celebration-punta-cana.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/fiesta-on-deck/rum-fresh-coconut-party-boat.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/fiesta-on-deck/group-bow-afro-caribbean-party-boat.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://hispaniolaaquaticadventures.com/events/fiesta-on-deck-latin</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/fiesta-on-deck/latin-party-boat-experience-punta-cana.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/fiesta-on-deck/latin-party-menu-illustrative.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/fiesta-on-deck/group-celebration-fiesta-on-deck-latin-party.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/fiesta-on-deck/friends-cowboy-hats-latin-party-boat.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/fiesta-on-deck/guest-cowboy-hat-latin-party-boat.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/fiesta-on-deck/friends-hats-coconuts-private-catamaran.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/fiesta-on-deck/private-latin-boat-party-punta-cana.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/fiesta-on-deck/friends-cowboy-hats-drinks-party-boat.webp</image:loc></image:image>
+    <image:image><image:loc>https://hispaniolaaquaticadventures.com/fotos/fiesta-on-deck/large-group-latin-party-boat-turquoise-water.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://hispaniolaaquaticadventures.com/blog/esnorquel-punta-cana-honesto</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://hispaniolaaquaticadventures.com/blog/cinco-cosas-antes-de-un-catamaran</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://hispaniolaaquaticadventures.com/blog/como-restauramos-el-arrecife</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://hispaniolaaquaticadventures.com/blog/de-donde-sale-el-marisco</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://hispaniolaaquaticadventures.com/blog/isla-saona-vs-piscina-natural</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://hispaniolaaquaticadventures.com/blog/mejor-epoca-punta-cana</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://hispaniolaaquaticadventures.com/blog/que-llevar-a-un-catamaran</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://hispaniolaaquaticadventures.com/blog/isla-saona-catamaran-o-lancha</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://hispaniolaaquaticadventures.com/blog/charter-privado-vs-compartido</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://hispaniolaaquaticadventures.com/blog/punta-cana-con-ninos</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://hispaniolaaquaticadventures.com/blog/como-no-marearte-en-catamaran</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://hispaniolaaquaticadventures.com/blog/reservar-con-antelacion-o-al-momento</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://hispaniolaaquaticadventures.com/blog/punta-cana-en-pareja-luna-de-miel</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://hispaniolaaquaticadventures.com/blog/un-dia-en-la-vida-de-la-tripulacion</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://hispaniolaaquaticadventures.com/blog/el-playlist-de-cada-tour</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://hispaniolaaquaticadventures.com/blog/plastico-cero-a-bordo</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://hispaniolaaquaticadventures.com/blog/por-que-no-alimentamos-a-los-peces</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://hispaniolaaquaticadventures.com/blog/snorkel-lovers-que-esperar</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://hispaniolaaquaticadventures.com/blog/recuerdos-de-isla-saona-sin-dañar</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
