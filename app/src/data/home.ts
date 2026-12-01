@@ -274,7 +274,7 @@ export const bookingCta: Record<Tour['booking'], string> = traducible({
 export type Plato = { id: string; nombre: string; desc: string; foto: string }
 
 export const PLATOS: Plato[] = traducible([
-  { id: 'mariscos', nombre: 'Seafood', desc: 'Lobster, octopus, shrimp', foto: 'plato-mariscos' },
+  { id: 'mariscos', nombre: 'Seafood', desc: 'Lobster, shrimp', foto: 'plato-mariscos' },
   { id: 'carne', nombre: 'Beef', desc: 'Certified Angus', foto: 'plato-carne' },
   { id: 'surf-turf', nombre: 'Surf & Turf', desc: 'Lobster + Angus', foto: 'plato-surf-turf' },
   { id: 'vegetariano', nombre: 'Vegetarian', desc: 'Zucchini ceviche', foto: 'plato-vegetariano' },

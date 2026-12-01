@@ -127,7 +127,7 @@ export const CONCEPTOS_SUELTOS: ConceptoSuelto[] = traducible([
     nota: 'Cooked on board, in the floating kitchen',
     importe: 50,
     foto: 'plato-mariscos',
-    fotoAlt: 'Seafood plate (lobster, octopus and shrimp) freshly made on board',
+    fotoAlt: 'Seafood plate (lobster and shrimp) freshly made on board',
   },
   {
     id: 'bebidas',
@@ -180,7 +180,7 @@ export const CARA_A_CARA: FilaCaraACara[] = traducible([
     nosotros: 'Fresh, caught that day',
     otros: 'Frozen',
     foto: 'plato-mariscos',
-    fotoAlt: 'Seafood plate (lobster, octopus and shrimp) freshly made on board',
+    fotoAlt: 'Seafood plate (lobster and shrimp) freshly made on board',
   },
   {
     concepto: 'Drinks',
