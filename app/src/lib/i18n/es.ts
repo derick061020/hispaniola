@@ -3713,7 +3713,7 @@ export const ES: Record<string, string> = {
   "Karaya, the two-level event catamaran, anchored in Punta Cana": "El Karaya, el catamarán de eventos de dos niveles, fondeado en Punta Cana",
   "Grilled chicken breast with fries and vegetables": "Pechuga de pollo a la parrilla con papas fritas y vegetales",
   "Grilled fish fillet with fries and vegetables": "Filete de pescado a la parrilla con papas fritas y vegetales",
-  "Seafood plate with grilled lobster, octopus and shrimp skewers": "Plato de mariscos con langosta a la parrilla, pulpo y brochetas de camarón",
+  "Seafood plate with grilled lobster and shrimp skewers": "Plato de mariscos con langosta a la parrilla y brochetas de camarón",
   "Grilled beef, chicken and sausage plate with fries and vegetables": "Plato de res, pollo y longaniza a la parrilla con papas fritas y vegetales",
   "Surf and turf plate with grilled lobster and Angus beef": "Plato surf and turf con langosta a la parrilla y res Angus",
   "Vegetarian plate with pasta, grilled vegetables, tomato and cucumber": "Plato vegetariano con pasta, vegetales a la parrilla, tomate y pepino",
