@@ -424,6 +424,16 @@
   mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 10' preserveAspectRatio='none'%3E%3Cpath d='M0 5Q6 1 12 5T24 5V10H0Z'/%3E%3C/svg%3E");
   mask-repeat: repeat-x;
   mask-size: var(--spacing-eco-ola-largo) 100%;
+  /* [2026-12-01, auditoría de rendimiento pedida por Samuel] La deriva ya no
+     anima `mask-position` —el navegador no puede pasarlo a la GPU y repintaba
+     la máscara en cada fotograma, Lighthouse la marcaba como animación no
+     compuesta— sino `translate`, que sí se compone. Para que se vea IGUAL, la
+     capa nace una baldosa más ancha por la izquierda y se desplaza justo una
+     baldosa: con la máscara en repeat-x, un tile de desplazamiento es el mismo
+     dibujo. El padre ya recorta (overflow:hidden), así que lo que sobra a la
+     derecha no asoma. */
+  inset-inline-start: calc(-1 * var(--spacing-eco-ola-largo));
+  will-change: translate;
   animation: eco-ola-deriva var(--eco-ola-duracion) linear infinite;
 }
 
@@ -441,10 +451,10 @@
 
 @keyframes eco-ola-deriva {
   from {
-    mask-position: 0 0;
+    translate: 0 0;
   }
   to {
-    mask-position: var(--spacing-eco-ola-largo) 0;
+    translate: var(--spacing-eco-ola-largo) 0;
   }
 }
 
@@ -689,6 +699,16 @@
   mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 10'%3E%3Cpath d='M0 5Q6 1 12 5T24 5V10H0Z'/%3E%3C/svg%3E");
   mask-repeat: repeat-x;
   mask-size: var(--spacing-cta-ola-largo) 100%;
+  /* [2026-12-01, auditoría de rendimiento pedida por Samuel] La deriva ya no
+     anima `mask-position` —el navegador no puede pasarlo a la GPU y repintaba
+     la máscara en cada fotograma, Lighthouse la marcaba como animación no
+     compuesta— sino `translate`, que sí se compone. Para que se vea IGUAL, la
+     capa nace una baldosa más ancha por la izquierda y se desplaza justo una
+     baldosa: con la máscara en repeat-x, un tile de desplazamiento es el mismo
+     dibujo. El padre ya recorta (overflow:hidden), así que lo que sobra a la
+     derecha no asoma. */
+  inset-inline-start: calc(-1 * var(--spacing-cta-ola-largo));
+  will-change: translate;
   animation: cta-ola-deriva var(--cta-ola-duracion) linear infinite;
 }
 
@@ -702,10 +722,10 @@
 
 @keyframes cta-ola-deriva {
   from {
-    mask-position: 0 0;
+    translate: 0 0;
   }
   to {
-    mask-position: var(--spacing-cta-ola-largo) 0;
+    translate: var(--spacing-cta-ola-largo) 0;
   }
 }
 
@@ -4421,4 +4441,15 @@
    cada uno abre un hueco del tamaño de un párrafo. */
 .prosa-articulo p:empty {
   display: none;
+}
+
+/* ==== Animaciones fuera de vista ====
+   [2026-12-01, auditoría de rendimiento pedida por Samuel] Las secciones que
+   no están en pantalla llevan `data-anim-pausa` (lo pone
+   lib/pausa-animaciones.ts) y sus animaciones CSS se congelan donde iban.
+   `!important` a propósito: tiene que ganar a cualquier `animation` abreviada
+   de un componente, que reinicia `animation-play-state` a `running`. */
+[data-anim-pausa],
+[data-anim-pausa] * {
+  animation-play-state: paused !important;
 }

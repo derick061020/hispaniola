@@ -63,7 +63,7 @@ export function CardTour({ tour, className = '' }: { tour: Tour; className?: str
           <img>: escalar la imagen suelta crecería su caja y empujaría al
           texto de debajo. */}
       <span className="block h-36 overflow-hidden rounded-card bg-papel-hueso">
-        <img
+        <img loading="lazy" decoding="async"
           src={`/fotos/${tour.foto}.webp`}
           alt=""
           aria-hidden="true"

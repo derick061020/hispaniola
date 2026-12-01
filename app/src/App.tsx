@@ -1,40 +1,49 @@
+import { lazy, Suspense } from 'react'
 import { Routes, Route, Navigate, useParams } from 'react-router-dom'
 import { HomePage } from '@/pages/home'
-import { TourPage } from '@/pages/tour'
-import { ToursPage } from '@/pages/tours'
-import { ReservarPage } from '@/pages/reservar'
-import { GraciasPage } from '@/pages/gracias'
-import { CuentaPage } from '@/pages/cuenta'
-import { MiReservaPage } from '@/pages/mi-reserva'
-import { EventoPage } from '@/pages/evento'
-import { EventsPage } from '@/pages/events'
-import { FiestaOnDeckPage } from '@/pages/fiesta-on-deck'
-import { ToursYEventosPage } from '@/pages/tours-y-eventos'
-import { GraciasEventoPage } from '@/pages/gracias-evento'
-import { VentajaCompetitivaPage } from '@/pages/ventaja-competitiva'
-import { FlotaPage } from '@/pages/flota'
-import { ComidaYBarPage } from '@/pages/comida-y-bar'
-import { TripulacionPage } from '@/pages/tripulacion'
-import { TripulacionBarcoPage } from '@/pages/tripulacion-barco'
-import { InstalacionesPage } from '@/pages/instalaciones'
-import { MarineParkPage } from '@/pages/marine-park'
-import { MuseoSubacuaticoPage } from '@/pages/museo-subacuatico'
-import { FundacionPage } from '@/pages/fundacion'
-import { GuiasPage } from '@/pages/guias'
-import { FaqPage } from '@/pages/faq'
-import { BlogPage } from '@/pages/blog'
-import { ArticuloPage } from '@/pages/articulo'
-import { AgentesPage } from '@/pages/agentes'
-import { TrabajaConNosotrosPage } from '@/pages/trabaja-con-nosotros'
-import { PorQueReservarPage } from '@/pages/por-que-reservar'
-import { ContactoPage } from '@/pages/contacto'
-import { LegalPage } from '@/pages/legal'
-import { FundacionesPage } from '@/pages/fundaciones'
 import { ScrollAlNavegar } from '@/lib/scroll-al-navegar'
 import { NavFlotante } from '@/components/home/nav-flotante'
 import { AvisoMuseo } from '@/components/ui/aviso-museo'
 import { Topbar } from '@/components/home/topbar'
 import { DevMode } from '@/dev/dev-mode'
+
+// [2026-12-01, auditoría de rendimiento pedida por Samuel] CADA PÁGINA EN SU
+// PROPIO TROZO DE JS. Hasta hoy las 30 páginas iban en un único bundle de
+// 2 MB (596 KB brotli) que el móvil tenía que bajar y evaluar entero antes de
+// pintar la home, incluidas el funnel de reserva, /my-booking o /fundaciones.
+// Lighthouse móvil: 29-30. La home se queda estática (es la página de entrada
+// y su LCP no puede esperar a un segundo viaje); el resto se pide al entrar.
+// El `.then` adapta los exports con nombre de pages/* al default de lazy().
+const TourPage = lazy(() => import('@/pages/tour').then((m) => ({ default: m.TourPage })))
+const ToursPage = lazy(() => import('@/pages/tours').then((m) => ({ default: m.ToursPage })))
+const ReservarPage = lazy(() => import('@/pages/reservar').then((m) => ({ default: m.ReservarPage })))
+const GraciasPage = lazy(() => import('@/pages/gracias').then((m) => ({ default: m.GraciasPage })))
+const CuentaPage = lazy(() => import('@/pages/cuenta').then((m) => ({ default: m.CuentaPage })))
+const MiReservaPage = lazy(() => import('@/pages/mi-reserva').then((m) => ({ default: m.MiReservaPage })))
+const EventoPage = lazy(() => import('@/pages/evento').then((m) => ({ default: m.EventoPage })))
+const EventsPage = lazy(() => import('@/pages/events').then((m) => ({ default: m.EventsPage })))
+const FiestaOnDeckPage = lazy(() => import('@/pages/fiesta-on-deck').then((m) => ({ default: m.FiestaOnDeckPage })))
+const ToursYEventosPage = lazy(() => import('@/pages/tours-y-eventos').then((m) => ({ default: m.ToursYEventosPage })))
+const GraciasEventoPage = lazy(() => import('@/pages/gracias-evento').then((m) => ({ default: m.GraciasEventoPage })))
+const VentajaCompetitivaPage = lazy(() => import('@/pages/ventaja-competitiva').then((m) => ({ default: m.VentajaCompetitivaPage })))
+const FlotaPage = lazy(() => import('@/pages/flota').then((m) => ({ default: m.FlotaPage })))
+const ComidaYBarPage = lazy(() => import('@/pages/comida-y-bar').then((m) => ({ default: m.ComidaYBarPage })))
+const TripulacionPage = lazy(() => import('@/pages/tripulacion').then((m) => ({ default: m.TripulacionPage })))
+const TripulacionBarcoPage = lazy(() => import('@/pages/tripulacion-barco').then((m) => ({ default: m.TripulacionBarcoPage })))
+const InstalacionesPage = lazy(() => import('@/pages/instalaciones').then((m) => ({ default: m.InstalacionesPage })))
+const MarineParkPage = lazy(() => import('@/pages/marine-park').then((m) => ({ default: m.MarineParkPage })))
+const MuseoSubacuaticoPage = lazy(() => import('@/pages/museo-subacuatico').then((m) => ({ default: m.MuseoSubacuaticoPage })))
+const FundacionPage = lazy(() => import('@/pages/fundacion').then((m) => ({ default: m.FundacionPage })))
+const GuiasPage = lazy(() => import('@/pages/guias').then((m) => ({ default: m.GuiasPage })))
+const FaqPage = lazy(() => import('@/pages/faq').then((m) => ({ default: m.FaqPage })))
+const BlogPage = lazy(() => import('@/pages/blog').then((m) => ({ default: m.BlogPage })))
+const ArticuloPage = lazy(() => import('@/pages/articulo').then((m) => ({ default: m.ArticuloPage })))
+const AgentesPage = lazy(() => import('@/pages/agentes').then((m) => ({ default: m.AgentesPage })))
+const TrabajaConNosotrosPage = lazy(() => import('@/pages/trabaja-con-nosotros').then((m) => ({ default: m.TrabajaConNosotrosPage })))
+const PorQueReservarPage = lazy(() => import('@/pages/por-que-reservar').then((m) => ({ default: m.PorQueReservarPage })))
+const ContactoPage = lazy(() => import('@/pages/contacto').then((m) => ({ default: m.ContactoPage })))
+const LegalPage = lazy(() => import('@/pages/legal').then((m) => ({ default: m.LegalPage })))
+const FundacionesPage = lazy(() => import('@/pages/fundaciones').then((m) => ({ default: m.FundacionesPage })))
 
 // ── UNA FICHA, UN COMPONENTE ─────────────────────────────────────────────
 // [v2 2026-07-28, reportado por Samuel: «Maite en el widget está seleccionado
@@ -190,6 +199,9 @@ function App() {
           aviso del party boat —arriba a la derecha, no abajo— para que los
           dos puedan convivir sin taparse. */}
       <AvisoMuseo />
+      {/* [2026-12-01] Mientras llega el trozo de la página: un hueco del alto
+          de la ventana, para que el footer no suba y luego salte (CLS). */}
+      <Suspense fallback={<div className="min-h-svh" aria-busy="true" />}>
       <Routes>
         <Route path="/" element={<HomePage />} />
         {/* [2026-09-08] El catalogo en su propia pagina. Va ANTES de
@@ -310,6 +322,7 @@ function App() {
             decide que ve el visitante perdido. */}
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
+      </Suspense>
       {import.meta.env.DEV ? <DevMode /> : null}
     </>
   )

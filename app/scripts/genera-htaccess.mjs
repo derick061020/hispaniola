@@ -79,6 +79,8 @@ lineas.push(
   '    ExpiresDefault "access plus 1 year"',
   '  </FilesMatch>',
   '</IfModule>',
+  '# [2026-12-01] /assets lleva ademas su PROPIO .htaccess (1 ano + immutable,',
+  '# lo escribe este mismo script): ver el comentario de abajo del todo.',
   '<FilesMatch "^index\\.html$">',
   '  <IfModule mod_headers.c>',
   '    Header set Cache-Control "no-cache, must-revalidate"',
@@ -90,6 +92,31 @@ lineas.push(
 )
 
 writeFileSync(join(raiz, 'dist', '.htaccess'), lineas.join('\n'))
+
+// [2026-12-01, auditoria de rendimiento pedida por Samuel] CACHE DE UN ANO EN
+// /assets, DE VERDAD. Medido en produccion: el CDN de Hostinger servia el JS y
+// el CSS con `max-age=604800` (7 dias), no el ano que pide el ExpiresDefault de
+// arriba. Aqui se manda la cabecera explicita con mod_headers y `immutable`
+// (el navegador ni pregunta al volver: si el contenido cambia, cambia el hash y
+// por tanto la URL).
+// Va en un .htaccess PROPIO de /assets y no con un <If> en el de la raiz:
+// Hostinger corre LiteSpeed, que no entiende todas las directivas de Apache
+// 2.4, y un .htaccess por carpeta funciona en los dos.
+// Solo los ficheros CON HASH de Vite (nombre-XXXXXXXX.ext): en public/assets
+// viven tambien PDFs e imagenes de los correos con nombre fijo, que se pueden
+// reemplazar con el mismo nombre y no deben quedarse un ano en cache.
+writeFileSync(
+  join(raiz, 'dist', 'assets', '.htaccess'),
+  [
+    '# Generado por scripts/genera-htaccess.mjs — no editar a mano.',
+    '<IfModule mod_headers.c>',
+    '  <FilesMatch "-[A-Za-z0-9_-]{8}\\.(js|css|woff2?)$">',
+    '    Header set Cache-Control "public, max-age=31536000, immutable"',
+    '  </FilesMatch>',
+    '</IfModule>',
+    '',
+  ].join('\n'),
+)
 
 // [2026-08-19] 404.html sale de aqui por la MISMA razon que el .htaccess: es
 // un fichero que solo existe en el hosting compartido, no lo genera Vite, y

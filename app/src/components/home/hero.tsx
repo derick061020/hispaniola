@@ -29,6 +29,8 @@ export function Hero() {
   // `autoPlay` el navegador se traía los 3,9 MB compitiendo con el primer
   // pintado, que es lo que puntúan las pruebas de velocidad. Hasta entonces se
   // ve el `poster`, que pesa 48 KB. Ver lib/use-video-diferido.ts.
+  // [2026-12-01] En móvil (<768 px) o con «ahorro de datos», el poster se
+  // queda hasta la primera interacción: 2,5 MB menos para quien solo mira.
   useVideoDiferido(videoRef, '/video/hero.mp4', 'tras-carga')
   // [dev-mode] ?dev-hero=poster congela el video en el poster — es el frame
   // que viaja a Figma (a Figma no va video, va el poster). Ver dev-registry.ts

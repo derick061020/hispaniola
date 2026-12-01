@@ -2,6 +2,7 @@ import { useLayoutEffect, type RefObject } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { tokenAPx, tokenNum } from '@/lib/lee-tokens'
+import { primeraInteraccion } from '@/lib/use-video-diferido'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -123,8 +124,14 @@ export function useIncluyeScroll(
 
     const ctx = gsap.context(() => {
       if (video) {
-        video.preload = 'auto'
-        video.load()
+        // [2026-12-01, auditoría de rendimiento] Ni siquiera en escritorio se
+        // baja al montar: la sección está muy por debajo del pliegue y para
+        // llegar hay que hacer scroll. Se espera a la primera interacción real
+        // (lib/use-video-diferido.ts): 2,1 MB menos en la carga inicial.
+        void primeraInteraccion.then(() => {
+          video.preload = 'auto'
+          video.load()
+        })
         const cabeza = { t: 0 }
         gsap.to(cabeza, {
           t: 1,

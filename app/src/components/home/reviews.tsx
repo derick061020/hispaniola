@@ -16,6 +16,7 @@ import {
 } from '@/data/home'
 import { useDevFlag } from '@/dev/use-dev-flag'
 import { numero, t } from '@/lib/i18n'
+import { useVideoDiferido } from '@/lib/use-video-diferido'
 
 // «Reseñas verificadas» — v7 (Samuel, 2026-07-22, sobre la maqueta de las
 // correcciones v1 del cliente). Estructura:
@@ -140,18 +141,25 @@ function Iniciales({ nombre }: { nombre: string }) {
 // ambiente de marca, no como alguien contando su día.
 function VideoTestimonioBox({ testimonio }: { testimonio: VideoTestimonio }) {
   const videoRef = useRef<HTMLVideoElement>(null)
+  // [2026-12-01, auditoría de rendimiento pedida por Samuel] El `src` iba en el
+  // JSX con `autoPlay`, así que cada testimonio se bajaba ENTERO al montar la
+  // home, aunque estuviera a 6.000 px: medido en móvil sin tocar la página,
+  // 2,5 MB de hero.mp4 + 3,3 MB de la presentadora, que eran justo los «5,8 MB
+  // de vídeo» del informe. Ahora entra como el resto de vídeos de la home:
+  // al acercarse a la pantalla (lib/use-video-diferido.ts). El poster se ve
+  // desde el principio, así que la caja no cambia.
+  useVideoDiferido(videoRef, testimonio.videoSrc)
   return (
     <figure className="relative aspect-[4/3] overflow-hidden rounded-card-grande bg-navy shadow-card sm:aspect-[16/10]">
       <video
         ref={videoRef}
         className="absolute inset-0 size-full object-cover"
-        src={testimonio.videoSrc}
         poster={testimonio.videoPoster}
         autoPlay
         muted
         loop
         playsInline
-        preload="metadata"
+        preload="none"
         aria-label={`Video review from ${testimonio.quienes}`}
       />
       {/* Degradado para legibilidad: denso abajo (donde va el texto), se
