@@ -22,6 +22,23 @@
    descarga cuando una de esas páginas lo pinta. */
 @import '@fontsource-variable/archivo/standard.css';
 
+/* [2026-12-01, auditoría de rendimiento pedida por Samuel] RESPALDO CON LAS
+   MEDIDAS DE POPPINS. Con `font-display: swap` el texto se pinta primero en
+   la letra del sistema y salta cuando llega Poppins: en móvil el bloque del CTA
+   del hero se movía y Lighthouse medía CLS 0,176. Esta cara es Arial (está en
+   todos los sistemas) estirada y con la altura de línea de Poppins —valores
+   de las métricas de Poppins, los mismos que calculan fontaine/next-font—, así
+   que el texto ocupa casi lo mismo antes y después del cambio. Además
+   index.html precarga los woff2 latinos (plugin en vite.config.ts). */
+@font-face {
+  font-family: 'Poppins Fallback';
+  src: local('Arial'), local('ArialMT'), local('Liberation Sans'), local('Helvetica');
+  ascent-override: 92.33%;
+  descent-override: 30.78%;
+  line-gap-override: 8.79%;
+  size-adjust: 113.73%;
+}
+
 @theme {
   /* ---------- Color: base blanco + navy, aqua/coral como acento ----------
      Guardarraíl (direccion-visual.md §6): el aqua se usa CON CUENTAGOTAS
@@ -422,8 +439,8 @@
 
 
   /* ---------- Tipografía ---------- */
-  --font-display: 'Poppins', ui-sans-serif, system-ui, sans-serif;
-  --font-cuerpo: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Poppins', 'Poppins Fallback', ui-sans-serif, system-ui, sans-serif;
+  --font-cuerpo: 'Poppins', 'Poppins Fallback', ui-sans-serif, system-ui, sans-serif;
 
   /* Tamaños con nombre — espejo de futuros text styles en Figma */
   /* v3-F13: 3.75rem se mantiene (subió de 3.5rem en F12) — lo que llevó el H1

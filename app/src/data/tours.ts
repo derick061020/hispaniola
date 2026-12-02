@@ -480,7 +480,7 @@ const RECOMENDACIONES_V3 = [
 // certified Angus beef, Surf & Turf, vegetarian dishes»). Los 7 los sirven las
 // tres fichas, asi que se traducen una vez.
 const MENU_PREMIUM_CASA: PlatoMenu[] = [
-  { nombre: 'Seafood', desc: 'Lobster, octopus, shrimp', foto: 'plato-mariscos' },
+  { nombre: 'Seafood', desc: 'Lobster, shrimp', foto: 'plato-mariscos' },
   { nombre: 'Meat', desc: 'Certified Angus beef', foto: 'plato-carne' },
   { nombre: 'Surf & Turf', desc: 'Lobster + Angus beef', foto: 'plato-surf-turf' },
   { nombre: 'Vegetarian', desc: 'Zucchini ceviche', foto: 'plato-vegetariano' },

@@ -309,7 +309,7 @@ export function PruebaSocial() {
         <div ref={imagenRef} className="relative min-h-alerta-alto w-alerta-imagen-ancho shrink-0 overflow-hidden">
           <div aria-hidden className="alerta-venta-superficie absolute inset-y-0 left-0 w-alerta-ancho rounded-card" />
           <div className="relative h-full p-1.5">
-            <img
+            <img loading="lazy" decoding="async"
               src={`/fotos/${tour.foto}.webp`}
               alt=""
               aria-hidden="true"

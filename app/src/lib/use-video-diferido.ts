@@ -1,5 +1,46 @@
 import { useEffect, useRef, type RefObject } from 'react'
 
+// [2026-12-01, auditoría de rendimiento pedida por Samuel] ¿YA HA HECHO ALGO
+// EL VISITANTE? Lighthouse (y quien abre la web y no la toca) nunca toca,
+// nunca hace scroll. Medido en producción ese día: aun con los dos momentos de
+// abajo, el móvil bajaba 5,8 MB de vídeo sin que nadie se moviera — 2,5 MB del
+// hero tras el `load` y 3,3 MB de la presentadora, que seguía dándose por
+// «visible» al montarse el pin de GSAP. Esta promesa se cumple con la primera
+// señal REAL de una persona: un toque, la rueda, una tecla o un scroll que de
+// verdad deja la página fuera del 0 (los `scrollTo(0, 0)` del router también
+// disparan `scroll`, y esos no cuentan).
+let resuelveInteraccion: (() => void) | null = null
+const interaccion: Promise<void> =
+  typeof window === 'undefined'
+    ? Promise.resolve()
+    : new Promise<void>((resuelve) => {
+        resuelveInteraccion = resuelve
+      })
+if (typeof window !== 'undefined') {
+  const eventos = ['pointerdown', 'touchstart', 'wheel', 'keydown'] as const
+  const listo = () => {
+    resuelveInteraccion?.()
+    eventos.forEach((e) => window.removeEventListener(e, listo))
+    window.removeEventListener('scroll', alScroll)
+  }
+  const alScroll = () => {
+    if (window.scrollY > 0) listo()
+  }
+  eventos.forEach((e) => window.addEventListener(e, listo, { passive: true }))
+  window.addEventListener('scroll', alScroll, { passive: true })
+}
+
+/** La misma señal, para quien carga vídeo por su cuenta (use-incluye-scroll.ts). */
+export const primeraInteraccion = interaccion
+
+/** Móvil o «ahorro de datos»: el hero se queda en su poster hasta que el
+ *  visitante haga algo. En escritorio el vídeo entra tras el `load`, como antes. */
+function conexionCara(): boolean {
+  const estrecho = window.matchMedia('(max-width: 767px)').matches
+  const ahorro = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData === true
+  return estrecho || ahorro
+}
+
 /** Retrasa la descarga de un vídeo hasta que de verdad hace falta.
  *
  *  [2026-09-01] Derick: «revisa el tiempo de carga de la web, no me está
@@ -52,6 +93,16 @@ export function useVideoDiferido(
     }
 
     if (cuando === 'tras-carga') {
+      // [2026-12-01] En móvil, poster hasta la primera interacción (ver arriba).
+      if (conexionCara()) {
+        let vivo = true
+        void interaccion.then(() => {
+          if (vivo) pon()
+        })
+        return () => {
+          vivo = false
+        }
+      }
       if (document.readyState === 'complete') {
         // Un respiro tras el load: que el hilo principal termine lo suyo antes
         // de arrancar una descarga de megas.
@@ -81,8 +132,17 @@ export function useVideoDiferido(
       return r.top < alto + 200 && r.bottom > -200
     }
 
+    // [2026-12-01] Y ni el rectángulo bastaba: el vídeo de la presentadora se
+    // seguía pidiendo en móvil sin tocar la página (3,3 MB). Ahora, además,
+    // tiene que haber habido una persona moviéndose (ver `interaccion`).
+    let hayInteraccion = false
+    void interaccion.then(() => {
+      hayInteraccion = true
+      revisa()
+    })
+
     const revisa = () => {
-      if (cerca()) {
+      if (hayInteraccion && cerca()) {
         pon()
         limpia()
       }

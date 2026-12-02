@@ -1,15 +1,20 @@
 import { useEffect, useId, useState } from 'react'
-import {
-  MASCOTA,
-  WORDMARK,
-  JALLA,
-  TAGLINE,
-  VIEWBOX,
-  RECORTE_BRAZO,
-  RECORTE_CUERPO,
-  EJE_HOMBRO,
-  CORTES_LETRA,
-} from './logo-trazados'
+
+// [2026-12-01, auditoría de rendimiento pedida por Samuel] LOS TRAZADOS, EN SU
+// PROPIO TROZO DE JS. Son 72 KB de JS minificado (180 trazados del vector del
+// cliente) que iban dentro del bundle principal, delante del primer pintado.
+// No se pasan a un <img src="/marca/logo.svg">: el logo se ANIMA por piezas
+// (mascota, brazo, letras, jalla, tagline) y eso solo se puede con el SVG en
+// línea. Así que se piden en cuanto se evalúa este módulo —en paralelo con el
+// resto del arranque, fuera del camino crítico— y hasta que llegan se reserva
+// la caja con su tamaño exacto (sin saltos). La entrada animada arranca cuando
+// ya hay trazados; antes la langosta empezaba oculta de todos modos.
+type Trazados = typeof import('./logo-trazados')
+let trazados: Trazados | null = null
+const pidiendoTrazados = import('./logo-trazados').then((m) => {
+  trazados = m
+  return m
+})
 
 // Logo real del cliente (langosta pirata + wordmark), no se rediseña
 // (docs/proceso/analisis/direccion-visual.md §1). Dos variantes porque el lockup
@@ -87,6 +92,18 @@ export function Logo({
   entrada?: boolean
 }) {
   const [fase, setFase] = useState<Fase>('quieto')
+  const [geo, setGeo] = useState<Trazados | null>(trazados)
+
+  useEffect(() => {
+    if (geo) return
+    let vivo = true
+    void pidiendoTrazados.then((m) => {
+      if (vivo) setGeo(m)
+    })
+    return () => {
+      vivo = false
+    }
+  }, [geo])
 
   // useId trae dos puntos (`:r1:`) y estos ids acaban dentro de un `url(#…)`
   // de clip-path — se quitan para no depender de cómo cada navegador parsea
@@ -95,10 +112,10 @@ export function Logo({
   const uid = useId().replace(/:/g, '')
 
   useEffect(() => {
-    if (!entrada || yaSonoEnEstaCarga) return
+    if (!entrada || !geo || yaSonoEnEstaCarga) return
     yaSonoEnEstaCarga = true
     setFase('entrando')
-  }, [entrada])
+  }, [entrada, geo])
 
   // El temporizador cuelga de `fase`, no del efecto de arriba: así también
   // devuelve al reposo el saludo del hover, y sobrevive al doble montaje de
@@ -114,6 +131,19 @@ export function Logo({
   const anchoRender = Math.round(altoRender * PROPORCION)
 
   const tintaTexto = (original: string) => (sobreOscuro ? NEGRO_A_BLANCO : original)
+
+  // [2026-12-01] Hueco del mismo tamaño mientras llegan los trazados.
+  if (!geo) {
+    return (
+      <span
+        role="img"
+        aria-label="Hispaniola Aquatic Adventures"
+        className={`inline-block ${className}`}
+        style={{ width: anchoRender, height: altoRender, marginBlock: holgura }}
+      />
+    )
+  }
+  const { MASCOTA, WORDMARK, JALLA, TAGLINE, VIEWBOX, RECORTE_BRAZO, RECORTE_CUERPO, EJE_HOMBRO, CORTES_LETRA } = geo
 
   return (
     <svg

@@ -166,7 +166,7 @@ export function reservaDemo(): Reserva {
         { nombre: 'Grilled fish fillet' },
       ],
       menuPremium: [
-        { nombre: 'Seafood', desc: 'Lobster, octopus, shrimp' },
+        { nombre: 'Seafood', desc: 'Lobster, shrimp' },
         { nombre: 'Meat', desc: 'Certified Angus beef' },
         { nombre: 'Surf & Turf', desc: 'Lobster + Angus beef' },
         { nombre: 'Vegetarian', desc: 'Zucchini ceviche' },

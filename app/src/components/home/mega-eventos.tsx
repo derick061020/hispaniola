@@ -69,7 +69,7 @@ export function CardOcasion({
   const contenido = (
     <>
       <span className={`block ${alto} overflow-hidden rounded-card bg-papel-hueso`}>
-        <img
+        <img loading="lazy" decoding="async"
           src={`/fotos/${o.foto}.webp`}
           alt=""
           aria-hidden="true"
@@ -136,7 +136,7 @@ export function FranjaWebsGrupo({ className = '' }: { className?: string }) {
           {WEBS_GRUPO.map((w) => (
             <a key={w.id} href={w.url} {...(w.to ? {} : { target: '_blank', rel: 'noopener' })} className="group block" data-mega-item>
               <span className="block h-20 overflow-hidden rounded-card bg-papel">
-                <img
+                <img loading="lazy" decoding="async"
                   src={`/fotos/${w.foto}.webp`}
                   alt=""
                   aria-hidden="true"
@@ -159,7 +159,7 @@ export function FranjaWebsGrupo({ className = '' }: { className?: string }) {
             const contenido = (
               <>
                 <span className="size-14 shrink-0 overflow-hidden rounded-lg bg-papel">
-                  <img src={`/fotos/${w.foto}.webp`} alt="" aria-hidden="true" className="size-full object-cover" />
+                  <img loading="lazy" decoding="async" src={`/fotos/${w.foto}.webp`} alt="" aria-hidden="true" className="size-full object-cover" />
                 </span>
                 <span className="min-w-0">
                   {w.to ? (

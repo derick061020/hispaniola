@@ -31,7 +31,10 @@ async function datos(fichero, nombres) {
   await build({
     input: join(SRC, 'data', fichero),
     resolve: { alias: { '@': SRC } },
-    output: { file: `/tmp/sitemap-${fichero}.mjs`, format: 'esm' },
+    // [2026-12-01] `codeSplitting: false`: los datos importan lib/i18n, que
+    // desde la auditoría de rendimiento pide el diccionario español con un
+    // import() dinámico; aquí se quiere UN solo fichero que importar desde Node.
+    output: { file: `/tmp/sitemap-${fichero}.mjs`, format: 'esm', codeSplitting: false },
     logLevel: 'silent',
   })
   const mod = await import(`/tmp/sitemap-${fichero}.mjs?t=${Date.now()}`)

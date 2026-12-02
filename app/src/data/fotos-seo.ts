@@ -165,7 +165,7 @@ export const FOTOS_SEO: Record<string, FotoSeo> = {
   "flota-karaya": { alt: "Karaya, the two-level event catamaran, anchored in Punta Cana", title: "Karaya – Corporate & MICE" },
   "plato-chicken-bodegon": { alt: "Grilled chicken breast with fries and vegetables", title: "Grilled chicken breast – menu" },
   "plato-fish-bodegon": { alt: "Grilled fish fillet with fries and vegetables", title: "Grilled fish fillet – menu" },
-  "plato-mariscos": { alt: "Seafood plate with grilled lobster, octopus and shrimp skewers", title: "Seafood plate – menu" },
+  "plato-mariscos": { alt: "Seafood plate with grilled lobster and shrimp skewers", title: "Seafood plate – menu" },
   "plato-carne": { alt: "Grilled beef, chicken and sausage plate with fries and vegetables", title: "Meat plate – menu" },
   "plato-surf-turf": { alt: "Surf and turf plate with grilled lobster and Angus beef", title: "Surf & Turf – menu" },
   "plato-vegetariano": { alt: "Vegetarian plate with pasta, grilled vegetables, tomato and cucumber", title: "Vegetarian plate – menu" },

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { t } from '@/lib/i18n'
@@ -44,19 +44,35 @@ export function CarruselImagenes({
   const [pausado, setPausado] = useState(false)
   const n = imagenes.length
 
+  // [2026-12-01, auditoría de rendimiento pedida por Samuel] SOLO AVANZA SI SE
+  // VE. La home tiene 4 TourCards y cada una cambiaba de foto cada 4 s aunque
+  // estuviera a 3.000 px de la pantalla: cada cambio relanza la transición de
+  // la pista y la del ancho del punto activo (no compuesta), y en móvil eso
+  // era trabajo de pintado constante para nada. Fuera de la vista, quieto.
+  const caja = useRef<HTMLDivElement>(null)
+  const [enVista, setEnVista] = useState(false)
+  useEffect(() => {
+    const el = caja.current
+    if (!el) return
+    const observador = new IntersectionObserver(([e]) => setEnVista(e.isIntersecting))
+    observador.observe(el)
+    return () => observador.disconnect()
+  }, [])
+
   const ir = (i: number) => setIndice(((i % n) + n) % n)
 
   useEffect(() => {
-    if (!autoAvance || n <= 1 || pausado) return
+    if (!autoAvance || n <= 1 || pausado || !enVista) return
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const id = window.setInterval(() => setIndice((i) => (i + 1) % n), leerMs('--carrusel-intervalo', 4000))
     return () => window.clearInterval(id)
-  }, [autoAvance, n, pausado])
+  }, [autoAvance, n, pausado, enVista])
 
   if (n === 0) return null
 
   return (
     <div
+      ref={caja}
       className={`group/carrusel relative overflow-hidden bg-papel-hueso ${className}`}
       onPointerEnter={() => setPausado(true)}
       onPointerLeave={() => setPausado(false)}

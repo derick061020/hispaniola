@@ -40,6 +40,70 @@
       })()
     </script>
 
+    <!-- [2026-12-01, auditoría de rendimiento pedida por Samuel] DOS ARRANQUES
+         ANTES DE TODO LO DEMÁS.
+
+         1) EL POSTER DEL HERO, CON PRIORIDAD ALTA. Es el elemento LCP de la
+            home (el <video> pinta su poster mientras el vídeo no está). Como es
+            una SPA, el navegador no lo veía hasta que React montaba el hero, y
+            Lighthouse medía 1,3-8 s de «retraso de carga» solo por eso. Se
+            anuncia aquí, y SOLO en la home: index.html se sirve en todas las
+            rutas y en las demás serían 48 KB tirados.
+
+         2) LOS TERCEROS, DESPUÉS DEL PRIMER PINTADO. Los dos GTM, el gtag de
+            GA4 y Clarity sumaban ~850 KB de JS y tareas de hasta 325 ms en el
+            hilo principal, todo antes de que la web pudiera pintarse. NO se
+            quita ninguno (el gtag directo se queda hasta que Samuel lo hable con
+            Miguel) y NO se pierde ningún evento: cada snippet sigue creando su
+            cola (`dataLayer`, `gtag()`, `clarity()`) en el acto, con la misma
+            marca de tiempo de `gtm.start`, y lo que se empuje mientras tanto lo
+            procesa la librería al llegar — es como funcionan esas colas. Lo
+            único que se retrasa es la DESCARGA del script: con la primera
+            interacción (toque, scroll, tecla, ratón) o, si no la hay, en cuanto
+            el navegador queda libre tras `load` (máx. 3 s más).
+            ⚠️ Coste conocido: una visita que se cierra antes de eso no llega a
+            mandar su page_view. -->
+    <script>
+      ;(function () {
+        if (location.pathname === '/') {
+          var l = document.createElement('link')
+          l.rel = 'preload'
+          l.as = 'image'
+          l.href = '/fotos/hero-video-poster.webp'
+          l.setAttribute('fetchpriority', 'high')
+          document.head.appendChild(l)
+        }
+
+        var cola = []
+        var hecho = false
+        function arranca() {
+          if (hecho) return
+          hecho = true
+          eventos.forEach(function (e) {
+            window.removeEventListener(e, arranca, opciones)
+          })
+          cola.forEach(function (f) {
+            f()
+          })
+          cola = []
+        }
+        var opciones = { passive: true, once: true }
+        var eventos = ['pointerdown', 'touchstart', 'keydown', 'scroll', 'mousemove']
+        eventos.forEach(function (e) {
+          window.addEventListener(e, arranca, opciones)
+        })
+        window.addEventListener('load', function () {
+          if ('requestIdleCallback' in window) requestIdleCallback(arranca, { timeout: 3000 })
+          else setTimeout(arranca, 1500)
+        })
+        /** Encola la carga de un script de terceros (ver el comentario de arriba). */
+        window.hspTercero = function (f) {
+          if (hecho) f()
+          else cola.push(f)
+        }
+      })()
+    </script>
+
     <!-- Google Tag Manager (GTM-TXSXRZN5, pedido por Miguel el 2026-09-04).
          Es un SEGUNDO contenedor: convive con GTM-K9NWXZ7G, que sigue abajo.
          Los dos empujan al mismo `dataLayer` y ninguno pisa al otro (cada
@@ -55,7 +119,10 @@
           dl = l != 'dataLayer' ? '&l=' + l : ''
         j.async = true
         j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl
-        f.parentNode.insertBefore(j, f)
+        // [2026-12-01] La cola ya está creada arriba; la descarga, diferida.
+        window.hspTercero(function () {
+          f.parentNode.insertBefore(j, f)
+        })
       })(window, document, 'script', 'dataLayer', 'GTM-TXSXRZN5')
     </script>
     <!-- End Google Tag Manager -->
@@ -75,7 +142,10 @@
           dl = l != 'dataLayer' ? '&l=' + l : ''
         j.async = true
         j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl
-        f.parentNode.insertBefore(j, f)
+        // [2026-12-01] La cola ya está creada arriba; la descarga, diferida.
+        window.hspTercero(function () {
+          f.parentNode.insertBefore(j, f)
+        })
       })(window, document, 'script', 'dataLayer', 'GTM-K9NWXZ7G')
     </script>
     <!-- End Google Tag Manager -->
@@ -89,8 +159,15 @@
          GTM-K9NWXZ7G ya hay configurada una etiqueta de GA4 con esta misma ID,
          cada visita se contaria dos veces: hay que mirarlo en el propio GTM,
          desde aqui no se puede saber. -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-M99L0GE3VK"></script>
     <script>
+      // [2026-12-01] Era `<script async src=…gtag/js?id=G-M99L0GE3VK>`. Se
+      // conserva tal cual (misma URL, misma ID); solo se inserta diferido.
+      window.hspTercero(function () {
+        var g = document.createElement('script')
+        g.async = true
+        g.src = 'https://www.googletagmanager.com/gtag/js?id=G-M99L0GE3VK'
+        document.head.appendChild(g)
+      })
       window.dataLayer = window.dataLayer || []
       function gtag() {
         dataLayer.push(arguments)
@@ -184,7 +261,11 @@
         t.async = 1
         t.src = 'https://www.clarity.ms/tag/' + i
         y = l.getElementsByTagName(r)[0]
-        y.parentNode.insertBefore(t, y)
+        // [2026-12-01] La cola `clarity()` ya existe; la descarga, diferida
+        // como la de GTM (ver el bloque del principio del <head>).
+        window.hspTercero(function () {
+          y.parentNode.insertBefore(t, y)
+        })
       })(window, document, 'clarity', 'script', 'y71bfoscr7')
     </script>
   </head>
