@@ -239,6 +239,8 @@ RewriteRule "^" "/index.html" [L]
     ExpiresDefault "access plus 1 year"
   </FilesMatch>
 </IfModule>
+# [2026-12-01] /assets lleva ademas su PROPIO .htaccess (1 ano + immutable,
+# lo escribe este mismo script): ver el comentario de abajo del todo.
 <FilesMatch "^index\.html$">
   <IfModule mod_headers.c>
     Header set Cache-Control "no-cache, must-revalidate"
