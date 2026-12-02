@@ -217,7 +217,7 @@ export function AntesDeReservar({ tour, ficha }: { tour: Tour; ficha: FichaTour 
           </div>
           <Link
             to="/events/party-boat"
-            className="shrink-0 self-start rounded-full bg-coral px-6 py-3 text-center text-sm font-semibold text-white transition hover:brightness-110 sm:self-auto"
+            className="shrink-0 self-start rounded-full bg-coral-boton px-6 py-3 text-center text-sm font-semibold text-white transition hover:brightness-110 sm:self-auto"
           >
             {t('See the group packages')}
           </Link>

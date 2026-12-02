@@ -283,7 +283,7 @@ function PantallaIngreso({
             <p className="text-xs text-navy-soft">{AYUDA_MODO[modo]}</p>
             <button
               type="submit"
-              className="inline-flex w-full items-center justify-center gap-2 rounded-btn bg-coral px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-coral-dark"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-btn bg-coral-boton px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-coral-texto"
             >
               {t('View my booking')}
               <ChevronRight className="size-4" aria-hidden="true" />
@@ -498,7 +498,7 @@ function BusquedaFallida({ mensaje }: { mensaje: string }) {
         </p>
         <Link
           to="/my-booking"
-          className="mt-5 inline-flex w-full items-center justify-center rounded-btn bg-coral px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-coral-dark"
+          className="mt-5 inline-flex w-full items-center justify-center rounded-btn bg-coral-boton px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-coral-texto"
         >
           {t('Try again')}
         </Link>
@@ -1000,7 +1000,7 @@ function AccionesEdicion({
           type="button"
           onClick={onGuardar}
           disabled={guardando}
-          className="rounded-btn bg-coral px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-coral-dark disabled:cursor-not-allowed disabled:opacity-50"
+          className="rounded-btn bg-coral-boton px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-coral-texto disabled:cursor-not-allowed disabled:opacity-50"
         >
           {guardando ? 'Saving…' : texto}
         </button>

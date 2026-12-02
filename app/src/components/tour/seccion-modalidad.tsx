@@ -53,12 +53,12 @@ export function SeccionModalidad({ ficha }: { ficha: FichaTour }) {
               superior»; en oro oscuro sobre claro sí, y sin gastar superficie. */}
           <span
             aria-hidden="true"
-            className="grid size-9 shrink-0 place-items-center rounded-full bg-premium-oro-claro/25 text-premium-oro-oscuro"
+            className="grid size-9 shrink-0 place-items-center rounded-full bg-premium-oro-claro/25 text-premium-oro-texto"
           >
             <Crown className="size-4" />
           </span>
           <div className="min-w-0">
-            <p className="text-eyebrow font-semibold uppercase tracking-[0.14em] text-premium-oro-oscuro">
+            <p className="text-eyebrow font-semibold uppercase tracking-[0.14em] text-premium-oro-texto">
               {modalidad.eyebrow}
             </p>
             {/* [v3 2026-08-07] Sin tope de ancho (ver comparador-premium.tsx). */}

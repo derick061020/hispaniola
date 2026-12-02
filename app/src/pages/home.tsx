@@ -111,6 +111,12 @@ export function HomePage() {
           pierde el rich snippet de FAQ de la home; la mitigación es que /faq
           (que sí lo tiene) gana peso en el menú nuevo, donde sube a la primera
           posición de «Ayuda». */}
+      {/* [2026-12-02, Samuel: Accesibilidad ~100] La home no tenía <main>: los
+          lectores de pantalla y los agentes no podían saltar al contenido. Va
+          del hero al contacto; el footer queda fuera, como su propio
+          landmark. ⚠️ src/prerender/home-estatica.tsx repite este <main>
+          alrededor del hero: si se quita aquí, se quita allí. */}
+      <main>
       <Hero />
       <Premios />
       {/* [2026-10-02, Fernando] Justo aquí: los premios son lo que dicen
@@ -139,6 +145,7 @@ export function HomePage() {
       <Reviews />
       <ReelsSociales />
       <Contacto />
+      </main>
       <Footer />
       {/* Fijo, fuera del flujo (como lo era ModalBienvenida). Vive aquí y no
           en el shell porque es un comportamiento de LA HOME. Ver el aviso de

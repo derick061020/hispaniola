@@ -240,7 +240,7 @@ function CardBarco({
               className={`rounded-full px-5 py-2.5 text-sm font-semibold transition ${
                 esActivo
                   ? 'bg-aqua-tint text-aqua-dark ring-1 ring-aqua-dark'
-                  : 'bg-coral text-white hover:brightness-110'
+                  : 'bg-coral-boton text-white hover:brightness-110'
               }`}
             >
               {esActivo ? t('Selected') : t('Choose this boat')}

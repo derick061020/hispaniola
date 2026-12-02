@@ -49,6 +49,10 @@ export function InstalacionesPage() {
         descripcion={t('A full complex in Punta Cana: open-air marine museum, biology lab, our own kitchens, shop and offices.')}
         ruta="/facilities"
       />
+      {/* [2026-12-02, Samuel: Accesibilidad ~100 en Lighthouse] La página no tenía <main>:
+         Lighthouse (landmark-one-main) pedía exactamente uno. Envuelve del hero al
+         contenido; el Footer queda fuera, como landmark propio. */}
+      <main>
       <HeroInterna ctaHref="/tours">
         <CabeceraInterna
           eyebrow={INSTALACIONES.eyebrow}
@@ -85,6 +89,7 @@ export function InstalacionesPage() {
       <div className="mx-auto max-w-contenido px-5 pb-12 sm:px-10 lg:pb-16">
         <ZonasInstalaciones />
       </div>
+      </main>
 
       <Footer />
     </div>

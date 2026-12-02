@@ -66,10 +66,24 @@ export function useExperienciaScroll(
     const palabraApagada = tokenNum(cs, '--exp-palabra-apagada', 0.18)
     const palabraStagger = tokenNum(cs, '--exp-palabra-stagger', 0.055)
 
+    // [2026-12-02, Samuel: Accesibilidad ~100 en Lighthouse] EL APAGADO SE
+    // ARMA CON EL PRIMER SCROLL, no al montar. `.from()` deja las palabras a
+    // opacidad 0,18 en cuanto se crea, y esta sección está muy por debajo de
+    // la primera pantalla: quien no ha hecho scroll —un lector de pantalla,
+    // un agente, Lighthouse— leía el párrafo casi invisible (contraste 1,3:1,
+    // 60 palabras marcadas). Para quien hace scroll no cambia nada: el primer
+    // scroll ocurre muy arriba, y el apagado ya está puesto mucho antes de que
+    // el párrafo entre en pantalla. Si la página carga ya desplazada (volver
+    // atrás), se arma en el acto, como antes.
+    let ctx: gsap.Context | null = null
+    const arma = () => {
+      if (ctx) return
+      ctx = crea()
+    }
     // context scopea los selectores DENTRO de la sección y hace revert() en un
     // solo paso (limpia el timeline, el ScrollTrigger y los estilos inline que
     // GSAP dejó) — clave con StrictMode, que monta/desmonta el efecto 2 veces.
-    const ctx = gsap.context(() => {
+    const crea = () => gsap.context(() => {
       const tl = gsap.timeline({
         defaults: { ease: 'none' }, // el scroll ES la curva; sin easing propio
         scrollTrigger: {
@@ -98,6 +112,12 @@ export function useExperienciaScroll(
       tl.from('.exp-linea', { autoAlpha: 0, y, stagger }, '<')
     }, section)
 
-    return () => ctx.revert()
+    if (window.scrollY > 0) arma()
+    else window.addEventListener('scroll', arma, { once: true, passive: true })
+
+    return () => {
+      window.removeEventListener('scroll', arma)
+      ctx?.revert()
+    }
   }, [sectionRef, activo])
 }

@@ -65,6 +65,10 @@ export function ToursYEventosPage() {
         )}
         ruta="/tours-and-events"
       />
+      {/* [2026-12-02, Samuel: Accesibilidad ~100 en Lighthouse] La página no tenía <main>:
+         Lighthouse (landmark-one-main) pedía exactamente uno. Envuelve del hero al
+         contenido; el Footer queda fuera, como landmark propio. */}
+      <main>
       <SchemaJsonLd
         datos={schemaListado(t('Tours & events in Punta Cana'), [
           ...TOURS_ESCAPARATE.map((tour) => ({ nombre: tour.nombre, ruta: `/tours/${tour.slug}` })),
@@ -87,6 +91,7 @@ export function ToursYEventosPage() {
           2026-10-02). El detalle, en la cabecera de cada rejilla. */}
       <ToursGrid compacta />
       <EventosGrid conCabecera compacta />
+      </main>
 
       <Footer />
 

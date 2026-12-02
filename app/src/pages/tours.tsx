@@ -40,6 +40,10 @@ export function ToursPage() {
         )}
         ruta="/tours"
       />
+      {/* [2026-12-02, Samuel: Accesibilidad ~100 en Lighthouse] La página no tenía <main>:
+         Lighthouse (landmark-one-main) pedía exactamente uno. Envuelve del hero al
+         contenido; el Footer queda fuera, como landmark propio. */}
+      <main>
       {/* El CTA del header apunta a la rejilla de ESTA página, no a la de la
           home: aquí el destino está justo debajo. */}
       <HeroInterna ctaHref="#tours">
@@ -53,6 +57,7 @@ export function ToursPage() {
       </HeroInterna>
 
       <ToursGrid sinCabecera />
+      </main>
 
       <Footer />
     </div>

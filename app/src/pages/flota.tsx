@@ -79,6 +79,10 @@ export function FlotaPage() {
         descripcion={t('The Hispaniola Aquatic Adventures fleet: sailing and power catamarans, speedboats and the event catamaran, each with video, gallery and a full spec sheet.')}
         ruta="/fleet"
       />
+      {/* [2026-12-02, Samuel: Accesibilidad ~100 en Lighthouse] La página no tenía <main>:
+         Lighthouse (landmark-one-main) pedía exactamente uno. Envuelve del hero al
+         contenido; el Footer queda fuera, como landmark propio. */}
+      <main>
       <HeroInterna ctaHref="/tours">
         {/* [v3 2026-08-06, WEBSITE - NOSOTROS pag. 3] Titular APROBADO. El
             cliente escribe «QUITAR LA FRASE DEBAJO Y PONER…», asi que el lead
@@ -157,6 +161,7 @@ export function FlotaPage() {
           es el tramo de papel que separa la banda del footer (ver arriba). El día
           que entre una sección nueva, va aquí dentro. */}
       <div className="mx-auto max-w-contenido px-5 pb-12 pt-12 sm:px-10 lg:pb-16 lg:pt-16" />
+      </main>
 
       <Footer />
     </div>

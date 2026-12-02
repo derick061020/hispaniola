@@ -9,7 +9,7 @@
  *  es lo que garantiza que las dos configuraciones no se separen nunca: si se
  *  añade un redirect en `vercel.json`, aparece solo en el `.htaccess`.
  */
-import { copyFileSync, readFileSync, writeFileSync } from 'node:fs'
+import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { dirname, join } from 'node:path'
 
@@ -64,10 +64,23 @@ for (const r of fotos) {
 
 lineas.push(
   '',
-  '# --- SPA: toda ruta que no sea un fichero real la pinta React ---',
+  // [2026-12-02, Samuel: «Agentic Browsing» 100 en Lighthouse 13] Los
+  // ficheros que leen agentes y rastreadores NO pasan por la regla SPA. Antes,
+  // `/.well-known/ai-catalog.json` (y cualquier otra ruta de /.well-known que
+  // no existiera) devolvía la web entera con 200 text/html, y Lighthouse lo da
+  // por un catálogo roto («Malformed JSON»). Si el fichero existe se sirve tal
+  // cual (p. ej. el de Apple Pay de /.well-known); si no, 404 de verdad.
+  '# --- Ficheros para agentes y rastreadores: reales o 404, nunca la SPA ---',
+  'RewriteCond %{REQUEST_FILENAME} !-f',
+  'RewriteRule "^(\\.well-known/|robots\\.txt$|sitemap\\.xml$|llms\\.txt$)" - [R=404,L]',
+  '',
+  // [2026-12-02] La SPA sale de app.html, no de index.html: index.html es ya
+  // solo la home, con su cabecera prerenderizada (scripts/prerender.mjs). Si
+  // las demás rutas lo recibieran, verían un instante el hero de la home.
+  '# --- SPA: toda ruta que no sea un fichero real la pinta React (app.html) ---',
   'RewriteCond %{REQUEST_FILENAME} !-f',
   'RewriteCond %{REQUEST_FILENAME} !-d',
-  'RewriteRule "^" "/index.html" [L]',
+  'RewriteRule "^" "/app.html" [L]',
   '',
   '# --- Cache ---',
   '# Los ficheros de /assets llevan hash en el nombre: cachearlos un ano es',
@@ -81,13 +94,13 @@ lineas.push(
   '</IfModule>',
   '# [2026-12-01] /assets lleva ademas su PROPIO .htaccess (1 ano + immutable,',
   '# lo escribe este mismo script): ver el comentario de abajo del todo.',
-  '<FilesMatch "^index\\.html$">',
+  '<FilesMatch "^(index|app)\\.html$">',
   '  <IfModule mod_headers.c>',
   '    Header set Cache-Control "no-cache, must-revalidate"',
   '  </IfModule>',
   '</FilesMatch>',
   '',
-  'ErrorDocument 404 /index.html',
+  'ErrorDocument 404 /app.html',
   '',
 )
 
@@ -125,7 +138,17 @@ writeFileSync(
 // el .htaccess. Es una copia literal del index (la SPA resuelve la ruta en el
 // navegador), asi que tiene que regenerarse en CADA build o serviria el JS
 // viejo a quien caiga en una URL inexistente.
-copyFileSync(join(raiz, 'dist', 'index.html'), join(raiz, 'dist', '404.html'))
+// [2026-12-02] Copia de app.html (el HTML de la SPA sin prerender), no de
+// index.html, que ahora es solo la home.
+copyFileSync(join(raiz, 'dist', 'app.html'), join(raiz, 'dist', '404.html'))
+
+// [2026-12-02] En /.well-known, un 404 de texto plano y no la web: lo que
+// llega aquí es un agente buscando un fichero, no una persona.
+mkdirSync(join(raiz, 'dist', '.well-known'), { recursive: true })
+writeFileSync(
+  join(raiz, 'dist', '.well-known', '.htaccess'),
+  ['# Generado por scripts/genera-htaccess.mjs — no editar a mano.', 'ErrorDocument 404 "Not Found"', ''].join('\n'),
+)
 
 console.log(
   `.htaccess + 404.html generados: ${vercel.redirects.length} redirecciones + ${fotos.length} fotos renombradas + SPA + cache`,

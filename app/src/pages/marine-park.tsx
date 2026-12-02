@@ -33,6 +33,10 @@ export function MarineParkPage() {
         descripcion={t('Our protected marine area in Punta Cana: an underwater museum, coral restoration, green sea turtles and artificial reefs.')}
         ruta="/marine-park"
       />
+      {/* [2026-12-02, Samuel: Accesibilidad ~100 en Lighthouse] La página no tenía <main>:
+         Lighthouse (landmark-one-main) pedía exactamente uno. Envuelve del hero al
+         contenido; el Footer queda fuera, como landmark propio. */}
+      <main>
       <HeroInterna
         ctaHref="/tours"
         imagen={{ src: `/fotos/${MARINE_PARK.heroFoto}.webp`, alt: MARINE_PARK.heroFotoAlt }}
@@ -141,6 +145,7 @@ export function MarineParkPage() {
           .
         </p>
       </div>
+      </main>
 
       <Footer />
     </div>

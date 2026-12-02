@@ -134,11 +134,15 @@ export function Logo({
 
   // [2026-12-01] Hueco del mismo tamaño mientras llegan los trazados.
   if (!geo) {
+    // [2026-12-02, PageSpeed móvil] `block`, como el SVG (.logo-marca es
+    // display:block). Con `inline-block` el hueco se sentaba en la línea de
+    // texto y la cabecera crecía 7 px mientras llegaban los trazados; al
+    // llegar, el hero entero saltaba (CLS 0,12 medido en Lighthouse móvil).
     return (
       <span
         role="img"
         aria-label="Hispaniola Aquatic Adventures"
-        className={`inline-block ${className}`}
+        className={`block ${className}`}
         style={{ width: anchoRender, height: altoRender, marginBlock: holgura }}
       />
     )

@@ -89,6 +89,10 @@ export function ArticuloPage() {
   return (
     <div className="bg-papel">
       <Meta titulo={articulo.titulo} descripcion={articulo.extracto} ruta={`/blog/${articulo.slug}`} />
+      {/* [2026-12-02, Samuel: Accesibilidad ~100 en Lighthouse] La página no tenía <main>:
+         Lighthouse (landmark-one-main) pedía exactamente uno. Envuelve del hero al
+         contenido; el Footer queda fuera, como landmark propio. */}
+      <main>
 
       <HeroInterna
         ctaHref="/tours"
@@ -228,6 +232,7 @@ export function ArticuloPage() {
           <Newsletter />
         </div>
       </article>
+      </main>
 
       <Footer />
     </div>

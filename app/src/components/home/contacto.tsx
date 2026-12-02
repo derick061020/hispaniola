@@ -591,6 +591,17 @@ export function Contacto({ mostrarEncabezado = true }: { mostrarEncabezado?: boo
                 <form
                   onSubmit={(e) => void enviar(e)}
                   className="flex h-full flex-col"
+                  // [2026-12-02, Samuel: «Agentic Browsing» en Lighthouse 13]
+                  // WebMCP declarativo: un agente (con permiso del visitante)
+                  // ve este formulario como una herramienta con nombre y
+                  // descripción, y rellena los campos por su `name`. Sin
+                  // `toolautosubmit`: enviar lo sigue pulsando la persona.
+                  // Se pasan con spread porque TS no conoce los atributos.
+                  {...{
+                    toolname: 'contact_hispaniola',
+                    tooldescription:
+                      'Send a message to the Hispaniola Aquatic Adventures team (catamaran tours and events in Punta Cana). Fields: name, email, optional phone/WhatsApp, subject and message. The person reviews and sends it.',
+                  }}
                 >
                   {/* [v3 2026-08-06, WEBSITE - INICIO pág. 6] Título y bajada
                       APROBADOS: «¿Prefieres que te escribamos?» → «How can we

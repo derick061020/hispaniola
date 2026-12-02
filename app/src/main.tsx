@@ -1,4 +1,4 @@
-import { StrictMode } from 'react'
+import { StrictMode, startTransition } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
 import './index.css'
@@ -19,7 +19,31 @@ iniciaPausaAnimaciones()
 // lib/i18n/nucleo.ts). Quien entra en inglés no espera nada; quien entra en
 // español espera al trozo del diccionario, que se pide en paralelo con el resto.
 // Si el trozo no llega (red caída), se pinta igual: en inglés, no en blanco.
-void preparaIdioma().catch(() => {}).then(() => createRoot(document.getElementById('root')!).render(
+//
+// [2026-12-02, PageSpeed móvil 90+] En la home, la hoja de estilos completa ya
+// no bloquea el pintado: el HTML trae la cabecera prerenderizada con su CSS
+// crítico en línea y la hoja llega con `media="print"` hasta cargar (ver
+// scripts/prerender.mjs). React pinta la home ENTERA, así que espera a esa
+// hoja: si montara antes, las secciones de abajo saldrían un instante sin
+// estilo y saltarían al llegar (CLS). En el resto de rutas la hoja es normal
+// y ya está cargada: no se espera nada.
+function hojaCompleta(): Promise<void> {
+  const hoja = document.querySelector<HTMLLinkElement>('link[rel="stylesheet"][media="print"]')
+  if (!hoja || hoja.sheet) return Promise.resolve()
+  return new Promise((listo) => {
+    hoja.addEventListener('load', () => listo(), { once: true })
+    hoja.addEventListener('error', () => listo(), { once: true })
+  })
+}
+
+// [2026-12-02, PageSpeed móvil 90+] El primer render va en `startTransition`:
+// React lo hace a trozos (cede el hilo cada ~5 ms) en vez de en una sola tarea
+// de ~440 ms (medida en un móvil simulado), que era lo que más sumaba al
+// «Total Blocking Time». El visitante no ve la diferencia: lo que hay en
+// pantalla mientras tanto es la cabecera prerenderizada.
+void Promise.all([preparaIdioma().catch(() => {}), hojaCompleta()]).then(() => {
+  const raiz = createRoot(document.getElementById('root')!)
+  startTransition(() => raiz.render(
   <StrictMode>
     <BrowserRouter>
       {/* Envuelve al router, no al reves: al cambiar de idioma se remonta el
@@ -36,4 +60,5 @@ void preparaIdioma().catch(() => {}).then(() => createRoot(document.getElementBy
       </ProveedorIdioma>
     </BrowserRouter>
   </StrictMode>,
-))
+  ))
+})

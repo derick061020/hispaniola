@@ -16,6 +16,10 @@ export function FaqPage() {
         descripcion={t('Bookings and payments, what to bring, food, weather and children: the 17 most frequently asked questions about Hispaniola’s tours.')}
         ruta="/faq"
       />
+      {/* [2026-12-02, Samuel: Accesibilidad ~100 en Lighthouse] La página no tenía <main>:
+         Lighthouse (landmark-one-main) pedía exactamente uno. Envuelve del hero al
+         contenido; el Footer queda fuera, como landmark propio. */}
+      <main>
       <HeroInterna ctaHref="/tours">
         <CabeceraFaq />
       </HeroInterna>
@@ -23,6 +27,7 @@ export function FaqPage() {
       <div className="mx-auto max-w-5xl px-5 py-12 sm:px-10 lg:py-16">
         <CategoriasFaq />
       </div>
+      </main>
 
       <Footer />
     </div>

@@ -179,7 +179,7 @@ export function PagoSaldo({
         <button
           type="button"
           onClick={() => setAbierto(true)}
-          className="w-full rounded-btn bg-coral px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-coral-dark"
+          className="w-full rounded-btn bg-coral-boton px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-coral-texto"
         >
           {t('Pay the balance online ·')}{' '}{formatoDinero(saldo)}
         </button>
@@ -281,7 +281,7 @@ export function PagoSaldo({
               ? yendoAPaypal
               : procesando || preparando || !completa
           }
-          className="flex flex-1 items-center justify-center gap-2 rounded-btn bg-coral px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-coral-dark disabled:cursor-not-allowed disabled:opacity-50"
+          className="flex flex-1 items-center justify-center gap-2 rounded-btn bg-coral-boton px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-coral-texto disabled:cursor-not-allowed disabled:opacity-50"
         >
           {procesando || yendoAPaypal ? (
             <>

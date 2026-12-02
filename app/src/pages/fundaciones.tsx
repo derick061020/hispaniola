@@ -157,7 +157,7 @@ export function FundacionesPage() {
       <section className="mt-12">
         <h2 className="text-sm font-semibold uppercase tracking-wide text-navy-soft">Botones</h2>
         <div className="mt-4 flex flex-wrap items-center gap-3 rounded-card bg-papel p-6 ring-1 ring-linea">
-          <button className="rounded-btn bg-coral px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-coral-dark">
+          <button className="rounded-btn bg-coral-boton px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-coral-texto">
             Ver disponibilidad
           </button>
           <button className="rounded-btn border border-aqua px-5 py-2.5 text-sm font-semibold text-aqua transition hover:bg-aqua-tint">

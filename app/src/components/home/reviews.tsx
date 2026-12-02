@@ -384,7 +384,7 @@ export function Reviews() {
             href={URL_RESENA_GOOGLE}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center rounded-btn bg-coral px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-coral-dark"
+            className="inline-flex items-center justify-center rounded-btn bg-coral-boton px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-coral-texto"
           >
             {t('Leave us a review')}
           </a>

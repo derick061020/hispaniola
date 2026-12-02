@@ -146,7 +146,17 @@ export function CarruselImagenes({
               cercano en vez de entre dos. No se estira más en vertical a
               propósito — el `z-20` se comería los toques del título de la
               card, que empieza justo debajo de la foto. */}
-          <div className="absolute inset-x-0 bottom-2.5 z-20 flex justify-center gap-2">
+          {/* [2026-12-02, Samuel: Accesibilidad ~100 en Lighthouse] EL BOTÓN
+              MIDE 24×24 Y EL PUNTO SE DIBUJA DENTRO. La zona del `before` no
+              contaba: Lighthouse (y WCAG 2.5.8) miden la caja del botón, que
+              era de 6×6 — 20 avisos de «diana demasiado pequeña» en la home.
+              Ahora el botón es la diana (24×24, el mínimo AA) y el punto, un
+              <span> centrado que sigue midiendo 6px (16px el activo). Lo único
+              que cambia a la vista: los puntos quedan a 24px de centro a
+              centro en vez de 14. En vertical crece 9px por arriba y por
+              abajo del punto, dentro de la foto (el punto sigue a 10px del
+              borde: bottom-0.5 + 9px de aire = 2,5). */}
+          <div className="absolute inset-x-0 bottom-0.5 z-20 flex justify-center">
             {imagenes.map((foto, i) => (
               <button
                 key={foto}
@@ -154,10 +164,15 @@ export function CarruselImagenes({
                 onClick={() => ir(i)}
                 aria-label={`Go to photo ${i + 1} of ${n}`}
                 aria-current={i === indice}
-                className={`relative h-1.5 rounded-chip shadow-sm transition-all before:absolute before:-inset-x-1 before:-inset-y-3 before:content-[''] ${
-                  i === indice ? 'w-4 bg-white' : 'w-1.5 bg-white/60 hover:bg-white/80'
-                }`}
-              />
+                className="group/punto grid size-6 place-items-center"
+              >
+                <span
+                  aria-hidden="true"
+                  className={`h-1.5 rounded-chip shadow-sm transition-all ${
+                    i === indice ? 'w-4 bg-white' : 'w-1.5 bg-white/60 group-hover/punto:bg-white/80'
+                  }`}
+                />
+              </button>
             ))}
           </div>
         </>

@@ -128,7 +128,13 @@ export function SliderComida({
           todavía porque el mosaico de la ficha llega a 10 fotos: diez dianas
           de 6px separadas por 4 son una lotería. */}
       {fotos.length > 1 ? (
-        <div className="pointer-events-none absolute inset-x-0 bottom-2 flex items-center justify-center gap-2">
+        /* [2026-12-02, Samuel: Accesibilidad ~100 en Lighthouse] EL BOTÓN MIDE
+           24×24 Y EL PUNTO SE DIBUJA DENTRO (igual que ui/carrusel-imagenes.tsx).
+           El `before` transparente no cuenta para target-size: Lighthouse mide
+           la caja del botón, que era de 4×6. Sin `gap`: 24px de diana ya los
+           separan (10 fotos = 240px, caben en 390px). `bottom-0` en vez de
+           `bottom-2`: el centro del punto queda a 12px del borde, antes a 11. */
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-center justify-center">
           {fotos.map((f, i) => (
             <button
               key={f}
@@ -136,10 +142,15 @@ export function SliderComida({
               onClick={() => setIndice(i)}
               aria-label={`See photo ${i + 1} of ${fotos.length}`}
               aria-current={i === indice}
-              className={`pointer-events-auto relative h-1.5 rounded-full transition-all duration-300 before:absolute before:-inset-x-1 before:-inset-y-3 before:content-[''] motion-reduce:transition-none ${
-                i === indice ? 'w-4 bg-white' : 'w-1.5 bg-white/55 hover:bg-white/80'
-              }`}
-            />
+              className="group/punto pointer-events-auto grid size-6 place-items-center"
+            >
+              <span
+                aria-hidden="true"
+                className={`h-1.5 rounded-full transition-all duration-300 motion-reduce:transition-none ${
+                  i === indice ? 'w-4 bg-white' : 'w-1.5 bg-white/55 group-hover/punto:bg-white/80'
+                }`}
+              />
+            </button>
           ))}
         </div>
       ) : null}

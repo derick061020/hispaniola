@@ -56,6 +56,10 @@ export function PorQueReservarPage() {
         descripcion={t('We are the owner, not a middleman. What each piece of the tour would cost separately, how we compare with the rest, and the 19 reasons to book direct.')}
         ruta="/why-book-direct"
       />
+      {/* [2026-12-02, Samuel: Accesibilidad ~100 en Lighthouse] La página no tenía <main>:
+         Lighthouse (landmark-one-main) pedía exactamente uno. Envuelve del hero al
+         contenido; el Footer queda fuera, como landmark propio. */}
+      <main>
       {/* anchoCompleto: el CTA vive en una columna derecha (pedido de Samuel),
           y con la caja de max-w-4xl del hero compartido quedaba a media
           pantalla en vez de en el borde derecho. */}
@@ -70,6 +74,7 @@ export function PorQueReservarPage() {
         <Ubicacion />
         <Cierre />
       </div>
+      </main>
 
       <Footer />
     </div>

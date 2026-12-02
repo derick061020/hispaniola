@@ -199,7 +199,10 @@ export function Experiencia() {
               y el cierre. Lleva al grid de tours (#tours), justo debajo. */}
           <Link
             to="/tours-and-events"
-            className="exp-linea group mt-8 inline-flex items-center gap-1.5 text-lead font-semibold text-coral transition-colors hover:text-coral-dark"
+            // [2026-12-02, Samuel: Accesibilidad ~100] coral-texto y no coral: el coral
+            // de marca sobre blanco da 3,35:1 (AA pide 4,5). Hover a navy: coral-dark
+            // es MÁS CLARO que coral-texto y el hover se habría apagado.
+            className="exp-linea group mt-8 inline-flex items-center gap-1.5 text-lead font-semibold text-coral-texto transition-colors hover:text-navy"
           >
             {t('See availability')}
             <span aria-hidden className="transition-transform duration-200 motion-safe:group-hover:translate-x-1">

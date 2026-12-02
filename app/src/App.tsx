@@ -2,6 +2,7 @@ import { lazy, Suspense } from 'react'
 import { Routes, Route, Navigate, useParams } from 'react-router-dom'
 import { HomePage } from '@/pages/home'
 import { ScrollAlNavegar } from '@/lib/scroll-al-navegar'
+import { HerramientasAgentes } from '@/lib/herramientas-agentes'
 import { NavFlotante } from '@/components/home/nav-flotante'
 import { AvisoMuseo } from '@/components/ui/aviso-museo'
 import { Topbar } from '@/components/home/topbar'
@@ -178,6 +179,9 @@ function App() {
       {/* React Router no resetea el scroll al navegar — sin esto, entrar a una
           ficha desde el footer de la home aterriza con el scroll al fondo. */}
       <ScrollAlNavegar />
+      {/* [2026-12-02] Herramientas WebMCP para agentes de IA (no pinta nada).
+          Ver lib/herramientas-agentes.tsx. */}
+      <HerramientasAgentes />
       {/* Fuera de <Routes>: en flujo normal (no fixed, a diferencia de
           NavFlotante), así queda ANTES del hero de cada página con su propio
           fondo blanco — nunca dentro de la caja del hero. */}

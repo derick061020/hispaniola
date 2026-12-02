@@ -304,8 +304,8 @@
   ],
   "rewrites": [
     {
-      "source": "/(.*)",
-      "destination": "/index.html"
+      "source": "/((?!\\.well-known/|robots\\.txt$|sitemap\\.xml$|llms\\.txt$).*)",
+      "destination": "/app.html"
     }
   ]
 }

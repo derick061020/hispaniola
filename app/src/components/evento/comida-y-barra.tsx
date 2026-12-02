@@ -24,7 +24,7 @@ import { t } from '@/lib/i18n'
 function Paso({ numero, titulo }: { numero: string; titulo: string }) {
   return (
     <div className="flex items-center gap-3">
-      <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-coral text-xs font-bold text-white">
+      <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-coral-boton text-xs font-bold text-white">
         {numero}
       </span>
       <TituloSeccion>{titulo}</TituloSeccion>

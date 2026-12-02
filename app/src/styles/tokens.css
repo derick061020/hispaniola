@@ -97,6 +97,15 @@
   --color-coral: #ef5b44; /* CTA de reserva */
   --color-coral-dark: #d6432c; /* hover del CTA */
   --color-coral-texto: #c53b25; /* coral para TEXTO pequeño sobre blanco: 5,1:1 (AA). coral-dark da 4,47:1 */
+  /* [2026-12-02, Samuel: Accesibilidad ~100 en Lighthouse] FONDO de botón con
+     texto blanco. El blanco sobre --color-coral da 3,36:1 y AA pide 4,5:1 para
+     texto de 14-16px: Lighthouse lo marcaba en todos los CTA de la home. Es el
+     mismo coral un 15 % más oscuro (mismo tono), el más claro que pasa: 4,62:1.
+     --color-coral NO cambia: sigue siendo el acento de marca (bordes, chips,
+     iconos, decoración). Su hover es --color-coral-texto (5,2:1), más oscuro
+     aún, para que el hover no baje del mínimo. Los CTA «fancy» con degradado
+     (--gradiente-boton-coral) no se han tocado. */
+  --color-coral-boton: #c94b38;
   --color-menta: #e7f5ef; /* fondo de panel de precio */
   --color-menta-texto: #0c7a5e; /* precio dentro del panel */
   --color-linea: #dfe6ea; /* bordes hairline */
@@ -146,7 +155,10 @@
      porque no es el único camino al canal (la fila de teléfono/email del
      mismo carril y el Topbar lo repiten en texto legible). Si algún día se
      prioriza AA por encima del reconocimiento, el reemplazo es #128c7e (el
-     verde oscuro secundario de WhatsApp, 4.14:1) o navy sobre el verde. */
+     verde oscuro secundario de WhatsApp, 4.14:1) o navy sobre el verde.
+     [2026-12-02, Samuel: Accesibilidad ~100 en Lighthouse] Ese día llegó: el
+     Boton tono="whatsapp" lleva tinta NAVY sobre este mismo verde (7,76:1).
+     El verde no cambia. */
   --color-whatsapp: #25d366;
   --color-whatsapp-dark: #1da851;
 
@@ -244,6 +256,12 @@
      acabarían siendo DOS variables de Figma que nadie sabría cuál usar. */
   --color-premium-oro-oscuro: #8c6d16; /* el borde hundido del degradado */
   --color-premium-oro-claro: #f0d98c; /* champán — la luz que cruza la lámina */
+  /* [2026-12-02, Samuel: Accesibilidad ~100 en Lighthouse] ORO PARA TEXTO
+     SOBRE CLARO. --color-premium-oro-oscuro (#8c6d16) da 4,29:1 sobre #eef1f4
+     (el gris de la cabecera del menú del tour) y AA pide 4,5. Mismo tono,
+     un 5% más oscuro: 4,64:1 sobre #eef1f4 y 5,27:1 sobre blanco. El
+     -oscuro original se queda para degradados y bordes (ahí no es texto). */
+  --color-premium-oro-texto: #856815;
 
   /* [v2 2026-07-28] Oro del SELLO de TripAdvisor. NO es --color-premium-oro:
      ese es nuestro acento de marca (#c9a227, apagado, para el bloque oscuro);
