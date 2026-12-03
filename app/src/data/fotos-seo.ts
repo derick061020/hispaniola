@@ -31,9 +31,13 @@ import { t } from '@/lib/i18n'
 
 export type FotoSeo = { alt: string; title: string; caption?: string }
 
+// [2026-12-03, Melvin] Ningún alt ni caption dice ya «protected» (reefs,
+// waters): la empresa no afirma que la zona sea un área protegida. El NOMBRE
+// de archivo `sea-turtle-punta-cana-protected-waters` se queda: es una URL ya
+// publicada y renombrarla obligaría a otra redirección 301.
 export const FOTOS_SEO: Record<string, FotoSeo> = {
-  "caribbean-escape-guided-snorkeling-bavaro": { alt: "Guided snorkeling in the protected coral reefs of Bávaro", title: "Guided snorkeling in Bávaro – Caribbean Escape" },
-  "guided-snorkeling-coral-reef-bavaro": { alt: "Guided snorkeling in the protected coral reefs of Bávaro", title: "Guided snorkeling – Caribbean Escape", caption: "Snorkel among sergeant majors and brain coral on the protected reefs of Bávaro, with a guide in the water." },
+  "caribbean-escape-guided-snorkeling-bavaro": { alt: "Guided snorkeling in the coral reefs of Bávaro", title: "Guided snorkeling in Bávaro – Caribbean Escape" },
+  "guided-snorkeling-coral-reef-bavaro": { alt: "Guided snorkeling in the coral reefs of Bávaro", title: "Guided snorkeling – Caribbean Escape", caption: "Snorkel among sergeant majors and brain coral on the reefs of Bávaro, with a guide in the water." },
   "couple-coconuts-beach-punta-cana": { alt: "Couple relaxing with fresh coconuts on a beach in Punta Cana", title: "Beach stop – Caribbean Escape" },
   "snorkelers-coral-reef-bavaro": { alt: "Snorkelers exploring the coral reefs of Bávaro", title: "Snorkeling over the reef – Hispaniola Aquatic Adventures" },
   "tropical-fish-coral-reef-bavaro": { alt: "Tropical fish swimming around Bávaro coral reefs", title: "Tropical fish – Caribbean Escape" },
@@ -43,7 +47,7 @@ export const FOTOS_SEO: Record<string, FotoSeo> = {
   "seafood-lunch-aboard-catamaran-punta-cana": { alt: "Guests enjoying a fresh seafood lunch aboard a catamaran in Punta Cana", title: "Seafood lunch on board – Caribbean Escape" },
   "couple-catamaran-cruise-punta-cana": { alt: "Couple enjoying a Caribbean catamaran cruise in Punta Cana", title: "Couples on board – Caribbean Escape" },
   "small-group-catamaran-punta-cana": { alt: "Small group catamaran experience in Punta Cana", title: "Small group – Caribbean Escape" },
-  "sea-turtle-punta-cana-protected-waters": { alt: "Sea turtle swimming in Punta Cana protected waters", title: "Sea turtle – Hispaniola Aquatic Adventures", caption: "Sea turtles are often spotted in the protected waters off Bávaro." },
+  "sea-turtle-punta-cana-protected-waters": { alt: "Sea turtle swimming in the waters of Punta Cana", title: "Sea turtle – Hispaniola Aquatic Adventures", caption: "Sea turtles are often spotted in the waters off Bávaro." },
   "guests-coral-nursery-tanks-punta-cana": { alt: "Guests learning about coral restoration at nursery tanks in Punta Cana", title: "Coral restoration visit – Caribbean Escape" },
   "sailing-catamaran-palm-beach-punta-cana": { alt: "Catamaran anchored off a palm-lined beach in Punta Cana with guests on deck", title: "Catamaran at the beach – Hispaniola Aquatic Adventures" },
   "santa-maria-catamaran-group-punta-cana": { alt: "Group of guests cheering aboard the Santa Maria catamaran in Punta Cana", title: "Santa Maria catamaran – Caribbean Escape" },
@@ -54,7 +58,7 @@ export const FOTOS_SEO: Record<string, FotoSeo> = {
   "coral-nursery-snorkeling-bavaro": { alt: "Coral nursery snorkeling experience in Bávaro", title: "Coral nursery – Coral Quest", caption: "Snorkelers visit the coral trees where new fragments grow before being replanted." },
   "kids-guided-snorkeling-punta-cana": { alt: "Kids enjoying a guided snorkeling experience in Punta Cana", title: "Kids snorkeling – Coral Quest" },
   "snorkeler-coral-reef-wall-bavaro": { alt: "Guest snorkeling along a coral reef wall in Bávaro", title: "Reef snorkeling – Coral Quest" },
-  "sea-turtles-shallow-water-punta-cana": { alt: "Sea turtles swimming in the shallow protected waters of Punta Cana", title: "Sea turtles – Hispaniola Aquatic Adventures" },
+  "sea-turtles-shallow-water-punta-cana": { alt: "Sea turtles swimming in the shallow waters of Punta Cana", title: "Sea turtles – Hispaniola Aquatic Adventures" },
   "marine-conservation-education-punta-cana": { alt: "Marine conservation educational experience in Punta Cana", title: "Marine conservation talk – Coral Quest", caption: "Before sailing, a marine biologist explains how corals are rescued and grown in the nursery tanks." },
   "guide-showing-coral-family-catamaran": { alt: "Guide showing a coral fragment to a family aboard a catamaran in Punta Cana", title: "Coral talk on board – Coral Quest" },
   "coral-nursery-tanks-visitors-punta-cana": { alt: "Visitors at the coral nursery tanks of a marine conservation center in Punta Cana", title: "Coral nursery tanks – Coral Quest" },

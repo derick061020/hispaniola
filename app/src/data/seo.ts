@@ -35,14 +35,16 @@ export const SEO_POR_RUTA: Record<string, SeoRuta> = {
   '/tours/coral-quest': {
     titulo: 'Coral Reef Snorkeling Tour in Punta Cana | All Ages',
     descripcion:
-      'Snorkeling tour in Punta Cana for all ages: coral nursery, symbolic coral planting, underwater museum and protected reefs. Marine biologist on board.',
+      // [2026-12-03, Melvin] Sin «protected reefs».
+      'Snorkeling tour in Punta Cana for all ages: coral nursery, symbolic coral planting, underwater museum and the reefs of our exclusive Marine Park. Marine biologist on board.',
   },
   // objetivo: punta cana snorkeling excursions · 257 impresiones
   '/tours/caribbean-escape': {
     // [2026-10-30] PDF HAA-LEG-002 §8: edad mínima 15, no «solo adultos». ⚠️ Título SEO: avisar a Marketing.
     titulo: 'Catamaran Snorkeling Tour in Punta Cana for Ages 15+',
     descripcion:
-      'Catamaran in Punta Cana for ages 15+: protected reef snorkeling, underwater museum, secluded beach and chef-cooked lunch on board.',
+      // [2026-12-03, Melvin] Sin «protected reef snorkeling».
+      'Catamaran in Punta Cana for ages 15+: reef snorkeling in our exclusive Marine Park, underwater museum, secluded beach and chef-cooked lunch on board.',
   },
   // objetivo: isla saona tours 828 + saona island excursion 357
   '/tours/saona-island': {

@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom'
 import { Minus, Plus, Users, Tag, ArrowDown, BadgeCheck, Heart, Share2, Check } from 'lucide-react'
 import * as FancyButton from '@/components/alignui/fancy-button'
 import * as CompactButton from '@/components/alignui/compact-button'
-import { EnlacePrototipo } from '@/components/ui/enlace-prototipo'
 import { ChecksTicker } from '@/components/ui/checks-ticker'
 import { CalendarioWidget } from '@/components/tour/calendario-widget'
 import { useDisponibilidad } from '@/components/tour/use-disponibilidad'
@@ -11,7 +10,7 @@ import { ChipsUrgencia } from '@/components/tour/chips-urgencia'
 import { SubVariantePicker } from '@/components/tour/sub-variante-picker'
 import { useDevFlag } from '@/dev/use-dev-flag'
 import { hoyISO, sumarDias } from '@/lib/fechas'
-import { formatoDinero, QUOTES, type Tour } from '@/data/home'
+import { formatoDinero, RESENAS_POR_TOUR, type Tour } from '@/data/home'
 import { WHATSAPP_URL, calcularTotalTour, type FichaTour } from '@/data/tours'
 import {
   DESCUENTO_MAXIMO,
@@ -388,7 +387,11 @@ export function WidgetReserva({
   // Reseña que se incrusta en el widget. Se elige por el slug y no al azar
   // para que no cambie en cada render (y para que cada tour muestre siempre
   // la misma, que es lo que esperaría alguien que vuelve a la página).
-  const resenaWidget = QUOTES[tour.slug.length % QUOTES.length]
+  // [2026-12-03, Melvin] Ya no sale de QUOTES (las mismas 5 en todas las
+  // fichas, una de niños en el tour de 15+): solo una reseña real de ESTE tour.
+  // Mientras no haya, el widget va sin cita.
+  const resenasTour = RESENAS_POR_TOUR[tour.slug] ?? []
+  const resenaWidget = resenasTour.length ? resenasTour[tour.slug.length % resenasTour.length] : null
   const promo = usePromo(tour.slug)
   // v3 (2026-07-17, Saona): cuando el tour tiene subVariantes (Saona:
   // speedboat / fishing / catamarán), el selector de paquetes pasa a ser un
@@ -593,8 +596,12 @@ export function WidgetReserva({
           {t('This tour is quoted to fit you, based on the number of guests and the menu. Up to')}{' '}
           {tour.maxPax} {t('guests.')}
         </p>
+        {/* [2026-12-03, Melvin: «Request a quote… no tienen enlace»] Era un
+            EnlacePrototipo (href="#" que no navega). Lleva al formulario de
+            /contact, que entra en Odoo como lead con su origen. Hoy ningún
+            tour está en modo 'cotizacion', pero el botón no puede ser mudo. */}
         <FancyButton.Root variant="primary" className="w-full" asChild>
-          <EnlacePrototipo>{t('Request a quote')}</EnlacePrototipo>
+          <Link to="/contact">{t('Request a quote')}</Link>
         </FancyButton.Root>
         <FancyButton.Root variant="basic" className="w-full" asChild>
           <a href={WHATSAPP_URL} target="_blank" rel="noopener">
@@ -1496,6 +1503,7 @@ export function WidgetReserva({
           entera sin perder información: quién lo dice y dónde está verificado
           son el mismo dato de credibilidad, así que leerlos juntos incluso
           funciona mejor que separados por la cita. */}
+      {resenaWidget ? (
       <figure className="rounded-card bg-papel-hueso p-3">
         {/* items-CENTER, no items-baseline: el lado izquierdo es a su vez un
             flex con un SVG dentro, y un contenedor flex expone como línea base
@@ -1513,6 +1521,7 @@ export function WidgetReserva({
           «{resenaWidget.texto}»
         </blockquote>
       </figure>
+      ) : null}
 
       {/* Lista de deseos + compartir (correcciones v1, slide 4). Guardar vive
           en localStorage, como el resto del prototipo (lib/reservas.ts hace

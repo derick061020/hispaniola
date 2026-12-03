@@ -81,17 +81,21 @@ export const ZONAS_MUSEO: ZonaMuseo[] = traducible([
  *  que alguien comprueba. Pedida a Samuel el 2026-10-07. */
 export const PROFUNDIDAD_MUSEO_M: number | null = null
 
+// [2026-12-03, Melvin] EL MUSEO YA ABRIÓ (15/11/2026). Los textos que decían
+// «opens November 15» pasan a «now open»; la cuenta atrás del héroe y de la
+// barra se retiran solas desde esa fecha (APERTURA_MUSEO). Y el parque no se
+// anuncia como «protected»: es exclusivo para los clientes de Hispaniola.
 export const MUSEO = traducible({
   meta: {
     titulo: 'Underwater Museum',
     descripcion:
-      'Sculptures that work as a reef, inside our protected Marine Park in Bávaro. The Underwater Museum opens November 15, 2026, along the Coral Quest route.',
+      'Sculptures that work as a reef, inside our exclusive Marine Park in Bávaro. The Underwater Museum is now open, along the Coral Quest route.',
   },
 
   hero: {
     eyebrow: 'New in the Marine Park',
     titulo: 'A reef that began as a sculpture',
-    lead: 'The Underwater Museum opens November 15, 2026, along the Coral Quest route.',
+    lead: 'The Underwater Museum is now open, along the Coral Quest route.',
     ctaBajar: 'Dive into the museum',
     // [2026-10-07, Marketing] Botón de compra en el héroe, con el «desde».
     ctaReserva: 'Book Coral Quest',
@@ -226,7 +230,7 @@ export const MUSEO = traducible({
   },
 
   cifras: [
-    { valor: 'Nov 15', unidad: '2026', texto: 'museum opening' },
+    { valor: 'Open', unidad: '', texto: 'since November 15, 2026' },
     { valor: '18.4', unidad: 'km²', texto: 'ecological recovery area' },
     { valor: '4', unidad: 'h', texto: 'Coral Quest tour' },
     { valor: '{precio}', unidad: '', texto: 'from, per person' },
@@ -266,7 +270,7 @@ export const MUSEO = traducible({
       'Confirm with 25%',
     ],
     cta: 'See availability',
-    nota: 'The museum opens November 15, 2026.',
+    nota: 'The museum is now open.',
   },
 
   faq: {
@@ -275,7 +279,7 @@ export const MUSEO = traducible({
     // Las respuestas son las del V1, que es el que manda. El V2 contestaba
     // distinto a dos de ellas («a partir de 4 años», «de quién es»).
     preguntas: [
-      { p: 'When does the Underwater Museum open?', r: 'On November 15, 2026.' },
+      { p: 'Is the Underwater Museum open?', r: 'Yes. It opened on November 15, 2026, along the Coral Quest route.' },
       {
         p: 'Is it included in the tour?',
         r: 'Yes. The visit and snorkeling at the Underwater Museum are fully part of the regular Coral Quest itinerary, at no extra cost.',

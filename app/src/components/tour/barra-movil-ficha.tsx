@@ -1,8 +1,9 @@
 import * as FancyButton from '@/components/alignui/fancy-button'
-import { EnlacePrototipo } from '@/components/ui/enlace-prototipo'
+import { Link } from 'react-router-dom'
 import { formatoDinero, type Tour } from '@/data/home'
-import { WHATSAPP_URL } from '@/data/tours'
-import { t } from '@/lib/i18n'
+import { WHATSAPP_URL, type SubVarianteTour } from '@/data/tours'
+import { precioDeTramo, precioDesde, tramoDe } from '@/lib/tarifas'
+import { t, tp } from '@/lib/i18n'
 
 // Barra inferior fija de la ficha en móvil (wireframe A5) — el CTA persistente
 // que la home resolvió con su propio sticky (hero.tsx). Con la ficha entera de
@@ -26,20 +27,63 @@ import { t } from '@/lib/i18n'
 // sin esto, en un iPhone con home indicator la barra queda con solo 12px
 // reales hasta el borde — justo la franja del gesto de swipe-to-home. El
 // max() no resta espacio en móviles sin notch (env() da 0 ahí).
-export function BarraMovilFicha({ tour }: { tour: Tour }) {
+//
+// [2026-12-03, Melvin] EN LOS TOURS QUE SE VENDEN POR BARCO (charter, Saona)
+// LA BARRA YA NO DICE «/person». Enseñaba `tour.precioLight`, que para el
+// charter es el tramo por persona más barato de TODOS los barcos (US$ 52,25 con
+// los tramos ajenos que mandaba Odoo, US$ 75 con los buenos): un número que no
+// cuadraba con ninguna card de la tabla. Ahora pinta la MISMA cifra que la card
+// del barco elegido en «Price list by boat»: el total del grupo si el widget ya
+// tiene personas, o el «From» de ese barco si no.
+export function BarraMovilFicha({
+  tour,
+  barco = null,
+  personas = null,
+}: {
+  tour: Tour
+  /** El barco elegido en el widget (`subVariantes`), o null si el tour no tiene. */
+  barco?: SubVarianteTour | null
+  /** Personas del widget, o null si todavía no ha publicado su contador. */
+  personas?: number | null
+}) {
   const irAlWidget = () => document.getElementById('ficha-widget')?.scrollIntoView({ block: 'center' })
+  const tramo = barco && personas ? tramoDe(barco.tabla, personas) : null
+  const precioBarco =
+    barco && barco.tabla.length > 0
+      ? tramo && personas
+        ? precioDeTramo(tramo, personas)
+        : precioDesde(barco.tabla)
+      : null
 
   return (
     <div className="fixed inset-x-0 bottom-0 z-30 flex items-center justify-between gap-3 border-t border-linea bg-papel px-5 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] lg:hidden">
       <div className="min-w-0">
-        <p className="font-display text-base font-semibold text-navy">
-          {tour.precioLight !== null ? formatoDinero(tour.precioLight) : t('On request')}
-          {tour.precioLight !== null ? <span className="text-xs font-normal text-navy-soft"> {t('/person')}</span> : null}
-        </p>
-        <p className="truncate text-xs text-navy-soft">
-          ★ {tour.rating}
-          {tour.booking !== 'consulta' ? t(' · Free cancellation') : ''}
-        </p>
+        {barco && precioBarco !== null ? (
+          <>
+            <p className="font-display text-base font-semibold text-navy">
+              {tramo ? null : <span className="text-xs font-normal text-navy-soft">{t('From')} </span>}
+              {formatoDinero(precioBarco)}
+              <span className="text-xs font-normal text-navy-soft"> · {barco.nombre}</span>
+            </p>
+            <p className="truncate text-xs text-navy-soft">
+              {tramo && personas
+                ? tp(personas === 1 ? 'Your {n} guest' : 'Your {n} guests', { n: personas })
+                : `★ ${tour.rating}`}
+              {tour.booking !== 'consulta' ? t(' · Free cancellation') : ''}
+            </p>
+          </>
+        ) : (
+          <>
+            <p className="font-display text-base font-semibold text-navy">
+              {tour.precioLight !== null ? formatoDinero(tour.precioLight) : t('On request')}
+              {tour.precioLight !== null ? <span className="text-xs font-normal text-navy-soft"> {t('/person')}</span> : null}
+            </p>
+            <p className="truncate text-xs text-navy-soft">
+              ★ {tour.rating}
+              {tour.booking !== 'consulta' ? t(' · Free cancellation') : ''}
+            </p>
+          </>
+        )}
       </div>
 
       {tour.booking === 'completo' ? (
@@ -47,8 +91,10 @@ export function BarraMovilFicha({ tour }: { tour: Tour }) {
           {t('Pick a date')}
         </FancyButton.Root>
       ) : tour.booking === 'cotizacion' ? (
+        // [2026-12-03, Melvin] Era un EnlacePrototipo (href="#", no navegaba).
+        // Ahora lleva al formulario de /contact, que entra en Odoo como lead.
         <FancyButton.Root variant="primary" className="shrink-0" asChild>
-          <EnlacePrototipo>{t('Get a quote')}</EnlacePrototipo>
+          <Link to="/contact">{t('Get a quote')}</Link>
         </FancyButton.Root>
       ) : (
         <FancyButton.Root variant="primary" className="shrink-0" asChild>

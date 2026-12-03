@@ -1,7 +1,14 @@
 import { useId } from 'react'
 import { t } from '@/lib/i18n'
 
-// Sello Travellers' Choice de TripAdvisor + el reclamo de «#1 durante 7 años».
+// Sello Travellers' Choice de TripAdvisor + las dos líneas que lo nombran.
+//
+// [2026-12-03, Melvin] EL TEXTO YA NO DICE «#1 on TripAdvisor · 7 years
+// running». Meta y Google rechazan los anuncios cuya página hace afirmaciones
+// que no se pueden comprobar, y ese ranking no tiene enlace ni documento. Las
+// dos líneas dicen ahora SOLO lo que pone la propia imagen del sello
+// (/premios/premio-tripadvisor-bob-2023.webp: «Tripadvisor · Best of the Best
+// 2023»). Los comentarios de abajo que hablan del «#1» son historia.
 //
 // Pieza compartida por la ficha de tour y las landings de evento (Samuel,
 // 2026-07-28: «añádelo en todas»). Un componente React = un futuro componente
@@ -147,14 +154,14 @@ export function SelloTripAdvisor({
           quien navega con lector de pantalla vería un adorno donde el resto ve
           el premio. */}
       {sinTexto ? (
-        <span className="sr-only">{t('#1 on TripAdvisor, 7 years running')}</span>
+        <span className="sr-only">{t('Tripadvisor Best of the Best 2023')}</span>
       ) : (
         <span className="leading-tight">
           <span className="block text-sm font-bold tracking-[0.06em] text-white/85 transition-colors duration-300 group-hover:text-white">
-            {t('#1 on TripAdvisor')}
+            {t('Tripadvisor')}
           </span>
           <span className="block text-xs tracking-[0.06em] text-white/55 transition-colors duration-300 group-hover:text-white/80">
-            {t('7 years running')}
+            {t('Best of the Best 2023')}
           </span>
         </span>
       )}

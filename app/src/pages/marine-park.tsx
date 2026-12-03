@@ -30,7 +30,8 @@ export function MarineParkPage() {
     <div>
       <Meta
         titulo={t('Marine Park')}
-        descripcion={t('Our protected marine area in Punta Cana: an underwater museum, coral restoration, green sea turtles and artificial reefs.')}
+        // [2026-12-03, Melvin] «Our protected marine area» → «Our exclusive Marine Park».
+        descripcion={t('Our exclusive Marine Park in Punta Cana: an underwater museum, coral restoration, green sea turtles and artificial reefs.')}
         ruta="/marine-park"
       />
       <HeroInterna

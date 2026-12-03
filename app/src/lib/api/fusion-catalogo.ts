@@ -32,6 +32,49 @@ function aHorario(h: HorarioOdoo): Horario {
   return { hora: h.departure, regreso: h.back ?? '' }
 }
 
+/** [2026-12-03, Melvin] ¿La lista de tramos de un barco se puede pintar tal
+ *  cual? Solo si, ordenada por `from`, cada tramo empieza justo donde acaba el
+ *  anterior: sin solapes, sin huecos y con el único tramo abierto (`to: null`)
+ *  al final.
+ *
+ *  POR QUÉ: el 2026-12-03 `/tours/private-charter` devolvía para CADA barco 16
+ *  tramos mezclados: los suyos (Maite 1-8 US$ 625 + 9-20 US$ 99) y otros 14
+ *  idénticos en los cuatro barcos (1-7 US$ 481,25 · 8-14 US$ 62,70 · 17+ US$
+ *  52,25/persona…), que no son de ningún barco: parecen tarifas de otra lista
+ *  (agencias/turoperador) que el endpoint no filtra. De ahí salían el «from
+ *  US$ 481.25» igual para el Maite y los dos Forever Teresa, el «US$ 52.25
+ *  /person» de la barra de móvil y el «Up to 999 guests» (un tramo `to: null`
+ *  hacía infinito el aforo). Con tramos solapados no hay forma de saber cuál
+ *  es el bueno, así que no se adivina: se pinta la tabla de respaldo. */
+export function tramosCoherentes(tiers: Tramo[]): boolean {
+  if (!tiers.length) return false
+  const orden = [...tiers].sort((a, b) => a.from - b.from)
+  return orden.every((t, i) => {
+    if (t.to !== null && t.to < t.from) return false
+    const siguiente = orden[i + 1]
+    if (!siguiente) return true
+    return t.to !== null && siguiente.from === t.to + 1
+  })
+}
+
+/** Los tramos que se pintan para un barco: los de Odoo si son coherentes; si
+ *  no, los de la foto de Odoo (`catalogo-odoo.generado.ts`) si lo son; si no,
+ *  la tabla escrita en `data/tours.ts`. Ordenados por `desde`, porque
+ *  `tramoDe` coge el primero que encaja. */
+function tablaDeVariante(
+  v: Variante,
+  respaldo: Variante | undefined,
+  estatica: SubVarianteTour | undefined,
+): TramoPrecio[] {
+  const fuente = tramosCoherentes(v.tiers)
+    ? v.tiers
+    : respaldo && tramosCoherentes(respaldo.tiers)
+      ? respaldo.tiers
+      : null
+  if (fuente) return [...fuente].sort((a, b) => a.from - b.from).map(aTramo)
+  return estatica?.tabla ?? [...v.tiers].sort((a, b) => a.from - b.from).map(aTramo)
+}
+
 function aTramo(t: Tramo): TramoPrecio {
   return {
     desde: t.from,
@@ -62,7 +105,17 @@ function aAddOn(a: AddOnOdoo, estatico?: AddOn): AddOn {
     // apunta a un add-on por id), y es el mismo slug en los dos lados.
     id: a.slug,
     etiqueta: a.label ? t(a.label) : estatico?.etiqueta || a.slug,
-    descripcion: a.description ? t(a.description) : estatico?.descripcion ?? '',
+    // [2026-12-03, Melvin] Si el extra es OBLIGATORIO y CUESTA dinero, manda la
+    // descripción del front: la de Odoo para la comida del charter dice
+    // «Lunch cooked on board, included with your booking.» mientras suma
+    // US$ 25 por persona, y la ficha decía a la vez «incluida» y «+US$ 50».
+    // Pendiente que el negocio confirme y se corrija el texto en Odoo.
+    descripcion:
+      (a.mandatory ?? estatico?.obligatorio) && a.price > 0 && estatico?.descripcion
+        ? estatico.descripcion
+        : a.description
+          ? t(a.description)
+          : estatico?.descripcion ?? '',
     base: a.base === 'group' ? 'grupo' : 'persona',
     precio: a.price,
     porDefecto: a.default_on,
@@ -80,7 +133,7 @@ function aAddOn(a: AddOnOdoo, estatico?: AddOn): AddOn {
   }
 }
 
-function aSubVariante(v: Variante, estatica?: SubVarianteTour): SubVarianteTour {
+function aSubVariante(v: Variante, estatica?: SubVarianteTour, respaldo?: Variante): SubVarianteTour {
   return {
     id: v.slug,
     // [2026-10-14] Por `t()`: «Saona Island Catuano» sale de Odoo en inglés y
@@ -88,7 +141,12 @@ function aSubVariante(v: Variante, estatica?: SubVarianteTour): SubVarianteTour 
     nombre: v.name ? t(v.name) : estatica?.nombre || v.slug,
     descripcion: v.description ? t(v.description) : estatica?.descripcion ?? '',
     capacidad: v.capacity_label ? t(v.capacity_label) : estatica?.capacidad ?? '',
-    tabla: v.tiers.length ? v.tiers.map(aTramo) : (estatica?.tabla ?? []),
+    // [2026-12-03, Melvin] Antes `v.tiers.map(aTramo)` sin mirar: ver
+    // `tramosCoherentes`. Sin tramos en Odoo (eventos) sigue la estática.
+    tabla: v.tiers.length ? tablaDeVariante(v, respaldo, estatica) : (estatica?.tabla ?? []),
+    // El aforo REAL del barco es del front (copy aprobado, = la FAQ): Odoo manda
+    // `capacity` 20 en el Maite y 120 en los Forever Teresa.
+    ...(estatica?.aforoMaximo ? { aforoMaximo: estatica.aforoMaximo } : {}),
     // La foto NO está en Odoo: es del front y se conserva siempre.
     ...(estatica?.foto ? { foto: estatica.foto } : {}),
     ...(v.schedules.length
@@ -119,8 +177,10 @@ export function fusionarFicha(
   // caía en `ficha`, cuyas tablas alguien tenía que venir a copiar a mano cada
   // vez que cambiaba una tarifa. Ahora cae en la foto que genera
   // `npm run sync:tarifas`, así que también ese respaldo viene del backend.
-  odoo = odoo ?? (slug ? respaldoDeOdoo(slug) : null)
+  const foto = slug ? respaldoDeOdoo(slug) : null
+  odoo = odoo ?? foto
   if (!odoo) return ficha
+  const variantesFoto = new Map((foto?.variants ?? []).map((v) => [v.slug, v]))
 
   const addOnsPorId = new Map((ficha.addOns ?? []).map((a) => [a.id, a]))
   const addOns = odoo.addons.length
@@ -134,7 +194,7 @@ export function fusionarFicha(
 
   const subEstaticasPorId = new Map((ficha.subVariantes ?? []).map((s) => [s.id, s]))
   const subVariantes = odoo.variants.length
-    ? odoo.variants.map((v) => aSubVariante(v, subEstaticasPorId.get(v.slug)))
+    ? odoo.variants.map((v) => aSubVariante(v, subEstaticasPorId.get(v.slug), variantesFoto.get(v.slug)))
     : ficha.subVariantes
 
   const menuBuffet = ficha.menuBuffet?.addOn
@@ -188,7 +248,15 @@ export function fusionarTarjeta(tarjeta: TarjetaTour, odoo: TourOdoo | null): Ta
  *  todos son de grupo, el total de grupo más bajo. Es exactamente lo que el
  *  cliente puede llegar a pagar como mínimo. */
 function precioMasBajo(odoo: TourOdoo): number | null {
-  const tramos = [...(odoo.tiers ?? []), ...odoo.variants.flatMap((v) => v.tiers)]
+  // [2026-12-03, Melvin] Solo con tramos coherentes (ver `tramosCoherentes`):
+  // con los 14 tramos ajenos que mandaba el charter, esto daba US$ 52,25.
+  const foto = new Map((respaldoDeOdoo(odoo.slug)?.variants ?? []).map((v) => [v.slug, v]))
+  const tramosDe = (v: Variante): Tramo[] => {
+    if (tramosCoherentes(v.tiers)) return v.tiers
+    const r = foto.get(v.slug)
+    return r && tramosCoherentes(r.tiers) ? r.tiers : []
+  }
+  const tramos = [...(odoo.tiers ?? []), ...odoo.variants.flatMap(tramosDe)]
   if (!tramos.length) return null
   const porPersona = tramos.filter((t) => t.kind === 'person').map((t) => t.price)
   if (porPersona.length) return Math.min(...porPersona)

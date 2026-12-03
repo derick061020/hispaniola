@@ -446,7 +446,17 @@ export function TourPage() {
       <TambienTeGusta slugs={ficha.tambienTeGusta} />
 
       <Footer />
-      <BarraMovilFicha tour={tour} />
+      {/* [2026-12-03, Melvin] Con el barco y las personas del widget, para que
+          la barra diga la misma cifra que la card de ese barco en la tabla. */}
+      <BarraMovilFicha
+        tour={tour}
+        barco={
+          ficha.subVariantes?.length
+            ? ficha.subVariantes.find((s) => s.id === variante) ?? ficha.subVariantes[0]
+            : null
+        }
+        personas={personas}
+      />
     </div>
   )
 }

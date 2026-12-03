@@ -99,9 +99,12 @@ export function SubVariantePicker({
         // lleva su duración dentro). Umbral por longitud y no por medición en
         // vivo: es un ancho fijo y conocido, no hace falta un ResizeObserver
         // para saber que 19 caracteres no caben.
+        // [2026-12-03, Melvin] Aforo real del barco (era «999 pax» con un tramo
+        // abierto); si no se conoce, no se pinta.
+        const aforo = aforoDe(s.tabla, s.aforoMaximo)
         const meta = [
           duracion && !s.nombre.includes(duracion) ? duracion : null,
-          `${aforoDe(s.tabla)} pax`,
+          aforo !== null ? `${aforo} pax` : null,
         ]
           .filter(Boolean)
           .join(' · ')

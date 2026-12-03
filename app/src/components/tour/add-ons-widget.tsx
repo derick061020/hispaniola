@@ -78,15 +78,21 @@ export function AddOnsWidget({
                 {activo ? <Check size={14} strokeWidth={3} /> : null}
               </span>
               <span className="min-w-0 flex-1">
+                {/* [2026-12-03, Melvin] Un extra no puede decir «Always included»
+                    y a la vez sumar dinero («Meal on board +US$ 50 · ALWAYS
+                    INCLUDED»). Obligatorio CON precio → «Required» y el importe;
+                    obligatorio SIN precio → «Always included» y sin «+US$ 0». */}
                 <span className="flex items-baseline justify-between gap-2">
                   <span className="text-sm font-semibold text-navy">{a.etiqueta}</span>
-                  <span className="shrink-0 text-sm font-semibold text-navy">
-                    +{formatoDinero(importe)}
-                  </span>
+                  {a.obligatorio && importe <= 0 ? null : (
+                    <span className="shrink-0 text-sm font-semibold text-navy">
+                      +{formatoDinero(importe)}
+                    </span>
+                  )}
                 </span>
                 {a.obligatorio ? (
                   <span className="mt-1 inline-flex whitespace-nowrap rounded-chip bg-aqua/15 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-aqua">
-                    {t('Always included')}
+                    {importe > 0 ? t('Required') : t('Always included')}
                   </span>
                 ) : null}
                 {a.descripcion ? (
@@ -106,7 +112,7 @@ export function AddOnsWidget({
                     persona era la langosta, y solo en dos fichas. Con las
                     comidas opcionales del charter, esta línea es la que explica
                     de dónde sale el importe de la derecha. */}
-                {a.base === 'persona' ? (
+                {a.base === 'persona' && !(a.obligatorio && importe <= 0) ? (
                   <span className="mt-1 block text-[11px] font-medium uppercase tracking-wide text-aqua">
                     {tp('{precio} per guest × {personas}', {
                       precio: formatoDinero(a.precio),

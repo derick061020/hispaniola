@@ -3,10 +3,17 @@ import { TituloSeccion } from '@/components/tour/titulo-seccion'
 import { Estrellas } from '@/components/ui/estrellas'
 import { BLOQUE_FICHA } from '@/components/tour/bloque-ficha'
 import { useDevFlag } from '@/dev/use-dev-flag'
-import { QUOTES, type Review, type Tour } from '@/data/home'
+import { RESENAS_POR_TOUR, type Review, type Tour } from '@/data/home'
 import { numero, t } from '@/lib/i18n'
 
 // Opiniones (wireframe A5 · fix 1.2 de docs/proceso/analisis/revision-wireframes.md).
+//
+// [2026-12-03, Melvin] LAS TARJETAS SALEN DE RESENAS_POR_TOUR, no de QUOTES.
+// Las 4 fichas enseñaban las mismas 5 reseñas (cada una 4 veces en pantalla),
+// con una de niños en Caribbean Escape (15+) y otra que mandaba a reservar por
+// WhatsApp. Hasta que haya reseñas reales, con enlace y distintas por
+// producto, la sección enseña solo la nota y el recuento: sin filas vacías.
+// Lo de abajo que habla de «las mismas 5» es historia.
 //
 // FORMATO: DOS TICKERS EN DIRECCIONES OPUESTAS (Samuel, 2026-07-22: «las
 // reseñas que sean solo 2 filas, una ticker infinita hacia la izquierda y
@@ -124,9 +131,10 @@ export function OpinionesTour({ tour }: { tour: Tour }) {
   const estatico =
     typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
+  const resenas: Review[] = RESENAS_POR_TOUR[tour.slug] ?? []
   // La 2ª fila arranca por la 3ª reseña. Con 5 cards, rotar 2 deja las dos
   // filas desfasadas de forma que ninguna columna repite autor a la vista.
-  const rotadas = [...QUOTES.slice(2), ...QUOTES.slice(0, 2)]
+  const rotadas = [...resenas.slice(2), ...resenas.slice(0, 2)]
 
   return (
     <section id="ancla-opiniones" className={`${BLOQUE_FICHA} scroll-mt-sticky-top`}>
@@ -150,10 +158,15 @@ export function OpinionesTour({ tour }: { tour: Tour }) {
           difuminado de los extremos (mask en el wrapper) hace el resto:
           las cards se desvanecen en vez de aparecer y desaparecer de golpe
           contra el borde de la card. */}
-      <div className="-mx-6 mt-6 flex flex-col gap-4 sm:-mx-8">
-        <Fila reviews={QUOTES} pausado={pausado} estatico={estatico} />
-        <Fila reviews={rotadas} derecha pausado={pausado} estatico={estatico} />
-      </div>
+      {resenas.length > 0 ? (
+        <div className="-mx-6 mt-6 flex flex-col gap-4 sm:-mx-8">
+          <Fila reviews={resenas} pausado={pausado} estatico={estatico} />
+          {/* Con menos de 3 no hay con qué desfasar: una sola fila. */}
+          {resenas.length >= 3 ? (
+            <Fila reviews={rotadas} derecha pausado={pausado} estatico={estatico} />
+          ) : null}
+        </div>
+      ) : null}
     </section>
   )
 }

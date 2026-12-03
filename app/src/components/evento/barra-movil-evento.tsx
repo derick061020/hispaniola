@@ -71,7 +71,9 @@ export function BarraMovilEvento({ evento }: { evento: FichaEvento }) {
       </div>
 
       <FancyButton.Root variant="primary" className="shrink-0" onClick={irAlWidget}>
-        {desde !== null ? 'Book online' : evento.ctaPrincipal}
+        {/* [2026-12-03, Melvin] Por `t()`: en español salía «Book online». El
+            botón sí funciona: baja al widget (reserva y formulario). */}
+        {desde !== null ? t('Book online') : evento.ctaPrincipal}
       </FancyButton.Root>
     </div>
   )

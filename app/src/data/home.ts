@@ -126,7 +126,9 @@ export const TOURS: Tour[] = traducible([
     // [v3 2026-08-06] Copy APROBADO por el cliente (WEBSITE - INICIO, pág. 2).
     descripcionCorta:
       // [2026-10-30] PDF HAA-LEG-002 §8: edad mínima 15, no «solo adultos».
-      'An intimate Caribbean experience for guests aged 15 and over, featuring protected reef snorkeling, an exclusive underwater museum, a secluded beach, and chef-prepared cuisine from our floating kitchen.',
+      // [2026-12-03, Melvin] Nunca «protected»: el parque es exclusivo para
+      // clientes de Hispaniola, no un área protegida que la empresa afirme.
+      'An intimate Caribbean experience for guests aged 15 and over, featuring reef snorkeling in our exclusive Marine Park, an underwater museum, a secluded beach, and chef-prepared cuisine from our floating kitchen.',
     foto: 'caribbean-escape-guided-snorkeling-bavaro',
     galeria: [
       'caribbean-escape-guided-snorkeling-bavaro',
@@ -167,8 +169,9 @@ export const TOURS: Tour[] = traducible([
     precioNino: 65,
     booking: 'completo',
     // [v3] Copy APROBADO (WEBSITE - INICIO, pág. 2).
+    // [2026-12-03, Melvin] Sin «protected reefs» (ni en el texto ni en el chip).
     descripcionCorta:
-      'An all-ages experience where coral restoration, symbolic coral planting, an exclusive underwater museum, and protected reefs inspire unforgettable memories.',
+      'An all-ages experience where coral restoration, symbolic coral planting, an underwater museum, and the reefs of our exclusive Marine Park inspire unforgettable memories.',
     foto: 'coral-quest-artificial-reef-tropical-fish',
     galeria: [
       'coral-quest-artificial-reef-tropical-fish',
@@ -179,7 +182,7 @@ export const TOURS: Tour[] = traducible([
     ],
     // Tagline del cliente: «Limited guests exploring coral restoration, our
     // underwater museum, protected reefs, and crystal-clear waters.»
-    destacados: ['Coral restoration', 'Underwater museum', 'Protected reefs'],
+    destacados: ['Coral restoration', 'Underwater museum', 'Exclusive Marine Park'],
   },
   {
     slug: 'private-charter',
@@ -451,7 +454,8 @@ export const INCLUYE_CRUCERO: IncluyeItem[] = traducible([
   {
     id: 'snorkel',
     titulo: 'Marine Sanctuary',
-    texto: 'Experience snorkeling in a protected reef with an underwater museum and coral restoration.',
+    // [2026-12-03, Melvin] Sin «protected reef».
+    texto: 'Experience snorkeling on the reef of our exclusive Marine Park, with an underwater museum and coral restoration.',
   },
   {
     id: 'piscina',
@@ -542,7 +546,8 @@ export const NAV_NOSOTROS: ItemNav[] = traducible([
     id: 'marine-park',
     nombre: 'Marine Park',
     descripcion:
-      'Explore our protected marine area featuring an underwater museum, coral restoration, artificial reefs, and marine conservation projects.',
+      // [2026-12-03, Melvin] «our protected marine area» → «our exclusive Marine Park».
+      'Explore our exclusive Marine Park featuring an underwater museum, coral restoration, artificial reefs, and marine conservation projects.',
     to: '/marine-park',
   },
   {
@@ -591,7 +596,8 @@ export const NAV_SOSTENIBILIDAD: ItemNav[] = traducible([
   {
     id: 'museo',
     nombre: 'Underwater Museum',
-    descripcion: 'Sculptures that work as a reef, inside our Marine Park. Opening November 15, 2026.',
+    // [2026-12-03, Melvin] El museo ya abrió: fuera la fecha de apertura.
+    descripcion: 'Sculptures that work as a reef, inside our Marine Park. Now open.',
     to: '/underwater-museum',
   },
 ])
@@ -716,15 +722,13 @@ export type Premio = {
 // ⚠️ Siguen SIN enlaces verificables (la otra mitad de la crítica de la
 // auditoría): no tenemos las URLs de los perfiles/premios y no se inventan.
 // Pendiente pedírselas al cliente (ver app/PLAN-v3.md §9).
+// [2026-12-03, Melvin] SALE EL LOGO DE TRIPADVISOR (`premio-tripadvisor`).
+// La propia imagen dice «Ranked #1 water activity in Bávaro / Punta Cana by
+// TripAdvisor for more than 7 years», una afirmación que no se puede comprobar
+// y por la que Meta y Google rechazan los anuncios. No basta con cambiar el
+// alt: lo que se lee es el texto de la imagen. El sello «Best of the Best 2023»
+// (ui/sello-tripadvisor.tsx) sigue, porque solo dice lo que el premio dice.
 export const PREMIOS: Premio[] = traducible([
-  {
-    id: 'tripadvisor',
-    nombre: 'TripAdvisor, #1 water activity in Bávaro / Punta Cana for more than 7 years',
-    foto: 'premio-tripadvisor',
-    ancho: 222,
-    alto: 82,
-    fondo: 'aire',
-  },
   {
     id: 'weddingwire',
     nombre: "WeddingWire, Couples' Choice Awards 2018-2021",
@@ -1064,6 +1068,13 @@ export type Review = {
 // tiene que ser de verdad.
 // ⚠️ Avatares: NO tenemos fotos de clientes (privacidad). El componente
 // pinta iniciales en un círculo aqua-tint — placeholder honesto, no inventado.
+// [2026-12-03, Melvin] SALEN DOS: «We booked direct on WhatsApp and they
+// sorted everything out in minutes…» (contradice que la reserva sea en la web)
+// y «The kids absolutely loved snorkeling with the marine biologist…» (salía
+// en Caribbean Escape, que es solo para mayores de 15, y en los privados). Del
+// relleno sale también «We booked direct on WhatsApp and it came out
+// cheaper…». No se escriben otras en su lugar. Desde este día las fichas de
+// tour ya NO pintan este array: ver RESENAS_POR_TOUR más abajo.
 export const QUOTES: Review[] = traducible([
   {
     id: 'ny',
@@ -1086,16 +1097,6 @@ export const QUOTES: Review[] = traducible([
     estrellas: 5,
   },
   {
-    id: 'cdmx',
-    lugar: 'Family from Mexico City',
-    texto:
-      'We booked direct on WhatsApp and they sorted everything out in minutes. The pick-up was on time and the boat spotless. We’d do it again without hesitating.',
-    autor: 'Ana P.',
-    plataforma: 'Facebook',
-    fecha: 'May 2026',
-    estrellas: 5,
-  },
-  {
     id: 'lhr',
     lugar: 'Honeymoon from London',
     texto:
@@ -1103,16 +1104,6 @@ export const QUOTES: Review[] = traducible([
     autor: 'Sophie L.',
     plataforma: 'TripAdvisor',
     fecha: 'Apr 2026',
-    estrellas: 5,
-  },
-  {
-    id: 'bcn',
-    lugar: 'Family from Barcelona',
-    texto:
-      'The kids absolutely loved snorkeling with the marine biologist. The team was so attentive with them. An experience worth repeating.',
-    autor: 'Marta V.',
-    plataforma: 'Google',
-    fecha: 'Mar 2026',
     estrellas: 5,
   },
 ])
@@ -1198,16 +1189,6 @@ export const QUOTES_RELLENO: Review[] = traducible([
     estrellas: 5,
   },
   {
-    id: 'r-buenosaires',
-    lugar: 'Family from Buenos Aires',
-    texto:
-      'We booked direct on WhatsApp and it came out cheaper than through the hotel agency. Zero middlemen.',
-    autor: 'Gustavo P.',
-    plataforma: 'Facebook',
-    fecha: 'Apr 2026',
-    estrellas: 5,
-  },
-  {
     id: 'r-par',
     lugar: 'Couple from Paris',
     texto:
@@ -1278,6 +1259,19 @@ export const RESENAS_MURO: Review[] = QUOTES.flatMap((real, i) => [
   ...QUOTES_RELLENO.slice(i * 3, i * 3 + 3),
 ])
 
+/** [2026-12-03, Melvin] RESEÑAS DE LA FICHA DE CADA TOUR (sección «Reviews» y
+ *  la cita del widget de reserva). Hasta hoy las cuatro fichas pintaban las
+ *  mismas 5 de QUOTES, repetidas 4 veces en cada página, una de niños en un
+ *  tour de 15+ y otra que mandaba a reservar por WhatsApp. Melvin: «si se pone
+ *  algo en su lugar, solo reseñas reales con su enlace a TripAdvisor o Google,
+ *  distintas en cada producto; en privados, de adultos».
+ *
+ *  Por eso está VACÍO a propósito: no se inventa ninguna. Mientras un tour no
+ *  tenga aquí reseñas reales, su ficha enseña solo la nota y el recuento (sin
+ *  tarjetas) y el widget no lleva cita. Para añadir una: copiarla literal de la
+ *  plataforma, con autor, fecha y el enlace en `url`. */
+export const RESENAS_POR_TOUR: Partial<Record<string, (Review & { url: string })[]>> = {}
+
 // ─────────────────────────────────────────────────────────────────────────
 // Barra de confianza multi-plataforma (correcciones v1 del cliente,
 // 2026-07-20 — planes/01-home.md slides 11-12: «agregar logo de google»,
@@ -1297,7 +1291,7 @@ export const RESENAS_MURO: Review[] = QUOTES.flatMap((real, i) => [
 // y la barra vuelve a enseñar solo el agregado.
 //
 // Las `distincion` NO vienen de esa maqueta: son las documentadas de verdad
-// (TripAdvisor #1 7 años y los premios Viator salen de PREMIOS, que se sacó
+// (los premios Viator salen de PREMIOS, que se sacó
 // de la web real del cliente). Google no tiene distinción propia, así que
 // enseña su recuento.
 //
@@ -1358,8 +1352,12 @@ export const PLATAFORMAS_RESENAS: PlataformaResena[] = traducible([
     nombre: 'TripAdvisor',
     rating: '4.9',
     ratingNumero: 4.9,
-    distincion: '#1 in water activities for 7 years',
-    porConfirmar: true,
+    // [2026-12-03, Melvin] Antes «#1 in water activities for 7 years», que no se
+    // puede comprobar. Ahora el recuento que el Sr. Fernando mandó con captura
+    // el 2026-11-19 (TripAdvisor 4.057 reseñas, 4,9): el rating deja de estar
+    // por confirmar.
+    distincion: 'More than 4,000 reviews',
+    porConfirmar: false,
     url: null,
   },
   {

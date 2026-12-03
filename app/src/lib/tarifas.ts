@@ -43,11 +43,18 @@ export function precioDeTramo(tramo: TramoPrecio, personas: number): number {
 
 /** Aforo máximo real de una tabla de tramos: el `hasta` del último tramo.
  *  Se deriva del tarifario en vez de escribirse a mano, para que no puedan
- *  desincronizarse (regla del TARIFARIO §5). */
-export function aforoDe(tabla: TramoPrecio[]): number {
+ *  desincronizarse (regla del TARIFARIO §5).
+ *
+ *  [2026-12-03, Melvin] Dos cambios. (1) Si el barco trae su aforo real
+ *  (`aforoMaximo`, el de la FAQ), manda: el techo de los tramos no es el aforo
+ *  (el Maite tiene un tramo hasta 20 y caben 15). (2) Sin tope conocido
+ *  devuelve `null`, no 999: con un tramo abierto (`hasta: null`) la ficha
+ *  pintaba «Up to 999 guests» y «999 pax». Quien llama oculta el dato. */
+export function aforoDe(tabla: TramoPrecio[], aforoMaximo?: number | null): number | null {
   const topes = tabla.map((t) => t.hasta ?? Infinity)
-  const max = Math.max(...topes)
-  return Number.isFinite(max) ? max : 999
+  const max = topes.length ? Math.max(...topes) : Infinity
+  if (aforoMaximo != null) return Number.isFinite(max) ? Math.min(max, aforoMaximo) : aforoMaximo
+  return Number.isFinite(max) ? max : null
 }
 
 /** Mínimo real de una tabla: el `desde` del primer tramo. */

@@ -130,7 +130,10 @@ export function Footer({ cta = t('Ready for an unforgettable day?') }: { cta?: s
             <br />
             {t('Eco-friendly · Zero plastic · Since 2010.')}
           </p>
-          <p className="mt-3 text-xs text-white/50">{t('★ 4.9 · 5,720 reviews · #1 on TripAdvisor for 7 years')}</p>
+          {/* [2026-12-03, Melvin] Sin «#1 on TripAdvisor for 7 years»: no se puede
+              comprobar y los anuncios lo rechazan. El 4.9 / 5.720 sí tiene
+              fuente (ver RESENAS_AGREGADO en data/home.ts). */}
+          <p className="mt-3 text-xs text-white/50">{t('★ 4.9 · 5,720 reviews')}</p>
         </div>
 
         <div>
@@ -333,7 +336,8 @@ export function Footer({ cta = t('Ready for an unforgettable day?') }: { cta?: s
                 miles solo sale desde 5 cifras y aquí se leía «5720 reseñas»
                 (antes «1782») mientras el resto del sitio dice «5.720». Igual
                 que en data/por-que-reservar.ts. */}
-            {numero(RESENAS_AGREGADO.total, { useGrouping: 'always' })} {t('reviews · #1 on TripAdvisor for 7 years')}
+            {/* [2026-12-03, Melvin] Sin el «#1 on TripAdvisor for 7 years». */}
+            {numero(RESENAS_AGREGADO.total, { useGrouping: 'always' })} {t('reviews')}
           </p>
           {/* [2026-10-30, Fernando via Blanka: «en horizontal y más grandes»]
               48 px (antes 36) y siempre en una fila, sin saltar de línea. */}

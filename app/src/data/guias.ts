@@ -84,13 +84,15 @@ export const TIPS_GUIAS: TipGuia[] = traducible([
   {
     categoria: 'Safety',
     pregunta: 'Are the sea conditions in Punta Cana safe for water tourism?',
-    lead: 'Yes, very safe. The route runs inside a lagoon protected by the reef.',
+    // [2026-12-03, Melvin] «protected» → «sheltered»: aquí era abrigo del oleaje,
+    // no un área protegida, pero la palabra no se usa en la web.
+    lead: 'Yes, very safe. The route runs inside a lagoon sheltered by the reef.',
     respuesta:
       'The Atlantic side of Punta Cana has rough water, but our area is close to Cabo Engaño, where the Caribbean Sea begins. The coral barrier protects the sailing, so the ride is calm and you don’t need seasickness pills. A safe plan for the whole family.',
     foto: 'hero-catamaran-2',
     fotoAlt: 'Catamaran sailing in calm water inside the reef lagoon',
-    fotoPie: 'Protected water near Cabo Engaño',
-    stat: { valor: 'No seasickness', texto: 'water protected by the coral barrier · family plan' },
+    fotoPie: 'Sheltered water near Cabo Engaño',
+    stat: { valor: 'No seasickness', texto: 'water sheltered by the coral barrier · family plan' },
     ctaPrimario: { texto: 'See our tours', to: '/#tours' },
   },
   {

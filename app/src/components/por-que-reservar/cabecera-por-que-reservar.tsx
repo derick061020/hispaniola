@@ -14,7 +14,8 @@ import { t } from '@/lib/i18n'
 //
 // El 3er KPI de su maqueta («#1 en TripAdvisor») se pinta con el SELLO real
 // (ui/sello-tripadvisor.tsx) en vez de con una cifra de texto: el sello ya
-// dice «#1 en TripAdvisor · 7 años seguidos» y trae la imagen del premio, así
+// nombra el premio (desde el 2026-12-03, «Tripadvisor · Best of the Best 2023»;
+// el «#1 · 7 años» se retiró por no poder comprobarse) y trae su imagen, así
 // que una cifra escrita al lado sería decir lo mismo dos veces y con menos
 // fuerza. Es además la pieza que Samuel pidió repetir «en todas» (2026-07-28).
 //

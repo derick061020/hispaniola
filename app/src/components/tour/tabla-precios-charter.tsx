@@ -52,9 +52,13 @@ import { atributosFoto } from '@/data/fotos-seo'
 // esas tres cards pintan el hueco como hueco — marco discontinuo con el icono
 // de barco— en vez de fingir una imagen. Pedidas al cliente.
 
-/** Etiqueta del tramo en el eje de personas. `hasta: null` = sin tope. */
-function rangoTramo(tramo: TramoPrecio, aforo: number): string {
-  const hasta = tramo.hasta ?? aforo
+/** Etiqueta del tramo en el eje de personas. `hasta: null` = sin tope.
+ *  [2026-12-03, Melvin] El tramo se recorta al aforo real del barco: el Maite
+ *  tiene un tramo hasta 20 y caben 15, y «9–20 guests» contradecía el «Up to
+ *  15» de la misma card. */
+function rangoTramo(tramo: TramoPrecio, aforo: number | null): string {
+  const hasta = tramo.hasta !== null && aforo !== null ? Math.min(tramo.hasta, aforo) : (tramo.hasta ?? aforo)
+  if (hasta === null) return tp('{n}+ guests', { n: tramo.desde })
   if (hasta === tramo.desde) return tp('{n} guests', { n: tramo.desde })
   return tp('{desde}–{hasta} guests', { desde: tramo.desde, hasta })
 }
@@ -104,8 +108,12 @@ export function TablaPreciosCharter({
         ))}
       </div>
 
+      {/* [2026-12-03, Melvin] Fuera «Prices may vary with season and
+          availability. Confirm with the team when you book.»: quien paga en
+          línea necesita ver el precio final, y la frase empujaba a escribir en
+          vez de reservar. Se queda la nota de la langosta. */}
       <p className="mt-4 text-xs text-navy-soft">
-        {t('* Premium lobster is an optional add-on at checkout (US$ 40 per person). * Prices may vary with season and availability. Confirm with the team when you book.')}
+        {t('* Premium lobster is an optional add-on at checkout (US$ 40 per person).')}
       </p>
     </section>
   )
@@ -126,7 +134,7 @@ function CardBarco({
   const [visor360, setVisor360] = useState(false)
 
   const esActivo = s.id === activa
-  const aforo = aforoDe(s.tabla)
+  const aforo = aforoDe(s.tabla, s.aforoMaximo)
   const tramo = personas ? tramoDe(s.tabla, personas) : null
   const total = tramo && personas ? precioDeTramo(tramo, personas) : null
 
@@ -195,10 +203,12 @@ function CardBarco({
               {s.duracion}
             </span>
           ) : null}
-          <span className="inline-flex items-center gap-1.5">
-            <Users className="size-4 text-aqua-dark" aria-hidden="true" />
-            {t('Up to')}{' '}{aforo} {t('guests')}
-          </span>
+          {aforo !== null ? (
+            <span className="inline-flex items-center gap-1.5">
+              <Users className="size-4 text-aqua-dark" aria-hidden="true" />
+              {t('Up to')}{' '}{aforo} {t('guests')}
+            </span>
+          ) : null}
           <span className="inline-flex items-center gap-1.5">
             <Ship className="size-4 text-aqua-dark" aria-hidden="true" />
             {t('Private, just your group')}

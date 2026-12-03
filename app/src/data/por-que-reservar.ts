@@ -32,8 +32,8 @@ export const PRECIO_TODO_INCLUIDO =
 export type Kpi = { valor: string; label: string }
 
 // Los 4 KPIs del hero (slide 52). El 3º no está aquí: es el SELLO real de
-// TripAdvisor (ui/sello-tripadvisor.tsx), que ya dice «#1 en TripAdvisor · 7
-// años seguidos» con la imagen del premio — una cifra de texto al lado del
+// TripAdvisor (ui/sello-tripadvisor.tsx), que ya nombra el premio (desde el
+// 2026-12-03, «Best of the Best 2023»; el «#1 · 7 años» se retiró) con su imagen — una cifra de texto al lado del
 // sello real sería decir lo mismo dos veces y con menos fuerza.
 //
 // CIFRAS: se pintan las de STATS (data/home.ts), que son las MISMAS que la

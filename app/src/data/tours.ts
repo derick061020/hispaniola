@@ -76,6 +76,12 @@ export type SubVarianteTour = {
   nombre: string
   descripcion: string
   capacidad: string
+  /** [2026-12-03, Melvin] Aforo REAL del barco, como número: el mismo de la
+   *  FAQ y del copy aprobado (Maite 15 · GrandMa 50 · Santa Maria 45 · Forever
+   *  Teresa 85). Manda sobre el techo de la tabla de tramos, que no es el aforo
+   *  (el tramo del Maite llega a 20) y que con un tramo abierto daba «999».
+   *  Sin el campo, el aforo es el `hasta` del último tramo. */
+  aforoMaximo?: number
   tabla: TramoPrecio[]
   /** [2026-10-30, Blanka en «Hispaniola Gerencia»: «Saona por catamaran no
    *  puede tener funcion de reservar en linea, solo porque contamos con
@@ -381,8 +387,10 @@ export type FichaTour = {
 const INCLUYE_MARINE_PARK: BeneficioIncluido[] = [
   {
     titulo: 'Exclusive Marine Park Access',
+    // [2026-12-03, Melvin] Nunca «protected»: la empresa no afirma que sea un
+    // área protegida. Es un parque exclusivo para los clientes de Hispaniola.
     texto:
-      'Snorkel in our protected Marine Park featuring the Underwater Museum, coral restoration gardens and artificial reefs.',
+      'Snorkel in our exclusive Marine Park for Hispaniola guests, featuring the Underwater Museum, coral restoration gardens and artificial reefs.',
   },
   {
     titulo: 'Foundation Conservation Team',
@@ -420,11 +428,12 @@ const INCLUYE_MARINE_PARK: BeneficioIncluido[] = [
 // compartida: (1) «eliminar artificial reefs del primer bloque: Exclusive
 // marine park access» y (2) «añadir otro punto después de floating bar and the
 // natural pool», texto literal suyo. Coral Quest sigue con la compartida: no
-// pidió tocarla. ⚠️ El texto literal dice «ideal spot for families with
-// children», y esta ficha es 15+: se publica tal cual lo mandó.
+// pidió tocarla.
+// [2026-12-03, Melvin] Fuera «families with children» del arrecife artificial:
+// esta ficha es solo para mayores de 15. Y el parque deja de ser «protected».
 const INCLUYE_CARIBBEAN_ESCAPE: BeneficioIncluido[] = INCLUYE_MARINE_PARK.flatMap((b) => {
   if (b.titulo === 'Exclusive Marine Park Access') {
-    return [{ ...b, texto: 'Snorkel in our protected Marine Park featuring the Underwater Museum and coral restoration gardens.' }]
+    return [{ ...b, texto: 'Snorkel in our exclusive Marine Park for Hispaniola guests, featuring the Underwater Museum and coral restoration gardens.' }]
   }
   if (b.titulo === 'Floating Bar at the Natural Pool') {
     return [
@@ -432,7 +441,7 @@ const INCLUYE_CARIBBEAN_ESCAPE: BeneficioIncluido[] = INCLUYE_MARINE_PARK.flatMa
       {
         titulo: 'Second Snorkeling Stop at the Artificial Reef',
         texto:
-          'Snorkel in shallow waters at our artificial reef, where schools of fish gather and you can spot some of the greatest variety of marine life in the Bávaro Reef. It’s an ideal spot for families with children and beginner snorkelers.',
+          'Snorkel in shallow waters at our artificial reef, where schools of fish gather and you can spot some of the greatest variety of marine life in the Bávaro Reef. It’s an ideal spot for beginner snorkelers.',
       },
     ]
   }
@@ -538,7 +547,10 @@ export const FICHAS: Record<string, FichaTour> = traducible({
     //     uno (índice de planes, petición 9).
     descripcionLarga: [
       "Experience a premium small-group catamaran tour in Punta Cana, designed for travelers who value comfort, exceptional service and unforgettable experiences. With no more than 35% of the catamaran's capacity, you'll enjoy plenty of personal space, the best spots on board and attentive, personalized service throughout the day.",
-      "Departing from Bávaro, we cruise along the breathtaking coastline to the protected reef of Cabeza de Toro, one of the Caribbean's most remarkable marine conservation areas. Here you'll experience some of the best snorkeling in Punta Cana, exploring an exclusive Underwater Museum, artificial reefs that attract tropical marine life and more than 50 coral restoration structures developed by the Los Arrecifes de Bávaro Ecological Foundation.",
+      // [2026-12-03, Melvin] Sin «the protected reef of Cabeza de Toro, one of
+      // the Caribbean's most remarkable marine conservation areas»: no se afirma
+      // que la zona esté protegida.
+      "Departing from Bávaro, we cruise along the breathtaking coastline to the reef of Cabeza de Toro, home to our exclusive Marine Park for Hispaniola guests. Here you'll experience some of the best snorkeling in Punta Cana, exploring an exclusive Underwater Museum, artificial reefs that attract tropical marine life and more than 50 coral restoration structures developed by the Los Arrecifes de Bávaro Ecological Foundation.",
       "This is far more than a snorkeling stop, it's an opportunity to discover a living coral restoration project while swimming through one of Punta Cana's healthiest reef ecosystems.",
       'The adventure continues at a secluded beach where you can relax with a freshly prepared Coco Loco, followed by a visit to the famous Natural Pool of Punta Cana, featuring shallow, crystal-clear waters and artificial reefs that make snorkeling enjoyable for both beginners and experienced swimmers.',
       'To complete the experience, our signature Floating Kitchen serves an unforgettable gourmet lunch prepared fresh on board. Enjoy certified Angus beef, fresh lobster, premium seafood and show cooking, replacing the typical buffet with restaurant-quality cuisine in the middle of the Caribbean Sea.',
@@ -636,7 +648,8 @@ export const FICHAS: Record<string, FichaTour> = traducible({
         // [2026-11-19, Sr. Fernando] Título literal («texto negrita»).
         titulo: 'Snorkeling at the Marine Park / Exclusive for Hispaniola Clients',
         texto:
-          'Explore our exclusive Marine Park, home to the Underwater Museum (launch date: Nov 15th), coral restoration gardens and artificial reefs that attract abundant tropical marine life.',
+          // [2026-12-03, Melvin] El museo ya abrió: «(launch date: Nov 15th)» → «(now open)».
+          'Explore our exclusive Marine Park, home to the Underwater Museum (now open), coral restoration gardens and artificial reefs that attract abundant tropical marine life.',
       },
       {
         hora: '11:15 AM / 3:15 PM',
@@ -742,7 +755,7 @@ export const FICHAS: Record<string, FichaTour> = traducible({
       "Departing from Bávaro, you'll sail to our exclusive Marine Park, where you'll snorkel among vibrant coral reefs, tropical fish, artificial reefs and the Underwater Museum, all within one of the Dominican Republic's leading coral restoration projects.",
       "Before boarding, you'll visit our Marine Interpretation Center, where our Foundation team will introduce you to the reef ecosystem, explain how coral restoration works and show how these projects are helping protect Punta Cana's marine life for future generations.",
       "On board, you'll take part in a symbolic coral planting activity, becoming part of the restoration effort and creating a meaningful connection with the ocean you'll soon explore.",
-      'The experience continues with two incredible snorkeling locations. First, the protected reef inside our Marine Park. Then, the crystal-clear Natural Pool, where our artificial reefs attract colorful marine life and provide an ideal second snorkeling experience for both beginners and experienced swimmers. Keep your eyes on the horizon as well. Sea turtles are frequently spotted from the catamaran during the journey.',
+      'The experience continues with two incredible snorkeling locations. First, the reef inside our exclusive Marine Park for Hispaniola guests. Then, the crystal-clear Natural Pool, where our artificial reefs attract colorful marine life and provide an ideal second snorkeling experience for both beginners and experienced swimmers. Keep your eyes on the horizon as well. Sea turtles are frequently spotted from the catamaran during the journey.',
       'To complete the day, enjoy our signature Floating Kitchen, where every meal is freshly prepared on board using premium ingredients. Choose from our Premium Menu featuring certified Angus beef, fresh lobster, Surf & Turf and other gourmet options, while relaxing with our open bar in the heart of the Caribbean.',
       "This isn't simply a snorkeling excursion. It's an opportunity to explore, learn, contribute and experience one of the most unique marine conservation projects in Punta Cana. Don't just discover the reef. Become part of its future.",
     ],
@@ -914,7 +927,9 @@ export const FICHAS: Record<string, FichaTour> = traducible({
         // [2026-11-19, Sr. Fernando] Título literal («texto negrita»).
         titulo: 'Snorkeling at the Marine Park / Exclusive for Hispaniola Clients',
         texto:
-          'Explore our protected Marine Park, home to the Underwater Museum (launch date: Nov 15th), coral restoration gardens and thriving reef ecosystems. Keep an eye out for sea turtles, which are frequently spotted during this part of the journey.',
+          // [2026-12-03, Melvin] El museo ya abrió («now open»), y el parque no se
+          // anuncia como «protected»: es exclusivo para clientes de Hispaniola.
+          'Explore our exclusive Marine Park, home to the Underwater Museum (now open), coral restoration gardens and thriving reef ecosystems. Keep an eye out for sea turtles, which are frequently spotted during this part of the journey.',
       },
       {
         hora: '11:45 AM / 3:45 PM',
@@ -1058,6 +1073,7 @@ export const FICHAS: Record<string, FichaTour> = traducible({
         // ⚡ 15, no 20 (WEBSITE-TOURS pag. 17). El 20 venia del tarifario de
         // su propia web y era el techo del tramo por persona.
         capacidad: 'Up to 15 guests',
+        aforoMaximo: 15,
         duracion: '4 hours',
         duracionHoras: 4,
         foto: 'flota-maite',
@@ -1090,7 +1106,10 @@ export const FICHAS: Record<string, FichaTour> = traducible({
         //      cruzar el tramo, en vez de dejar que se pague dos veces.
         // ⚡ Y el precio de la comida de este barco baja de 25 a 20.
         tabla: [
-          { desde: 1, hasta: 8, precio: 625, tipo: 'grupo', extra: 'Meal not included · optional, + US$ 20 per person' },
+          // [2026-12-03, Melvin] La nota decía «optional, + US$ 20»; desde el
+          // 2026-10-14 la comida es OBLIGATORIA y de US$ 25 (add-on
+          // `comida-maite`). Una tabla no puede contradecir al widget.
+          { desde: 1, hasta: 8, precio: 625, tipo: 'grupo', extra: 'Meal on board charged separately: + US$ 25 per person' },
           // ⚡ El tramo se recorta a 15: con el aforo aprobado, las plazas
           // 16-20 que vendia esta tabla no existen.
           // [2026-08-31] ALINEADO CON ODOO. Derick: «todo con la config de
@@ -1112,6 +1131,7 @@ export const FICHAS: Record<string, FichaTour> = traducible({
         // su tabla ya decian 50, y el copy aprobado tambien.
         descripcion: 'Agile cruise · 3h · up to 50 guests',
         capacidad: 'Up to 50 guests',
+        aforoMaximo: 50,
         duracion: '3 hours',
         duracionHoras: 3,
         foto: 'flota-grandma',
@@ -1135,6 +1155,7 @@ export const FICHAS: Record<string, FichaTour> = traducible({
         // no el aforo. Copy aprobado y tarifario coinciden en 45.
         descripcion: 'Premium cruise · 4h · up to 45 guests',
         capacidad: 'Up to 45 guests (plated up to 19, skewers from 20)',
+        aforoMaximo: 45,
         duracion: '4 hours',
         duracionHoras: 4,
         foto: 'flota-santa-maria',
@@ -1154,7 +1175,8 @@ export const FICHAS: Record<string, FichaTour> = traducible({
         // comida deja de ser solo un texto y pasa a ser elegible (add-on
         // `comida-santa-maria`, con `soloHastaPersonas: 13`).
         tabla: [
-          { desde: 1, hasta: 13, precio: 1000, tipo: 'grupo', extra: 'Meal not included · optional, + US$ 25 per person' },
+          // [2026-12-03, Melvin] Igual que en el Maite: la comida es obligatoria.
+          { desde: 1, hasta: 13, precio: 1000, tipo: 'grupo', extra: 'Meal on board charged separately: + US$ 25 per person' },
           { desde: 14, hasta: 45, precio: 99, tipo: 'persona', extra: 'Meal included' },
         ],
       },
@@ -1170,6 +1192,7 @@ export const FICHAS: Record<string, FichaTour> = traducible({
         // ⚡ 85, no 120 (WEBSITE-TOURS pag. 17). Mismo caso que Maite.
         descripcion: 'Large catamaran · 3h · up to 85 guests',
         capacidad: 'Up to 85 guests (tiered pricing)',
+        aforoMaximo: 85,
         duracion: '3 hours',
         duracionHoras: 3,
         foto: 'flota-forever-teresa',
@@ -1210,6 +1233,7 @@ export const FICHAS: Record<string, FichaTour> = traducible({
         nombre: 'Forever Teresa · 4h',
         descripcion: 'Large catamaran · 4h · up to 85 guests',
         capacidad: 'Up to 85 guests (tiered pricing)',
+        aforoMaximo: 85,
         duracion: '4 hours',
         duracionHoras: 4,
         foto: 'flota-forever-teresa',
@@ -1555,7 +1579,9 @@ export const FICHAS: Record<string, FichaTour> = traducible({
         // [2026-10-14, Derick] Siempre con comida: obligatoria, igual que en
         // Odoo (`haa.addon.mandatory`). US$ 25 en los dos barcos.
         etiqueta: 'Meal on board',
-        descripcion: 'Lunch cooked on board, included with your booking.',
+        // [2026-12-03, Melvin] Decía «included with your booking» y a la vez
+        // sumaba US$ 25 por persona. Ahora dice lo que hace el precio.
+        descripcion: 'Lunch cooked on board, charged per guest. Required for groups of up to 8; from 9 guests the per-person rate already includes it.',
         base: 'persona',
         precio: 25,
         obligatorio: true,
@@ -1567,7 +1593,8 @@ export const FICHAS: Record<string, FichaTour> = traducible({
         // [2026-10-14, Derick] Siempre con comida: obligatoria, igual que en
         // Odoo (`haa.addon.mandatory`). US$ 25 en los dos barcos.
         etiqueta: 'Meal on board',
-        descripcion: 'Lunch cooked on board, included with your booking.',
+        // [2026-12-03, Melvin] Igual que en el Maite.
+        descripcion: 'Lunch cooked on board, charged per guest. Required for groups of up to 13; from 14 guests the per-person rate already includes it.',
         base: 'persona',
         precio: 25,
         obligatorio: true,

@@ -3,7 +3,6 @@ import { CalendarDays, Minus, Package, Plus, Users } from 'lucide-react'
 import * as CompactButton from '@/components/alignui/compact-button'
 import * as FancyButton from '@/components/alignui/fancy-button'
 import { Link } from 'react-router-dom'
-import { EnlacePrototipo } from '@/components/ui/enlace-prototipo'
 import { esEventoReservable, slugOdooDePaquete } from '@/lib/eventos-reservables'
 import { NumeroEditable } from '@/components/ui/numero-editable'
 import { formatoDinero } from '@/data/home'
@@ -404,11 +403,18 @@ export function CalculadoraEvento({
           </Link>
         </FancyButton.Root>
       ) : (
-        <EnlacePrototipo>
-          <FancyButton.Root variant="primary" className="w-full max-lg:h-11" asChild>
-            <span>{t('Book this package')}</span>
-          </FancyButton.Root>
-        </EnlacePrototipo>
+        // [2026-12-03, Melvin: «Book online… no tienen enlace»] Era un
+        // EnlacePrototipo mudo (href="#"). Solo se llega aquí si el paquete no
+        // tiene variante en Odoo (hoy los 4 de party boat y bodas la tienen);
+        // entonces el botón baja al widget, donde está el formulario de
+        // cotización, en vez de no hacer nada.
+        <FancyButton.Root
+          variant="primary"
+          className="w-full max-lg:h-11"
+          onClick={() => document.getElementById('evento-widget')?.scrollIntoView({ block: 'start' })}
+        >
+          {t('Book this package')}
+        </FancyButton.Root>
       )}
     </div>
   )
