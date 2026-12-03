@@ -105,7 +105,7 @@
     </script>
 
     <!-- Google Tag Manager (GTM-TXSXRZN5, pedido por Miguel el 2026-09-04).
-         Es un SEGUNDO contenedor: convive con GTM-K9NWXZ7G, que sigue abajo.
+         Desde el 03/12 es el ÚNICO contenedor (GTM-K9NWXZ7G se quitó: estaba vacío).
          Los dos empujan al mismo `dataLayer` y ninguno pisa al otro (cada
          snippet lo crea solo si no existe).
          ⚠️ Si dentro de los dos contenedores hay una etiqueta de GA4, las
@@ -127,28 +127,9 @@
     </script>
     <!-- End Google Tag Manager -->
 
-    <!-- Google Tag Manager (GTM-K9NWXZ7G, pedido por Miguel el 2026-08-31).
-         Segundo contenedor por orden, detrás de GTM-TXSXRZN5; los dos van lo
-         más arriba que se puede, tras el charset, que tiene que ir primero de
-         todo o el navegador reinterpreta lo ya leído. Antes que Clarity a
-         propósito — el contenedor de GTM es el que puede acabar cargando el
-         resto de etiquetas y conviene que arranque primero. -->
-    <script>
-      ;(function (w, d, s, l, i) {
-        w[l] = w[l] || []
-        w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' })
-        var f = d.getElementsByTagName(s)[0],
-          j = d.createElement(s),
-          dl = l != 'dataLayer' ? '&l=' + l : ''
-        j.async = true
-        j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl
-        // [2026-12-01] La cola ya está creada arriba; la descarga, diferida.
-        window.hspTercero(function () {
-          f.parentNode.insertBefore(j, f)
-        })
-      })(window, document, 'script', 'dataLayer', 'GTM-K9NWXZ7G')
-    </script>
-    <!-- End Google Tag Manager -->
+    <!-- [2026-12-03, Melvin, punto 2] Fuera GTM-K9NWXZ7G: el contenedor estaba
+         VACÍO (ninguna etiqueta) y solo sumaba una descarga. La medición va
+         entera por GTM-TXSXRZN5 (compra en /book/*/thank-you) y gtag de GA4. -->
 
     <!-- Google tag (gtag.js) — G-M99L0GE3VK, pedido por Miguel el 2026-09-03.
          Va DESPUES del contenedor de GTM y no antes: los dos escriben en el
@@ -156,7 +137,7 @@
          (`window.dataLayer || []`), asi que dejando primero a GTM ninguno pisa
          al otro.
          ⚠️ Es una etiqueta DIRECTA de GA4, aparte del contenedor. Si dentro de
-         GTM-K9NWXZ7G ya hay configurada una etiqueta de GA4 con esta misma ID,
+         GTM-TXSXRZN5 ya hay configurada una etiqueta de GA4 con esta misma ID,
          cada visita se contaria dos veces: hay que mirarlo en el propio GTM,
          desde aqui no se puede saber. -->
     <script>
@@ -268,27 +249,28 @@
         })
       })(window, document, 'clarity', 'script', 'y71bfoscr7')
     </script>
-    <script type="module" crossorigin src="/assets/index-Dg-gq-Dn.js"></script>
+    <script type="module" crossorigin src="/assets/index-Dl6mzbgT.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-Bh1tDfsg.js">
     <link rel="modulepreload" crossorigin href="/assets/react-Dws3642k.js">
     <link rel="modulepreload" crossorigin href="/assets/gsap-PmQf9-KG.js">
-    <link rel="modulepreload" crossorigin href="/assets/meta-BdgOEoYq.js">
-    <link rel="modulepreload" crossorigin href="/assets/fechas-Ckj8GL7T.js">
-    <link rel="modulepreload" crossorigin href="/assets/api-FWBJH638.js">
-    <link rel="modulepreload" crossorigin href="/assets/use-dev-flag-fQU_rbMm.js">
-    <link rel="modulepreload" crossorigin href="/assets/chevron-right-DXD41Zca.js">
-    <link rel="modulepreload" crossorigin href="/assets/message-circle-Z5wLeZu_.js">
-    <link rel="modulepreload" crossorigin href="/assets/users-BsrJKVgE.js">
-    <link rel="modulepreload" crossorigin href="/assets/home-VkLX9M19.js">
-    <link rel="modulepreload" crossorigin href="/assets/header-BRkU1L5e.js">
-    <link rel="modulepreload" crossorigin href="/assets/badge-check-B0RoGAph.js">
-    <link rel="modulepreload" crossorigin href="/assets/check-Dz__7WLf.js">
-    <link rel="modulepreload" crossorigin href="/assets/chevron-down-BL1Zaj8X.js">
+    <link rel="modulepreload" crossorigin href="/assets/meta-DIR7T-17.js">
+    <link rel="modulepreload" crossorigin href="/assets/fechas-Ozk36xWV.js">
+    <link rel="modulepreload" crossorigin href="/assets/api-B86_8zaI.js">
+    <link rel="modulepreload" crossorigin href="/assets/use-dev-flag-CJgSor6K.js">
+    <link rel="modulepreload" crossorigin href="/assets/chevron-right-BoS8qFJE.js">
+    <link rel="modulepreload" crossorigin href="/assets/message-circle-9hdtyD6k.js">
+    <link rel="modulepreload" crossorigin href="/assets/users-DIiE5O1r.js">
+    <link rel="modulepreload" crossorigin href="/assets/home-Ca_dKJv4.js">
+    <link rel="modulepreload" crossorigin href="/assets/header-CUguOa1h.js">
+    <link rel="modulepreload" crossorigin href="/assets/badge-check-BvxS3X8V.js">
+    <link rel="modulepreload" crossorigin href="/assets/check-DAl4ck-l.js">
+    <link rel="modulepreload" crossorigin href="/assets/chevron-down-CiJLavAq.js">
     <link rel="modulepreload" crossorigin href="/assets/cn-CEWvHluy.js">
     <link rel="modulepreload" crossorigin href="/assets/tv-DC_odUT9.js">
     <link rel="modulepreload" crossorigin href="/assets/dist-BqwjwupP.js">
     <link rel="modulepreload" crossorigin href="/assets/dist-BjIM4TrM.js">
     <link rel="modulepreload" crossorigin href="/assets/dist-epG_SdSG.js">
+    <link rel="modulepreload" crossorigin href="/assets/selector-moneda-SaWkrMei.js">
     <link rel="stylesheet" crossorigin href="/assets/index-B2FS89U6.css">
     <link rel="preload" as="font" type="font/woff2" href="/assets/poppins-latin-400-normal-cpxAROuN.woff2" crossorigin="">
     <link rel="preload" as="font" type="font/woff2" href="/assets/poppins-latin-500-normal-C8OXljZJ.woff2" crossorigin="">
@@ -306,19 +288,6 @@
     ></noscript>
     <!-- End Google Tag Manager (noscript) -->
 
-    <!-- Google Tag Manager (noscript). Es el respaldo para quien navega sin
-         JavaScript. Ojo: esta web ES una SPA, asi que sin JS no se ve nada de
-         todos modos; el iframe se deja porque es lo que pide Google y porque
-         algunos rastreadores lo leen. -->
-    <noscript
-      ><iframe
-        src="https://www.googletagmanager.com/ns.html?id=GTM-K9NWXZ7G"
-        height="0"
-        width="0"
-        style="display: none; visibility: hidden"
-      ></iframe
-    ></noscript>
-    <!-- End Google Tag Manager (noscript) -->
 
     <div id="root"></div>
   </body>
