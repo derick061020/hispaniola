@@ -935,6 +935,7 @@ export const ES: Record<string, string> = {
   "Freshly prepared on board. Never a reheated buffet.": "Recién hecho a bordo. Nunca un buffet recalentado.",
   "Fri": "vie",
   "From": "Desde",
+  "/person": "/persona",
   "from": "desde",
   "From 21 guests": "A partir de 21 personas",
   "From 21 guests the menu changes. See the skewer buffet.": "A partir de 21 personas el menú cambia. Mira el buffet de brochetas.",

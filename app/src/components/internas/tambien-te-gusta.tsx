@@ -6,6 +6,7 @@ import { useDevFlag } from '@/dev/use-dev-flag'
 import { TOURS, bookingCta, formatoDinero } from '@/data/home'
 import { FICHAS } from '@/data/tours'
 import { t } from '@/lib/i18n'
+import { precioDesde } from '@/lib/tarifas'
 
 // «También te puede gustar» (PLAN-INTERNAS-V2.md §C4, pedido de Samuel: no
 // quería que compartiera columna con la FAQ, y las cards de antes «parecen
@@ -21,6 +22,23 @@ import { t } from '@/lib/i18n'
 // aquí todo lo que no era la home iba por EnlacePrototipo. Es también la
 // prueba viva de ScrollAlNavegar — sin él, ir de una ficha a otra aterrizaría
 // a media página.
+// [2026-12-03, Melvin] Los tours que se venden POR BARCO (Private Charter,
+// Saona) no llevan «/person»: la card del charter en Caribbean Escape y Coral
+// Quest decía «from US$ 75 /person» y el charter se cobra por barco. Para ellos
+// sale «Desde» + el precio más bajo de sus barcos, igual que la barra móvil.
+function precioCard(
+  precioLight: number | null,
+  subVariantes: { tabla: Parameters<typeof precioDesde>[0] }[] | undefined,
+): string | null {
+  if (subVariantes && subVariantes.length > 0) {
+    const desde = subVariantes
+      .map((s) => (s.tabla.length > 0 ? precioDesde(s.tabla) : null))
+      .filter((p): p is number => p !== null)
+    return desde.length > 0 ? `${t('From')} ${formatoDinero(Math.min(...desde))}` : null
+  }
+  return precioLight !== null ? `${t('From')} ${formatoDinero(precioLight)} ${t('/person')}` : null
+}
+
 export function TambienTeGusta({ slugs }: { slugs: string[] }) {
   const relacionados = slugs
     .map((slug) => ({ tour: TOURS.find((candidato) => candidato.slug === slug)!, ficha: FICHAS[slug] }))
@@ -59,7 +77,7 @@ export function TambienTeGusta({ slugs }: { slugs: string[] }) {
               <p className="font-display text-lg font-semibold sm:text-xl">{candidato.nombre}</p>
               <p className="mt-1 text-sm text-white/85">
                 {f.audiencia} ·{' '}
-                {candidato.precioLight !== null ? `from ${formatoDinero(candidato.precioLight)} /person` : bookingCta[candidato.booking]}
+                {precioCard(candidato.precioLight, f.subVariantes) ?? bookingCta[candidato.booking]}
               </p>
             </div>
           </Link>
