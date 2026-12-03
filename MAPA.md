@@ -45,7 +45,7 @@ Fuera del recorrido automático (pintan solo en el navegador o dependen del visi
 - ruta: /
 - pasos:
   - ancho: 390
-  - clic: button:has(svg.lucide-menu)
+  - clic: button:has(svg.lucide-menu) >> visible=true
   - espera: Tours
 - cómo probar a mano: a 390, abrir el menú (icono de tres rayas), ir a cada enlace y volver; se cierra al elegir.
 
