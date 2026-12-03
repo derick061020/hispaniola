@@ -250,7 +250,7 @@ export function AvisoMuseo() {
         ].join(' ')}
         style={{ backgroundImage: `url(${FOTO})`, backgroundPosition: '42% 50%' }}
       >
-        <em className="absolute -left-2 -top-1.5 rounded-full bg-coral-boton px-[7px] py-0.5 text-[10px] font-bold not-italic text-white">
+        <em className="absolute -left-2 -top-1.5 rounded-full bg-coral px-[7px] py-0.5 text-[10px] font-bold not-italic text-white">
           {t('NEW')}
         </em>
       </Link>

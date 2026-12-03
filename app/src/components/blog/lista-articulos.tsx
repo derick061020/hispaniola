@@ -68,7 +68,7 @@ function CardArticulo({ articulo }: { articulo: Articulo }) {
             nota arriba). w-full/justify-center en vez de inline-flex/self-
             start: pedido de Samuel de que el botón "abarque el 100%
             posible" del ancho de la card. */}
-        <span className="mt-4 flex w-full items-center justify-center gap-1.5 rounded-btn bg-coral-boton px-4 py-2.5 text-sm font-semibold text-white transition-colors group-hover:bg-coral-texto">
+        <span className="mt-4 flex w-full items-center justify-center gap-1.5 rounded-btn bg-coral px-4 py-2.5 text-sm font-semibold text-white transition-colors group-hover:bg-coral-dark">
           {t('Read the article')}
           <ArrowRight className="size-4" aria-hidden="true" />
         </span>
@@ -308,7 +308,7 @@ export function Newsletter() {
             />
             <button
               type="submit"
-              className="shrink-0 rounded-btn bg-coral-boton px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-coral-texto"
+              className="shrink-0 rounded-btn bg-coral px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-coral-dark"
             >
               {t('Subscribe')}
             </button>

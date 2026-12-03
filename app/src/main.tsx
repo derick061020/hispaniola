@@ -1,5 +1,5 @@
 import { StrictMode, startTransition } from 'react'
-import { createRoot } from 'react-dom/client'
+import { createRoot, hydrateRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
 import './index.css'
 import App from './App.tsx'
@@ -41,9 +41,47 @@ function hojaCompleta(): Promise<void> {
 // de ~440 ms (medida en un móvil simulado), que era lo que más sumaba al
 // «Total Blocking Time». El visitante no ve la diferencia: lo que hay en
 // pantalla mientras tanto es la cabecera prerenderizada.
-void Promise.all([preparaIdioma().catch(() => {}), hojaCompleta()]).then(() => {
-  const raiz = createRoot(document.getElementById('root')!)
-  startTransition(() => raiz.render(
+// [2026-12-02, Auditoría SEO de Miguel] El <head> estático que escribe el
+// prerender (título, descripción, canonical, robots: `data-ssr-head`) se
+// retira al arrancar: a partir de aquí los pone <Meta> y, si se quedaran, la
+// pestaña seguiría con el título de la primera página al navegar.
+document.querySelectorAll('[data-ssr-head]').forEach((n) => n.remove())
+
+const contenedor = document.getElementById('root')!
+// [2026-12-02, Auditoría SEO] Las páginas internas llegan PINTADAS desde el
+// servidor (`#root[data-ssr]`, scripts/prerender.mjs). En inglés, React las
+// HIDRATA: se engancha al HTML que ya se ve en vez de tirarlo y volver a
+// pintar. En español el HTML está en inglés (oculto por CSS hasta aquí, ver el
+// prerender): se vacía y se pinta como siempre.
+const hidratar = contenedor.hasAttribute('data-ssr') && document.documentElement.lang !== 'es'
+if (contenedor.hasAttribute('data-ssr') && !hidratar) {
+  contenedor.innerHTML = ''
+  contenedor.removeAttribute('data-ssr')
+}
+
+/** [2026-12-02] El prerender deja los vídeos sin `src` (`data-ssr-src`) para
+ *  que no compitan con la foto del hero; aquí, ya con React en marcha, se les
+ *  devuelve. La hidratación no lo haría sola: no corrige atributos. */
+function devuelveVideos() {
+  const videos = new Set<HTMLVideoElement>()
+  // [2026-12-02] También el `poster` (el prerender lo deja en `data-ssr-poster`).
+  document.querySelectorAll<HTMLVideoElement>('video[data-ssr-poster]').forEach((v) => {
+    v.setAttribute('poster', v.getAttribute('data-ssr-poster')!)
+    v.removeAttribute('data-ssr-poster')
+  })
+  document.querySelectorAll<HTMLElement>('[data-ssr-src]').forEach((el) => {
+    el.setAttribute('src', el.getAttribute('data-ssr-src')!)
+    el.removeAttribute('data-ssr-src')
+    const video = el instanceof HTMLVideoElement ? el : el.closest('video')
+    if (video) videos.add(video)
+  })
+  videos.forEach((v) => {
+    if (v.querySelector('source')) v.load()
+    if (v.autoplay) void v.play().catch(() => {})
+  })
+}
+
+const arbol = (
   <StrictMode>
     <BrowserRouter>
       {/* Envuelve al router, no al reves: al cambiar de idioma se remonta el
@@ -59,6 +97,30 @@ void Promise.all([preparaIdioma().catch(() => {}), hojaCompleta()]).then(() => {
         </ProveedorMoneda>
       </ProveedorIdioma>
     </BrowserRouter>
-  </StrictMode>,
-  ))
+  </StrictMode>
+)
+
+void Promise.all([preparaIdioma().catch(() => {}), hojaCompleta()]).then(() => {
+  if (hidratar) {
+    // Lo que dependa del navegador (moneda elegida, precios en vivo) puede no
+    // cuadrar con el HTML de build: React lo repinta solo y lo avisa como
+    // error «recuperable». No es un fallo: se calla para no ensuciar la consola.
+    // Para depurarlo: localStorage.setItem('hispaniola.depura-hidratacion', '1').
+    const depura = (() => {
+      try {
+        return localStorage.getItem('hispaniola.depura-hidratacion') === '1'
+      } catch {
+        return false
+      }
+    })()
+    hydrateRoot(contenedor, arbol, {
+      onRecoverableError: (e, info) => {
+        if (depura) console.warn('[hidratación]', e, info?.componentStack)
+      },
+    })
+    devuelveVideos()
+    return
+  }
+  const raiz = createRoot(contenedor)
+  startTransition(() => raiz.render(arbol))
 })

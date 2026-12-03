@@ -109,7 +109,7 @@ export function BarV3() {
                 )}
               </div>
               <div className={`comida3-sombra-texto max-w-md text-center md:text-left ${i % 2 ? 'md:justify-self-end md:text-right' : ''}`}>
-                <p className="inline-block rounded-chip bg-coral-boton px-3 py-1 text-xs font-semibold text-white">
+                <p className="inline-block rounded-chip bg-coral px-3 py-1 text-xs font-semibold text-white">
                   {m.tours.map(nombre).join(' · ')}
                 </p>
                 <h3 className="mt-4 font-display text-2xl font-semibold text-museo-texto sm:text-3xl">{m.titulo}</h3>

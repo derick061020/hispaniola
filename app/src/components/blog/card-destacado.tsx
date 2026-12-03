@@ -160,7 +160,7 @@ export function CardDestacado({ articulo }: { articulo: Articulo }) {
             único template de single blog que tenemos creado de momento"). La
             plantilla (pages/articulo.tsx) resuelve `cuerpo: null` con su
             propia nota honesta, así que ya no hace falta distinguir aquí. */}
-        <span className="mt-5 inline-flex items-center gap-1.5 self-start rounded-btn bg-coral-boton px-5 py-3 text-sm font-semibold text-white transition-colors group-hover:bg-coral-texto">
+        <span className="mt-5 inline-flex items-center gap-1.5 self-start rounded-btn bg-coral px-5 py-3 text-sm font-semibold text-white transition-colors group-hover:bg-coral-dark">
           {t('Read the article')}
           <ArrowRight className="size-4" aria-hidden="true" />
         </span>

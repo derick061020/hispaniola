@@ -188,7 +188,7 @@ export function ComentariosArticulo({ slug }: { slug: string }) {
         <button
           type="submit"
           disabled={enviando}
-          className="mt-3 rounded-btn bg-coral-boton px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-coral-texto disabled:cursor-not-allowed disabled:opacity-60"
+          className="mt-3 rounded-btn bg-coral px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-coral-dark disabled:cursor-not-allowed disabled:opacity-60"
         >
           {enviando ? 'Sending…' : t('Post comment')}
         </button>
@@ -280,7 +280,7 @@ export function ComentariosArticulo({ slug }: { slug: string }) {
                     </button>
                     <button
                       type="submit"
-                      className="rounded-btn bg-coral-boton px-4 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-coral-texto"
+                      className="rounded-btn bg-coral px-4 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-coral-dark"
                     >
                       {t('Reply')}
                     </button>

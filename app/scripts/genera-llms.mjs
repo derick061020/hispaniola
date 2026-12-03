@@ -27,13 +27,14 @@ const DOMINIO = 'https://hispaniolaaquaticadventures.com'
 
 // Mismo cargador que genera-sitemap.mjs: empaqueta el fichero de datos y lo importa.
 async function datos(fichero, nombres) {
-  await build({
+  const { output } = await build({
+    write: false,
     input: join(SRC, 'data', fichero),
     resolve: { alias: { '@': SRC } },
-    output: { file: `/tmp/llms-${fichero}.mjs`, format: 'esm', codeSplitting: false },
+    output: { format: 'esm', codeSplitting: false },
     logLevel: 'silent',
   })
-  const mod = await import(`/tmp/llms-${fichero}.mjs?t=${Date.now()}`)
+  const mod = await import(`data:text/javascript;base64,${Buffer.from(output[0].code).toString('base64')}`)
   return nombres.map((n) => mod[n])
 }
 

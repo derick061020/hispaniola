@@ -94,18 +94,15 @@
      documenta su propio contexto de uso, no hace falta que uno dependa
      del otro. */
   --color-aqua-claro: #a9e5ee;
+  /* [2026-12-02, Samuel] LOS BOTONES SE QUEDAN COMO EN PRODUCCIÓN: coral
+     #ef5b44 con texto blanco y el verde #25d366 de WhatsApp con texto blanco,
+     a su tamaño de siempre (text-sm / text-base, semibold). Se probaron y se
+     DESCARTARON (no tocar sin que lo pida él): oscurecer el coral (#c94b38),
+     tinta navy en WhatsApp y texto de 19px bold en todos los botones para que
+     contaran como «texto grande» de WCAG. Ver DISENO.md. */
   --color-coral: #ef5b44; /* CTA de reserva */
   --color-coral-dark: #d6432c; /* hover del CTA */
   --color-coral-texto: #c53b25; /* coral para TEXTO pequeño sobre blanco: 5,1:1 (AA). coral-dark da 4,47:1 */
-  /* [2026-12-02, Samuel: Accesibilidad ~100 en Lighthouse] FONDO de botón con
-     texto blanco. El blanco sobre --color-coral da 3,36:1 y AA pide 4,5:1 para
-     texto de 14-16px: Lighthouse lo marcaba en todos los CTA de la home. Es el
-     mismo coral un 15 % más oscuro (mismo tono), el más claro que pasa: 4,62:1.
-     --color-coral NO cambia: sigue siendo el acento de marca (bordes, chips,
-     iconos, decoración). Su hover es --color-coral-texto (5,2:1), más oscuro
-     aún, para que el hover no baje del mínimo. Los CTA «fancy» con degradado
-     (--gradiente-boton-coral) no se han tocado. */
-  --color-coral-boton: #c94b38;
   --color-menta: #e7f5ef; /* fondo de panel de precio */
   --color-menta-texto: #0c7a5e; /* precio dentro del panel */
   --color-linea: #dfe6ea; /* bordes hairline */
@@ -155,10 +152,7 @@
      porque no es el único camino al canal (la fila de teléfono/email del
      mismo carril y el Topbar lo repiten en texto legible). Si algún día se
      prioriza AA por encima del reconocimiento, el reemplazo es #128c7e (el
-     verde oscuro secundario de WhatsApp, 4.14:1) o navy sobre el verde.
-     [2026-12-02, Samuel: Accesibilidad ~100 en Lighthouse] Ese día llegó: el
-     Boton tono="whatsapp" lleva tinta NAVY sobre este mismo verde (7,76:1).
-     El verde no cambia. */
+     verde oscuro secundario de WhatsApp, 4.14:1) o navy sobre el verde. */
   --color-whatsapp: #25d366;
   --color-whatsapp-dark: #1da851;
 

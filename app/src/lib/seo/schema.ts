@@ -4,8 +4,10 @@ import { idiomaUI } from '@/lib/i18n'
 import { CONTACTO } from '@/data/home'
 import type { Tour } from '@/data/home'
 import type { FichaTour, PreguntaTour } from '@/data/tours'
+import { DOMINIO } from './dominio'
 
-const SITIO = () => window.location.origin
+// [2026-12-02, Auditoría SEO] El dominio definitivo, no el del navegador: ver lib/seo/dominio.ts.
+const SITIO = () => DOMINIO
 
 /** Organización — se monta una vez, en la home. Coordenadas y dirección
  *  parseadas de CONTACTO (data/home.ts), no re-tecleadas. */

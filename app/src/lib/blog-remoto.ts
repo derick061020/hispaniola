@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { llamar } from '@/lib/api/cliente'
-import { ARTICULOS, type Articulo, type CategoriaBlog } from '@/data/blog'
+import { ARTICULOS, ARTICULOS_OCULTOS, type Articulo, type CategoriaBlog } from '@/data/blog'
 
 // LOS ARTÍCULOS QUE ESCRIBE EL EQUIPO, SIN TOCAR CÓDIGO.
 //
@@ -31,7 +31,27 @@ type PostApi = {
   cover_alt: string
   featured: boolean
   body_html?: string
+  seo?: {
+    meta_title?: string
+    meta_description?: string
+    noindex?: boolean
+    json_ld?: Record<string, unknown>
+  }
 }
+
+/** [2026-12-02, Auditoría SEO de Miguel] LOS ARTÍCULOS DE ODOO YA VIENEN EN EL
+ *  HTML. scripts/prerender.mjs los pide a la API al compilar, pinta cada
+ *  artículo en estático y deja la misma respuesta en `window.__HAA_BLOG__`
+ *  para que el navegador arranque con los mismos datos (si no, la hidratación
+ *  no cuadraría: el HTML traería el artículo y React, un «cargando»). En Node
+ *  la pone el propio prerender en `globalThis`. Lo publicado DESPUÉS del build
+ *  sigue llegando por la API, como siempre. */
+type SemillaBlog = { lista?: PostApi[]; posts?: Record<string, PostApi> }
+function semilla(): SemillaBlog | undefined {
+  return (globalThis as { __HAA_BLOG__?: SemillaBlog }).__HAA_BLOG__
+}
+
+const visible = (p: PostApi) => !ARTICULOS_OCULTOS.includes(p.slug)
 
 function aArticulo(post: PostApi): Articulo {
   return {
@@ -50,20 +70,28 @@ function aArticulo(post: PostApi): Articulo {
     destacado: post.featured,
     cuerpo: null,
     cuerpoHtml: post.body_html,
+    seo: post.seo
+      ? {
+          tituloSeo: post.seo.meta_title || undefined,
+          descripcionSeo: post.seo.meta_description || undefined,
+          noindex: Boolean(post.seo.noindex),
+          jsonLd: post.seo.json_ld,
+        }
+      : undefined,
   }
 }
 
 /** Los de Odoo primero (lo recién publicado arriba) y después los de siempre. */
 export function useArticulos(): { articulos: Articulo[]; cargando: boolean } {
-  const [remotos, setRemotos] = useState<Articulo[]>([])
-  const [cargando, setCargando] = useState(true)
+  const [remotos, setRemotos] = useState<Articulo[]>(() => (semilla()?.lista ?? []).filter(visible).map(aArticulo))
+  const [cargando, setCargando] = useState(() => !semilla()?.lista)
 
   useEffect(() => {
     let vivo = true
     llamar<{ posts: PostApi[] }>('/blog')
       .then((data) => {
         if (!vivo) return
-        setRemotos((data.posts ?? []).map(aArticulo))
+        setRemotos((data.posts ?? []).filter(visible).map(aArticulo))
       })
       .catch(() => {
         // Silencio a propósito: el blog se sigue viendo con los de siempre.
@@ -79,13 +107,15 @@ export function useArticulos(): { articulos: Articulo[]; cargando: boolean } {
 
 /** Un artículo por slug, mire donde mire. Para la página del artículo. */
 export function useArticulo(slug: string | undefined) {
-  const [remoto, setRemoto] = useState<Articulo | null>(null)
-  const [cargando, setCargando] = useState(true)
   const local = ARTICULOS.find((a) => a.slug === slug) ?? null
+  const sembrado = slug ? semilla()?.posts?.[slug] : undefined
+  const oculto = slug ? ARTICULOS_OCULTOS.includes(slug) : false
+  const [remoto, setRemoto] = useState<Articulo | null>(() => (sembrado && !oculto ? aArticulo(sembrado) : null))
+  const [cargando, setCargando] = useState(() => !local && !sembrado && !oculto)
 
   useEffect(() => {
     let vivo = true
-    if (!slug || local) {
+    if (!slug || local || sembrado || oculto) {
       setCargando(false)
       return
     }
@@ -96,7 +126,7 @@ export function useArticulo(slug: string | undefined) {
     return () => {
       vivo = false
     }
-  }, [slug, local])
+  }, [slug, local, sembrado, oculto])
 
   return { articulo: local ?? remoto, cargando }
 }

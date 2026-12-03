@@ -262,7 +262,7 @@
     },
     {
       "source": "/semi-private-snorkeling-catamaran-excursion-puntacana.php",
-      "destination": "/tours/coral-quest",
+      "destination": "/tours/caribbean-escape",
       "permanent": true
     },
     {
@@ -277,7 +277,7 @@
     },
     {
       "source": "/educational-snorkeling-for-snorkel-lovers.php",
-      "destination": "/tours/caribbean-escape",
+      "destination": "/tours/coral-quest",
       "permanent": true
     },
     {
@@ -289,8 +289,59 @@
       "source": "/events-party-boat-puntacana.php",
       "destination": "/events/party-boat",
       "permanent": true
+    },
+    {
+      "source": "/pevents-party-boat-puntacana.php",
+      "destination": "/events/party-boat",
+      "permanent": true
+    },
+    {
+      "source": "/why-book-with-us.php",
+      "destination": "/why-book-direct",
+      "permanent": true
+    },
+    {
+      "source": "/competitive-advantage.php",
+      "destination": "/competitive-advantage",
+      "permanent": true
+    },
+    {
+      "source": "/sustainability.php",
+      "destination": "/competitive-advantage",
+      "permanent": true
+    },
+    {
+      "source": "/mice.php",
+      "destination": "/events/corporate",
+      "permanent": true
+    },
+    {
+      "source": "/frequently-asked-questions.php",
+      "destination": "/faq",
+      "permanent": true
+    },
+    {
+      "source": "/travel-agent-registration.php",
+      "destination": "/travel-agents",
+      "permanent": true
+    },
+    {
+      "source": "/webres.php",
+      "destination": "/tours",
+      "permanent": true
+    },
+    {
+      "source": "/excursion-booking.php",
+      "destination": "/tours",
+      "permanent": true
+    },
+    {
+      "source": "/mi-cuenta",
+      "destination": "/account",
+      "permanent": true
     }
   ],
+  "cleanUrls": true,
   "headers": [
     {
       "source": "/assets/(.*)",
@@ -300,12 +351,24 @@
           "value": "public, max-age=31536000, immutable"
         }
       ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=31536000"
+        }
+      ]
     }
   ],
   "rewrites": [
-    {
-      "source": "/((?!\\.well-known/|robots\\.txt$|sitemap\\.xml$|llms\\.txt$).*)",
-      "destination": "/app.html"
-    }
+    { "source": "/book/:path+", "destination": "/app.html" },
+    { "source": "/my-booking", "destination": "/app.html" },
+    { "source": "/account", "destination": "/app.html" },
+    { "source": "/events/:slug/thank-you", "destination": "/app.html" },
+    { "source": "/fundaciones", "destination": "/app.html" },
+    { "source": "/blog/:slug", "destination": "/app.html" },
+    { "source": "/legal/:slug", "destination": "/app.html" }
   ]
 }

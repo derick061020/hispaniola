@@ -10,7 +10,9 @@ import { ComentariosArticulo } from '@/components/blog/comentarios-articulo'
 import { Newsletter } from '@/components/blog/lista-articulos'
 import { Meta } from '@/components/seo/meta'
 import { useArticulo } from '@/lib/blog-remoto'
-import { ARTICULOS, fotoDeArticulo } from '@/data/blog'
+import { ARTICULOS, fotoDeArticulo, tieneCuerpo, type Articulo } from '@/data/blog'
+import { SchemaJsonLd } from '@/components/seo/schema-json-ld'
+import { DOMINIO } from '@/lib/seo/dominio'
 import { EQUIPO } from '@/data/nosotros'
 import { t } from '@/lib/i18n'
 
@@ -88,7 +90,20 @@ export function ArticuloPage() {
 
   return (
     <div className="bg-papel">
-      <Meta titulo={articulo.titulo} descripcion={articulo.extracto} ruta={`/blog/${articulo.slug}`} />
+      {/* [2026-12-02, Auditoría SEO de Miguel] Los de Odoo usan el título y la
+          descripción SEO del gestor; los que no tienen texto («en redacción»)
+          van noindex hasta que lo tengan; y todos llevan su BlogPosting. */}
+      <Meta
+        titulo={articulo.titulo}
+        descripcion={articulo.extracto}
+        ruta={`/blog/${articulo.slug}`}
+        indexable={tieneCuerpo(articulo) && !articulo.seo?.noindex}
+        imagen={fotoDeArticulo(articulo)}
+        imagenAlt={articulo.fotoAlt}
+        tituloSeo={articulo.seo?.tituloSeo}
+        descripcionSeo={articulo.seo?.descripcionSeo}
+      />
+      {tieneCuerpo(articulo) ? <SchemaJsonLd datos={schemaArticulo(articulo, autor?.nombre)} /> : null}
       {/* [2026-12-02, Samuel: Accesibilidad ~100 en Lighthouse] La página no tenía <main>:
          Lighthouse (landmark-one-main) pedía exactamente uno. Envuelve del hero al
          contenido; el Footer queda fuera, como landmark propio. */}
@@ -237,4 +252,31 @@ export function ArticuloPage() {
       <Footer />
     </div>
   )
+}
+
+/** [2026-12-02, Auditoría SEO de Miguel: «faltan BlogPosting»] El de Odoo, si
+ *  el gestor lo trae (con sus URL de imagen pasadas a https); si no, uno
+ *  armado con los mismos datos que pinta la página. */
+function schemaArticulo(a: Articulo, autor?: string): Record<string, unknown> {
+  const url = `${DOMINIO}/blog/${a.slug}`
+  if (a.seo?.jsonLd) {
+    return JSON.parse(JSON.stringify(a.seo.jsonLd).replace(/http:\/\/sistemashispaniola\.com/g, 'https://sistemashispaniola.com'))
+  }
+  const foto = fotoDeArticulo(a)
+  const fecha = new Date(a.fecha)
+  const iso = Number.isNaN(fecha.getTime())
+    ? undefined
+    : `${fecha.getFullYear()}-${String(fecha.getMonth() + 1).padStart(2, '0')}-${String(fecha.getDate()).padStart(2, '0')}`
+  const casa = { '@type': 'Organization', name: 'Hispaniola Aquatic Adventures', url: DOMINIO }
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: a.titulo,
+    description: a.extracto,
+    image: /^https?:/.test(foto) ? foto.replace(/^http:/, 'https:') : `${DOMINIO}${foto}`,
+    ...(iso ? { datePublished: iso } : {}),
+    author: autor ? { '@type': 'Person', name: autor } : casa,
+    publisher: casa,
+    mainEntityOfPage: url,
+  }
 }

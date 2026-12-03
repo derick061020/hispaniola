@@ -62,6 +62,13 @@ export function Header({
   marca?: { src: string; alt: string }
 }) {
   const [movilAbierto, setMovilAbierto] = useState(false)
+  // [2026-12-02, Auditoría SEO] El botón fijo del portal (abajo) aparece
+  // DESPUÉS de montar: el HTML prerenderizado no puede traerlo (no hay
+  // <body> al que portar en Node) y, si React lo pintara al hidratar, el árbol
+  // no cuadraría con ese HTML y se repintaría la página entera. Es un tick:
+  // nadie lo ve llegar.
+  const [montado, setMontado] = useState(false)
+  useEffect(() => setMontado(true), [])
   const { pathname } = useLocation()
   const { menuAbierto, setMenuAbierto, toggle, navRef } = useMenuDropdown()
 
@@ -202,7 +209,7 @@ export function Header({
           veía literalmente por debajo del banner de «Reserva directo».
           Un portal a <body> lo saca de esa cárcel: mismo botón, misma hoja, pero
           apilado contra la raíz, donde su z-index sí manda. */}
-      {sobreVideo && typeof document !== 'undefined'
+      {sobreVideo && montado
         ? createPortal(
             <button
               type="button"

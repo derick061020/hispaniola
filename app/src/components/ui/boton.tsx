@@ -1,9 +1,8 @@
 import { forwardRef, type AnchorHTMLAttributes, type ButtonHTMLAttributes, type Ref } from 'react'
 import { Link, type LinkProps } from 'react-router-dom'
 
-// [2026-12-02, Samuel: Accesibilidad ~100] El color del TEXTO pasa a cada tono
-// (abajo): el de WhatsApp ya no es blanco.
-const clasesBase = 'inline-flex items-center justify-center gap-2 font-semibold transition'
+const clasesBase =
+  'inline-flex items-center justify-center gap-2 font-semibold text-white transition'
 
 // El COLOR sale de `clasesBase` y pasa a ser una property propia (2026-08-07,
 // pedido de Samuel: «el botón de chat now de WhatsApp… que tenga el color de
@@ -14,15 +13,9 @@ const clasesBase = 'inline-flex items-center justify-center gap-2 font-semibold 
 // el botón abre WhatsApp y el verde de marca es lo que hace que se reconozca
 // de un vistazo. Ver --color-whatsapp en tokens.css (marca de terceros, y la
 // nota de contraste que la acompaña). Cualquier otro CTA del sitio es 'coral'.
-//
-// [2026-12-02, Samuel: Accesibilidad ~100 en Lighthouse] Contraste AA (4,5:1):
-// · coral → fondo --color-coral-boton (4,62:1 con blanco; el coral de marca
-//   daba 3,36:1) y hover --color-coral-texto, más oscuro. Ver tokens.css.
-// · whatsapp → tinta NAVY sobre el mismo verde (7,76:1; blanco daba 1,98:1).
-//   Es la salida que ya dejaba escrita la nota de --color-whatsapp.
 const tonos = {
-  coral: 'bg-coral-boton text-white hover:bg-coral-texto',
-  whatsapp: 'bg-whatsapp text-navy hover:bg-whatsapp-dark',
+  coral: 'bg-coral hover:bg-coral-dark',
+  whatsapp: 'bg-whatsapp hover:bg-whatsapp-dark',
 }
 
 // v3-F13 (PLAN-v3.md §15.8): 'lg' es el CTA principal del hero — más ancho,

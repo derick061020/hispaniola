@@ -22,22 +22,24 @@ import { writeFileSync, readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { dirname, join } from 'node:path'
 import { build } from 'rolldown'
+import { blogOdoo } from './blog-odoo.mjs'
 
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..')
 const SRC = join(RAIZ, 'src')
 const DOMINIO = 'https://hispaniolaaquaticadventures.com'
 
 async function datos(fichero, nombres) {
-  await build({
+  const { output } = await build({
+    write: false,
     input: join(SRC, 'data', fichero),
     resolve: { alias: { '@': SRC } },
     // [2026-12-01] `codeSplitting: false`: los datos importan lib/i18n, que
     // desde la auditoría de rendimiento pide el diccionario español con un
     // import() dinámico; aquí se quiere UN solo fichero que importar desde Node.
-    output: { file: `/tmp/sitemap-${fichero}.mjs`, format: 'esm', codeSplitting: false },
+    output: { format: 'esm', codeSplitting: false },
     logLevel: 'silent',
   })
-  const mod = await import(`/tmp/sitemap-${fichero}.mjs?t=${Date.now()}`)
+  const mod = await import(`data:text/javascript;base64,${Buffer.from(output[0].code).toString('base64')}`)
   return nombres.map((n) => mod[n])
 }
 
@@ -76,13 +78,22 @@ const FIJAS = [
   ['/careers', 0.4, 'monthly'],
   ['/marine-park', 0.6, 'monthly'],
   ['/underwater-museum', 0.7, 'monthly'],
+  // [2026-12-02, Auditoría SEO] Faltaba: es indexable y está en el menú.
+  ['/why-book-direct', 0.7, 'monthly'],
 ]
 
 const [TOURS] = await datos('home.ts', ['TOURS'])
 // `EVENTOS` es un mapa por slug; `EVENTOS_ORDEN` es la lista, que es lo que
 // se necesita aqui y ademas respeta el orden con que se publican.
 const [EVENTOS] = await datos('eventos.ts', ['EVENTOS_ORDEN'])
-const [ARTICULOS] = await datos('blog.ts', ['ARTICULOS'])
+// [2026-12-02, Auditoría SEO de Miguel: «18 de los 19 artículos del sitemap no
+// tienen cuerpo, los 5 que sí lo tienen no están en el sitemap»] Solo entran
+// los artículos con texto: los de este repo con `cuerpo` y los publicados en
+// Odoo (pedidos a la API al compilar, sin los `noindex` ni el de prueba). Los
+// «en redacción» van `noindex` en su página y vuelven solos cuando lo tengan.
+const [ARTICULOS_TODOS, tieneCuerpo] = await datos('blog.ts', ['ARTICULOS', 'tieneCuerpo'])
+const ARTICULOS = ARTICULOS_TODOS.filter(tieneCuerpo)
+const { lista: ODOO } = await blogOdoo()
 // [2026-11-24] Las dos landings de Fiesta on Deck (/events/fiesta-on-deck-*).
 const [SLUGS_FOD, FIESTAS_ON_DECK] = await datos('fiesta-on-deck.ts', ['SLUGS_FOD', 'FIESTAS_ON_DECK'])
 // [2026-11-27, Guía SEO de fotografías] Sitemap de IMÁGENES: cada ficha y cada
@@ -116,6 +127,12 @@ const urls = [
   ...EVENTOS.map((e) => ({ ruta: `/events/${e.slug}`, prioridad: 0.8, frecuencia: 'monthly' })),
   ...SLUGS_FOD.map((slug) => ({ ruta: `/events/${slug}`, prioridad: 0.8, frecuencia: 'monthly' })),
   ...ARTICULOS.map((a) => ({ ruta: `/blog/${a.slug}`, prioridad: 0.6, frecuencia: 'monthly' })),
+  ...ODOO.filter((p) => !ARTICULOS_TODOS.some((a) => a.slug === p.slug)).map((p) => ({
+    ruta: `/blog/${p.slug}`,
+    prioridad: 0.6,
+    frecuencia: 'monthly',
+    lastmod: p.date || undefined,
+  })),
 ]
 
 // Una URL repetida en el sitemap es ruido; se avisa en vez de colarla.
@@ -133,7 +150,7 @@ const cuerpo = urls
   .map(
     (u) => `  <url>
     <loc>${DOMINIO}${u.ruta}</loc>
-    <lastmod>${hoy}</lastmod>
+    <lastmod>${u.lastmod ?? hoy}</lastmod>
     <changefreq>${u.frecuencia}</changefreq>
     <priority>${u.prioridad.toFixed(1)}</priority>${(fotosDe[u.ruta] ?? [])
       .map((n) => `\n    <image:image><image:loc>${DOMINIO}/fotos/${n}.webp</image:loc></image:image>`)
@@ -163,5 +180,5 @@ try {
 
 console.log(
   `sitemap.xml: ${urls.length} URLs ` +
-    `(${FIJAS.length} fijas + ${TOURS.length} tours + ${EVENTOS.length} eventos + ${SLUGS_FOD.length} fiesta on deck + ${ARTICULOS.length} articulos)`,
+    `(${FIJAS.length} fijas + ${TOURS.length} tours + ${EVENTOS.length} eventos + ${SLUGS_FOD.length} fiesta on deck + ${ARTICULOS.length} articulos con cuerpo + ${ODOO.length} de Odoo)`,
 )
