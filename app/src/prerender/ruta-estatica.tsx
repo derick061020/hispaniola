@@ -19,16 +19,20 @@
 import { prerender } from 'react-dom/static'
 import { MemoryRouter } from 'react-router-dom'
 import App from '@/App'
-import { ProveedorIdioma, preparaIdioma } from '@/lib/i18n'
+import { PREFIJO_ES, ProveedorIdioma, esRutaES, fijaIdiomaServidor } from '@/lib/i18n'
 import { ProveedorMoneda } from '@/lib/proveedor-moneda'
 import type { DatosMeta } from '@/components/seo/meta'
 
+/** [2026-12-02, URLs /es/] `ruta` puede ser inglesa ('/tours') o española
+ *  ('/es/tours', '/es/'): se pinta en su idioma, con el mismo `basename` que
+ *  pone main.tsx en el navegador, así la hidratación cuadra. */
 export async function pintaRuta(ruta: string): Promise<{ html: string; meta: DatosMeta | undefined }> {
-  await preparaIdioma()
+  const es = esRutaES(ruta)
+  await fijaIdiomaServidor(es ? 'es' : 'en')
   const g = globalThis as { __HAA_META__?: DatosMeta }
   delete g.__HAA_META__
   const { prelude } = await prerender(
-    <MemoryRouter initialEntries={[ruta]}>
+    <MemoryRouter initialEntries={[ruta]} basename={es ? PREFIJO_ES : undefined}>
       <ProveedorIdioma>
         <ProveedorMoneda>
           <App />

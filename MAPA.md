@@ -2,7 +2,7 @@
 
 - Local (build tal como se publica, con prerender, 301 y 404 reales): http://127.0.0.1:4816  ·  Producción: https://hispaniolaaquaticadventures.com
 - Cómo arrancarla: `cd app && npm run build && node scripts/servidor-local.mjs 4816` (desarrollo: `npm run dev`, pero ahí no se ven ni redirecciones ni 404)
-- Última puesta al día: 2026-12-02 (creado en el encargo de la Auditoría SEO de Miguel: prerender de todas las rutas, 404 reales, redirecciones 301)
+- Última puesta al día: 2026-12-02 (web en español bajo /es/: rutas, selector de idioma, hreflang; antes: prerender de todas las rutas, 404 reales, redirecciones 301)
 
 ## Rutas
 
@@ -36,6 +36,13 @@
 | /careers | Trabaja con nosotros | room on board |
 | /why-book-direct | Por qué reservar directo | Book direct. Get more. |
 | /contact | Contacto | Speak with local experts |
+| /es/ | Home en español | Redefiniendo tu experiencia caribeña |
+| /es/tours/coral-quest | Ficha de tour en español | Coral Quest: una experiencia |
+| /es/events/party-boat | Party boat en español | Celebra en el mar |
+| /es/faq | Preguntas frecuentes (ES) | Preguntas frecuentes |
+| /es/contact | Contacto (ES) | Habla con expertos locales |
+
+Cada ruta pública tiene su versión /es/… (la home es /es/), salvo los artículos del blog, que solo existen en inglés (bajo /es/blog/… se ven pero van noindex con canonical al inglés). El idioma lo decide SOLO la URL.
 
 Fuera del recorrido automático (pintan solo en el navegador o dependen del visitante): `/book/:slug` (funnel de reserva, noindex), `/my-booking`, `/account`, `/events/:slug/thank-you`, `/legal/:slug` (noindex), `/crew-boat` (variante interna: 404 al rastreador y noindex).
 
@@ -56,6 +63,15 @@ Fuera del recorrido automático (pintan solo en el navegador o dependen del visi
   - clic: button:has-text("About us")
   - espera: Crew
 - cómo probar a mano: a 1440, abrir «About us» y los demás desplegables; Escape los cierra.
+
+### Selector de idioma (EN ↔ ES)
+- ruta: /tours/coral-quest
+- pasos:
+  - ancho: 1440
+  - clic: div[role=group] button[aria-pressed] >> nth=1
+  - url: /es/tours/coral-quest
+  - espera: una experiencia de conservación
+- cómo probar a mano: en cualquier página pulsar ES → misma página en /es/…; EN → vuelve a la inglesa; «atrás» del navegador vuelve al idioma anterior. A 390 el selector está dentro del menú.
 
 ### Página que no existe (404 real)
 - ruta: /no-existe-qa

@@ -95,6 +95,9 @@ lineas.push(
   // sirve dist/tours/coral-quest.html. Con barra final, el mismo fichero (el
   // canonical dice cuál es la buena).
   '# --- Paginas prerenderizadas: /ruta -> /ruta.html (sin redireccion) ---',
+  // [2026-12-02, URLs /es/] La home española es dist/es/index.html: /es y /es/
+  // la sirven sin redirección (el canonical dice /es/).
+  'RewriteRule "^es/?$" "/es/index.html" [L]',
   'RewriteCond %{REQUEST_FILENAME} !-f',
   'RewriteCond %{REQUEST_FILENAME}.html -f',
   'RewriteRule "^(.+)$" "/$1.html" [L]',
@@ -109,7 +112,8 @@ lineas.push(
   // solo la home, con su cabecera prerenderizada.
   '# --- SPA: solo las rutas que pinta React en el navegador (app.html) ---',
   'RewriteCond %{REQUEST_FILENAME} !-f',
-  `RewriteRule "^(${RUTAS_SPA.join('|')})/?$" "/app.html" [L]`,
+  // [2026-12-02, URLs /es/] Las mismas, también bajo /es/.
+  `RewriteRule "^(es/)?(${RUTAS_SPA.join('|')})/?$" "/app.html" [L]`,
   '',
   // Todo lo demás que no sea un fichero real: 404 de verdad (ErrorDocument,
   // abajo). El cuerpo es la SPA, que sigue mandando a la persona a la home

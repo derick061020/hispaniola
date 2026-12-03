@@ -22,29 +22,18 @@ import { MemoryRouter } from 'react-router-dom'
 import { Topbar } from '@/components/home/topbar'
 import { NavFlotante } from '@/components/home/nav-flotante'
 import { Hero } from '@/components/home/hero'
-import { fijaIdiomaUI, preparaIdioma, type IdiomaUI } from '@/lib/i18n'
+import { fijaIdiomaServidor, type IdiomaUI } from '@/lib/i18n'
 
 /** fijaIdiomaUI() escribe `document.documentElement.lang`, que en Node no
  *  existe. Se le presta un `document` de mentira SOLO durante esa llamada: si
  *  se quedara puesto, los componentes que miran `typeof document` (el portal
  *  del botón de menú en header.tsx) creerían estar en un navegador. */
+// [2026-12-02, URLs /es/] Ya no hace falta el `document` de mentira:
+// fijaIdiomaServidor() fija el idioma sin tocar el DOM ni la URL. Y la home
+// solo se pinta aquí en inglés: la española (/es/) es una ruta prerenderizada
+// más (scripts/prerender.mjs, paso 5).
 async function fijaEnNode(idioma: IdiomaUI) {
-  const g = globalThis as { document?: unknown }
-  const habia = 'document' in g
-  if (!habia) g.document = { documentElement: {} }
-  try {
-    fijaIdiomaUI(idioma)
-    if (idioma === 'es') {
-      // fijaIdiomaUI('es') pide el diccionario y no cambia hasta tenerlo:
-      // se espera a que llegue (y a su propio .then) y se vuelve a fijar.
-      await import('@/lib/i18n/es')
-      await new Promise((r) => setTimeout(r, 0))
-      fijaIdiomaUI('es')
-    }
-    await preparaIdioma()
-  } finally {
-    if (!habia) delete g.document
-  }
+  await fijaIdiomaServidor(idioma)
 }
 
 export async function pintaCabeceraHome(idioma: IdiomaUI): Promise<string> {

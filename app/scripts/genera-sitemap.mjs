@@ -126,14 +126,29 @@ const urls = [
   ...TOURS.map((t) => ({ ruta: `/tours/${t.slug}`, prioridad: 0.9, frecuencia: 'weekly' })),
   ...EVENTOS.map((e) => ({ ruta: `/events/${e.slug}`, prioridad: 0.8, frecuencia: 'monthly' })),
   ...SLUGS_FOD.map((slug) => ({ ruta: `/events/${slug}`, prioridad: 0.8, frecuencia: 'monthly' })),
-  ...ARTICULOS.map((a) => ({ ruta: `/blog/${a.slug}`, prioridad: 0.6, frecuencia: 'monthly' })),
+  // Los artículos solo existen en inglés (ver abajo, URLs /es/).
+  ...ARTICULOS.map((a) => ({ ruta: `/blog/${a.slug}`, prioridad: 0.6, frecuencia: 'monthly', soloEn: true })),
   ...ODOO.filter((p) => !ARTICULOS_TODOS.some((a) => a.slug === p.slug)).map((p) => ({
     ruta: `/blog/${p.slug}`,
     prioridad: 0.6,
     frecuencia: 'monthly',
     lastmod: p.date || undefined,
+    soloEn: true,
   })),
 ]
+
+// [2026-12-02, Samuel: URLs en español bajo /es/] Cada página con versión
+// española entra DOS veces —la inglesa y la /es/— y las dos declaran a las dos
+// con <xhtml:link rel="alternate" hreflang>, más x-default a la inglesa (lo
+// mismo que llevan en su <head>). Los artículos del blog no: Odoo solo los
+// tiene en inglés y no se inventan traducciones.
+const aES = (ruta) => (ruta === '/' ? '/es/' : `/es${ruta}`)
+for (const u of [...urls]) {
+  if (u.soloEn) continue
+  u.rutaEs = aES(u.ruta)
+  urls.push({ ...u, ruta: u.rutaEs, rutaEn: u.ruta, fotosDeRuta: u.ruta })
+  u.rutaEn = u.ruta
+}
 
 // Una URL repetida en el sitemap es ruido; se avisa en vez de colarla.
 const vistas = new Set()
@@ -152,7 +167,13 @@ const cuerpo = urls
     <loc>${DOMINIO}${u.ruta}</loc>
     <lastmod>${u.lastmod ?? hoy}</lastmod>
     <changefreq>${u.frecuencia}</changefreq>
-    <priority>${u.prioridad.toFixed(1)}</priority>${(fotosDe[u.ruta] ?? [])
+    <priority>${u.prioridad.toFixed(1)}</priority>${
+      u.rutaEs
+        ? `\n    <xhtml:link rel="alternate" hreflang="en" href="${DOMINIO}${u.rutaEn}"/>` +
+          `\n    <xhtml:link rel="alternate" hreflang="es" href="${DOMINIO}${u.rutaEs}"/>` +
+          `\n    <xhtml:link rel="alternate" hreflang="x-default" href="${DOMINIO}${u.rutaEn}"/>`
+        : ''
+    }${(fotosDe[u.fotosDeRuta ?? u.ruta] ?? [])
       .map((n) => `\n    <image:image><image:loc>${DOMINIO}/fotos/${n}.webp</image:loc></image:image>`)
       .join('')}
   </url>`,
@@ -165,7 +186,7 @@ const xml = `<?xml version="1.0" encoding="UTF-8"?>
   Se rehace en cada \`npm run build\` desde las rutas y los datos reales.
   Lo que NO entra y por que, en la cabecera de ese script.
 -->
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 ${cuerpo}
 </urlset>
 `
@@ -180,5 +201,5 @@ try {
 
 console.log(
   `sitemap.xml: ${urls.length} URLs ` +
-    `(${FIJAS.length} fijas + ${TOURS.length} tours + ${EVENTOS.length} eventos + ${SLUGS_FOD.length} fiesta on deck + ${ARTICULOS.length} articulos con cuerpo + ${ODOO.length} de Odoo)`,
+    `(${FIJAS.length} fijas + ${TOURS.length} tours + ${EVENTOS.length} eventos + ${SLUGS_FOD.length} fiesta on deck + ${ARTICULOS.length} articulos con cuerpo + ${ODOO.length} de Odoo; ${urls.filter((u) => u.rutaEn && u.ruta !== u.rutaEn).length} de ellas en /es/)`,
 )

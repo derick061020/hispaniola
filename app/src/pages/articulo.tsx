@@ -102,6 +102,10 @@ export function ArticuloPage() {
         imagenAlt={articulo.fotoAlt}
         tituloSeo={articulo.seo?.tituloSeo}
         descripcionSeo={articulo.seo?.descripcionSeo}
+        // [2026-12-02, URLs /es/] Los artículos solo existen en inglés (Odoo
+        // aún no tiene la versión española): sin hreflang="es" y, abiertos
+        // bajo /es/, noindex con canonical al inglés. No se inventan traducciones.
+        soloIngles
       />
       {tieneCuerpo(articulo) ? <SchemaJsonLd datos={schemaArticulo(articulo, autor?.nombre)} /> : null}
       {/* [2026-12-02, Samuel: Accesibilidad ~100 en Lighthouse] La página no tenía <main>:

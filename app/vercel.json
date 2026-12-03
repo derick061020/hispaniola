@@ -37,17 +37,17 @@
     },
     {
       "source": "/tours/semi-privado",
-      "destination": "/tours/caribbean-escape",
+      "destination": "/es/tours/caribbean-escape",
       "permanent": true
     },
     {
       "source": "/tours/charter-privado",
-      "destination": "/tours/private-charter",
+      "destination": "/es/tours/private-charter",
       "permanent": true
     },
     {
       "source": "/tours/isla-saona",
-      "destination": "/tours/saona-island",
+      "destination": "/es/tours/saona-island",
       "permanent": true
     },
     {
@@ -67,162 +67,162 @@
     },
     {
       "source": "/eventos/bodas/gracias",
-      "destination": "/events/weddings/thank-you",
+      "destination": "/es/events/weddings/thank-you",
       "permanent": true
     },
     {
       "source": "/eventos/empresas/gracias",
-      "destination": "/events/corporate/thank-you",
+      "destination": "/es/events/corporate/thank-you",
       "permanent": true
     },
     {
       "source": "/eventos/bodas",
-      "destination": "/events/weddings",
+      "destination": "/es/events/weddings",
       "permanent": true
     },
     {
       "source": "/eventos/empresas",
-      "destination": "/events/corporate",
+      "destination": "/es/events/corporate",
       "permanent": true
     },
     {
       "source": "/reservar/semi-privado/gracias",
-      "destination": "/book/caribbean-escape/thank-you",
+      "destination": "/es/book/caribbean-escape/thank-you",
       "permanent": true
     },
     {
       "source": "/reservar/charter-privado/gracias",
-      "destination": "/book/private-charter/thank-you",
+      "destination": "/es/book/private-charter/thank-you",
       "permanent": true
     },
     {
       "source": "/reservar/isla-saona/gracias",
-      "destination": "/book/saona-island/thank-you",
+      "destination": "/es/book/saona-island/thank-you",
       "permanent": true
     },
     {
       "source": "/reservar/semi-privado",
-      "destination": "/book/caribbean-escape",
+      "destination": "/es/book/caribbean-escape",
       "permanent": true
     },
     {
       "source": "/reservar/charter-privado",
-      "destination": "/book/private-charter",
+      "destination": "/es/book/private-charter",
       "permanent": true
     },
     {
       "source": "/reservar/isla-saona",
-      "destination": "/book/saona-island",
+      "destination": "/es/book/saona-island",
       "permanent": true
     },
     {
       "source": "/legal/politica-de-cancelacion",
-      "destination": "/legal/cancellation-policy",
+      "destination": "/es/legal/cancellation-policy",
       "permanent": true
     },
     {
       "source": "/legal/privacidad",
-      "destination": "/legal/privacy",
+      "destination": "/es/legal/privacy",
       "permanent": true
     },
     {
       "source": "/legal/terminos",
-      "destination": "/legal/terms",
+      "destination": "/es/legal/terms",
       "permanent": true
     },
     {
       "source": "/sostenibilidad",
-      "destination": "/competitive-advantage",
+      "destination": "/es/competitive-advantage",
       "permanent": true
     },
     {
       "source": "/ventaja-competitiva",
-      "destination": "/competitive-advantage",
+      "destination": "/es/competitive-advantage",
       "permanent": true
     },
     {
       "source": "/nosotros",
-      "destination": "/crew",
+      "destination": "/es/crew",
       "permanent": true
     },
     {
       "source": "/tripulacion",
-      "destination": "/crew",
+      "destination": "/es/crew",
       "permanent": true
     },
     {
       "source": "/instalaciones",
-      "destination": "/facilities",
+      "destination": "/es/facilities",
       "permanent": true
     },
     {
       "source": "/flota",
-      "destination": "/fleet",
+      "destination": "/es/fleet",
       "permanent": true
     },
     {
       "source": "/comida-y-bar",
-      "destination": "/food-and-bar",
+      "destination": "/es/food-and-bar",
       "permanent": true
     },
     {
       "source": "/fundacion",
-      "destination": "/foundation",
+      "destination": "/es/foundation",
       "permanent": true
     },
     {
       "source": "/guias",
-      "destination": "/guides",
+      "destination": "/es/guides",
       "permanent": true
     },
     {
       "source": "/agentes-de-viaje",
-      "destination": "/travel-agents",
+      "destination": "/es/travel-agents",
       "permanent": true
     },
     {
       "source": "/trabaja-con-nosotros",
-      "destination": "/careers",
+      "destination": "/es/careers",
       "permanent": true
     },
     {
       "source": "/por-que-reservar",
-      "destination": "/why-book-direct",
+      "destination": "/es/why-book-direct",
       "permanent": true
     },
     {
       "source": "/reserva-directa",
-      "destination": "/why-book-direct",
+      "destination": "/es/why-book-direct",
       "permanent": true
     },
     {
       "source": "/contacto",
-      "destination": "/contact",
+      "destination": "/es/contact",
       "permanent": true
     },
     {
       "source": "/mi-reserva",
-      "destination": "/my-booking",
+      "destination": "/es/my-booking",
       "permanent": true
     },
     {
       "source": "/reservar/:slug/gracias",
-      "destination": "/book/:slug/thank-you",
+      "destination": "/es/book/:slug/thank-you",
       "permanent": true
     },
     {
       "source": "/reservar/:slug",
-      "destination": "/book/:slug",
+      "destination": "/es/book/:slug",
       "permanent": true
     },
     {
       "source": "/eventos/:slug/gracias",
-      "destination": "/events/:slug/thank-you",
+      "destination": "/es/events/:slug/thank-you",
       "permanent": true
     },
     {
       "source": "/eventos/:slug",
-      "destination": "/events/:slug",
+      "destination": "/es/events/:slug",
       "permanent": true
     },
     {
@@ -337,7 +337,7 @@
     },
     {
       "source": "/mi-cuenta",
-      "destination": "/account",
+      "destination": "/es/account",
       "permanent": true
     }
   ],
@@ -363,12 +363,61 @@
     }
   ],
   "rewrites": [
-    { "source": "/book/:path+", "destination": "/app.html" },
-    { "source": "/my-booking", "destination": "/app.html" },
-    { "source": "/account", "destination": "/app.html" },
-    { "source": "/events/:slug/thank-you", "destination": "/app.html" },
-    { "source": "/fundaciones", "destination": "/app.html" },
-    { "source": "/blog/:slug", "destination": "/app.html" },
-    { "source": "/legal/:slug", "destination": "/app.html" }
+    {
+      "source": "/book/:path+",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/my-booking",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/account",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/events/:slug/thank-you",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/fundaciones",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/blog/:slug",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/legal/:slug",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/es/book/:path+",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/es/my-booking",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/es/account",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/es/events/:slug/thank-you",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/es/fundaciones",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/es/blog/:slug",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/es/legal/:slug",
+      "destination": "/app.html"
+    }
   ]
 }

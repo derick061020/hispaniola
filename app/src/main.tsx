@@ -1,9 +1,9 @@
-import { StrictMode, startTransition } from 'react'
+import { StrictMode, startTransition, type ReactNode } from 'react'
 import { createRoot, hydrateRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
 import './index.css'
 import App from './App.tsx'
-import { ProveedorIdioma, preparaIdioma } from '@/lib/i18n'
+import { PREFIJO_ES, ProveedorIdioma, idiomaUI, preparaIdioma, useIdiomaUI } from '@/lib/i18n'
 import { ProveedorMoneda } from '@/lib/proveedor-moneda'
 import { recordarOrigenVisita } from '@/lib/origen-visita'
 import { iniciaPausaAnimaciones } from '@/lib/pausa-animaciones'
@@ -49,11 +49,13 @@ document.querySelectorAll('[data-ssr-head]').forEach((n) => n.remove())
 
 const contenedor = document.getElementById('root')!
 // [2026-12-02, Auditoría SEO] Las páginas internas llegan PINTADAS desde el
-// servidor (`#root[data-ssr]`, scripts/prerender.mjs). En inglés, React las
-// HIDRATA: se engancha al HTML que ya se ve en vez de tirarlo y volver a
-// pintar. En español el HTML está en inglés (oculto por CSS hasta aquí, ver el
-// prerender): se vacía y se pinta como siempre.
-const hidratar = contenedor.hasAttribute('data-ssr') && document.documentElement.lang !== 'es'
+// servidor (`#root[data-ssr]`, scripts/prerender.mjs) y React las HIDRATA: se
+// engancha al HTML que ya se ve en vez de tirarlo y volver a pintar.
+// [2026-12-02, URLs /es/] Desde que el idioma lo dice la URL, el HTML de cada
+// ruta ya viene en SU idioma (/es/… pintado en español), así que se hidrata en
+// los dos. Solo se vacía si no cuadran (HTML en un idioma, URL en el otro).
+const idiomaHtml = contenedor.getAttribute('data-ssr')
+const hidratar = contenedor.hasAttribute('data-ssr') && (idiomaHtml || 'en') === idiomaUI()
 if (contenedor.hasAttribute('data-ssr') && !hidratar) {
   contenedor.innerHTML = ''
   contenedor.removeAttribute('data-ssr')
@@ -81,22 +83,29 @@ function devuelveVideos() {
   })
 }
 
+/** [2026-12-02, URLs /es/] En español el router lleva `basename="/es"`: los
+ *  cientos de enlaces internos (`<Link to="/tours">`, `navigate('/faq')`)
+ *  siguen escritos sin prefijo y el router les pone /es/ solo, y `useLocation`
+ *  devuelve la ruta sin él, así que App.tsx y las páginas no cambian. Va
+ *  DENTRO del proveedor de idioma: al cambiar de idioma se remonta entero y
+ *  lee la URL nueva, que `fijaIdiomaUI` ya ha puesto (ver lib/i18n/nucleo.ts). */
+function RouterDelIdioma({ children }: { children: ReactNode }) {
+  const idioma = useIdiomaUI()
+  return <BrowserRouter basename={idioma === 'es' ? PREFIJO_ES : undefined}>{children}</BrowserRouter>
+}
+
 const arbol = (
   <StrictMode>
-    <BrowserRouter>
-      {/* Envuelve al router, no al reves: al cambiar de idioma se remonta el
-          arbol entero (ver proveedor.tsx) y la ruta actual tiene que
-          sobrevivir a ese remonte — quien cambia a español leyendo una ficha
-          se queda en su ficha, no vuelve a la home. */}
-      <ProveedorIdioma>
+    <ProveedorIdioma>
+      <RouterDelIdioma>
         {/* Dentro del idioma: cambiarlo remonta todo igualmente, y así el
             formato de número (es-DO / en-US) ya está puesto cuando se pintan
             los precios convertidos. */}
         <ProveedorMoneda>
           <App />
         </ProveedorMoneda>
-      </ProveedorIdioma>
-    </BrowserRouter>
+      </RouterDelIdioma>
+    </ProveedorIdioma>
   </StrictMode>
 )
 

@@ -9,5 +9,5 @@ import { escuchaIdioma, idiomaUI } from './nucleo'
  *  componente Y otra cosa deja de recargarse en caliente). Es la misma regla
  *  que ya avisa oxlint en el resto del proyecto. */
 export function useIdiomaUI() {
-  return useSyncExternalStore(escuchaIdioma, idiomaUI, () => 'en' as const)
+  return useSyncExternalStore(escuchaIdioma, idiomaUI, idiomaUI)
 }

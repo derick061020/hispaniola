@@ -21,7 +21,11 @@
  *    Si las otras rutas recibieran index.html, verían un instante el hero de
  *    la home antes de su propia página.
  *
- *  EL ESPAÑOL: index.html es el mismo para todos, y el idioma se decide en el
+ *  [2026-12-02, URLs /es/] LO DE ABAJO YA NO VALE: el español tiene sus
+ *  propias URL (/es/…) y su propio HTML (paso 5); index.html es solo la home
+ *  inglesa y ya no lleva la segunda cabecera. Se deja como historia.
+ *
+ *  EL ESPAÑOL (hasta el 02/12): index.html es el mismo para todos, y el idioma se decide en el
  *  navegador (script del <head>). La cabecera en español va como texto en un
  *  `<script type="text/plain">` (inerte: no baja imágenes, no duplica ids, ni
  *  siquiera se construye como DOM) y un script en
@@ -62,11 +66,14 @@ const vite = await createServer({
   server: { middlewareMode: true, hmr: false },
   logLevel: 'error',
 })
-let en, es
+// [2026-12-02, URLs /es/] Solo en inglés: index.html es ya solo la home
+// inglesa (/). La española (/es/) es una ruta prerenderizada más (paso 5), en
+// español desde el primer byte. Antes viajaba aquí una segunda cabecera en
+// español (184 KB) para cambiarla en el navegador según el idioma guardado.
+let en
 try {
   const { pintaCabeceraHome } = await vite.ssrLoadModule('/src/prerender/home-estatica.tsx')
   en = await pintaCabeceraHome('en')
-  es = await pintaCabeceraHome('es')
 } finally {
   await vite.close()
 }
@@ -87,21 +94,12 @@ const sinSrc = (html) =>
   html.replace(/<img([^>]*?) src="(?!\/fotos\/hero-video-poster\.webp)([^"]+)"/g, '<img$1 data-src="$2"')
 const limpia = (html) => sinSrc(html.replace(/<link rel="preload" as="image"[^>]*\/?>/g, ''))
 en = limpia(en)
-es = limpia(es)
 
 const PRELOAD_POSTER =
   '<link rel="preload" as="image" href="/fotos/hero-video-poster.webp" fetchpriority="high" />'
 
 let html = original
   .replace('<div id="root"></div>', `<div id="root">${en}</div>`)
-  .replace(
-    '</body>',
-    // El script corre al parsearse, antes del primer pintado: si el <html>
-    // ya está en español (lo pone el script del <head>), cambia la cabecera.
-    `<template id="cabecera-es">${es}</template>` +
-      '<script>(function(){if(document.documentElement.lang!=="es")return;var t=document.getElementById("cabecera-es"),r=document.getElementById("root");if(t&&r){r.innerHTML="";r.appendChild(t.content.cloneNode(true))}})()</script>' +
-      '</body>',
-  )
   .replace('<meta charset="UTF-8" />', `<meta charset="UTF-8" />\n    ${PRELOAD_POSTER}`)
 
 // 3) CSS crítico: beasties mira qué reglas usa el HTML de arriba, las mete en
@@ -134,21 +132,7 @@ const fuentes = (cssCompleto.match(/@font-face\{[^}]*\}/g) || []).join('')
 if (!fuentes) throw new Error('prerender: no se encontraron @font-face en la hoja')
 html = html.replace('</style>', `${fuentes}</style>`)
 
-// La cabecera en español viaja como TEXTO (`<script type="text/plain">`), no
-// como `<template>`: el contenido de un <template> se parsea y se construye
-// como DOM aunque no se vea, y son ~180 KB (el logo en SVG va dentro) que
-// el móvil de quien entra en inglés construiría para nada. Como texto, solo
-// se parsea si hace falta. Se cambia DESPUÉS de beasties para que el CSS
-// crítico cubra también las clases del español.
-if (es.includes('</script')) throw new Error('prerender: la cabecera ES contiene </script>')
-html = html
-  .replace('<template id="cabecera-es">', '<script type="text/plain" id="cabecera-es">')
-  .replace('</template><script>(function(){', '</script><script>(function(){')
-  .replace(
-    'r.innerHTML="";r.appendChild(t.content.cloneNode(true))',
-    'r.innerHTML=t.textContent',
-  )
-if (!html.includes('r.innerHTML=t.textContent')) throw new Error('prerender: no se pudo pasar la cabecera ES a texto')
+
 
 // 4) EL JS DE REACT, JUSTO DESPUÉS DE PINTAR LA FOTO DEL HERO (solo en la home).
 // Vite deja en el <head> el `<script type="module">` y ~20 `modulepreload`.
@@ -219,18 +203,29 @@ function cabeza(plantilla, meta, extra = '') {
   h = pon(h, 'name', 'twitter:title', meta.titulo)
   h = pon(h, 'name', 'twitter:description', meta.descripcion)
   h = pon(h, 'name', 'twitter:image', imagen)
+  h = pon(h, 'property', 'og:locale', meta.idioma === 'es' ? 'es_ES' : 'en_US')
   const etiquetas = [
     `<title data-ssr-head>${esc(meta.titulo)}</title>`,
     `<meta name="description" content="${esc(meta.descripcion)}" data-ssr-head />`,
     `<link rel="canonical" href="${esc(meta.url)}" data-ssr-head />`,
     meta.indexable
-      ? // Una sola versión por URL hoy (el español aún no tiene URL propia):
-        // se declara como inglés y como la de por defecto.
-        `<link rel="alternate" hreflang="en" href="${esc(meta.url)}" /><link rel="alternate" hreflang="x-default" href="${esc(meta.url)}" />`
+      ? // [2026-12-02, URLs /es/] hreflang recíproco: cada versión anuncia las
+        // dos (si existe la española) y x-default es la inglesa. Lo retira
+        // main.tsx al arrancar y lo vuelve a poner <Meta>, igual que el canonical.
+        [
+          `<link rel="alternate" hreflang="en" href="${esc(meta.urlEn)}" data-ssr-head />`,
+          meta.urlEs ? `<link rel="alternate" hreflang="es" href="${esc(meta.urlEs)}" data-ssr-head />` : '',
+          `<link rel="alternate" hreflang="x-default" href="${esc(meta.urlEn)}" data-ssr-head />`,
+        ].join('')
       : '<meta name="robots" content="noindex, nofollow" data-ssr-head />',
+    // og:locale (el estático de la plantilla se sustituye arriba) y el otro
+    // idioma como alternativo.
+    meta.urlEs ? `<meta property="og:locale:alternate" content="${meta.idioma === 'es' ? 'en_US' : 'es_ES'}" />` : '',
     meta.imagenAlt ? `<meta property="og:image:alt" content="${esc(meta.imagenAlt)}" />` : '',
     extra,
   ].filter(Boolean)
+  // El <html lang> de la plantilla es el inglés: en /es/… pasa a español.
+  if (meta.idioma === 'es') h = h.replace('<html lang="en">', '<html lang="es">')
   return h.replace('</head>', () => `    ${etiquetas.join('\n    ')}\n  </head>`)
 }
 
@@ -270,13 +265,15 @@ try {
     // Fuera del sitemap pero enlazadas desde la web: van con su noindex.
     ...ARTICULOS.map((a) => `/blog/${a.slug}`),
     ...Object.values(LEGAL).map((d) => `/legal/${d.slug}`),
+    // [2026-12-02, URLs /es/] La versión española de cada página que la tiene:
+    // las que pone el sitemap (incluida la home, /es/) menos los artículos del
+    // blog, que solo existen en inglés.
+    ...rutasSitemap.filter((r) => r.startsWith('/es')),
   ])
   globalThis.__HAA_BLOG__ = ODOO
-  const plantilla = original
-    .replace('<div id="root"></div>', '<div id="root" data-ssr>@@RAIZ@@</div>')
-    // Quien entra en español no ve el HTML en inglés: main.tsx lo vacía y
-    // pinta en español (el <html lang> lo pone el script del <head>).
-    .replace('</head>', '    <style>html[lang="es"] #root[data-ssr]{visibility:hidden}</style>\n  </head>')
+  // [2026-12-02, URLs /es/] `data-ssr` lleva el idioma en que se pintó:
+  // main.tsx hidrata si coincide con el de la URL (siempre, salvo error).
+  const plantilla = original.replace('<div id="root"></div>', '<div id="root" data-ssr="@@IDIOMA@@">@@RAIZ@@</div>')
   for (const ruta of rutas) {
     const { html: cuerpo, meta } = await pintaRuta(ruta)
     if (!meta) throw new Error(`prerender: ${ruta} no pintó <Meta> (¿la ruta redirige?)`)
@@ -284,7 +281,7 @@ try {
     // con lo mismo (lib/blog-remoto.ts). Solo donde se usan.
     const slug = ruta.startsWith('/blog/') ? ruta.slice(6) : null
     const semilla =
-      ruta === '/blog' ? { lista: ODOO.lista } : slug && ODOO.posts[slug] ? { posts: { [slug]: ODOO.posts[slug] } } : null
+      ruta === '/blog' || ruta === '/es/blog' ? { lista: ODOO.lista } : slug && ODOO.posts[slug] ? { posts: { [slug]: ODOO.posts[slug] } } : null
     // Los VÍDEOS no bajan con el HTML: su `src` va como `data-ssr-src` y
     // main.tsx lo devuelve al hidratar (el mismo momento en que bajaban antes
     // del prerender). Con el src puesto, el hero.mp4 (2,5 MB) y los reels de
@@ -297,7 +294,9 @@ try {
     const cuerpoSinVideo = sinElevados(cuerpo)
       .replace(/<(video|source)([^>]*?) src="/g, '<$1$2 data-ssr-src="')
       .replace(/<video([^>]*?) poster="/g, '<video$1 data-ssr-poster="')
-    let pagina = cabeza(plantilla, meta).replace('@@RAIZ@@', () => cuerpoSinVideo)
+    let pagina = cabeza(plantilla, meta)
+      .replace('@@IDIOMA@@', meta.idioma)
+      .replace('@@RAIZ@@', () => cuerpoSinVideo)
     // Como la home (paso 3): el CSS que usa la página, en línea, y la hoja
     // completa sin bloquear el pintado (main.tsx la espera antes de hidratar).
     // Sin esto el HTML llegaba entero pero no se pintaba nada hasta bajar los
@@ -314,11 +313,13 @@ try {
     pagina = diferirJS(pagina, false)
     if (semilla) {
       pagina = pagina.replace(
-        '<div id="root" data-ssr>',
-        () => `<script>window.__HAA_BLOG__=${jsonEnScript(semilla)}</script><div id="root" data-ssr>`,
+        '<div id="root" data-ssr=',
+        () => `<script>window.__HAA_BLOG__=${jsonEnScript(semilla)}</script><div id="root" data-ssr=`,
       )
     }
-    const fichero = join(DIST, `${ruta}.html`)
+    // '/es/' (la home española) → dist/es/index.html: Apache y Vercel la
+    // sirven como índice de la carpeta. El resto, /ruta → dist/ruta.html.
+    const fichero = ruta.endsWith('/') ? join(DIST, ruta, 'index.html') : join(DIST, `${ruta}.html`)
     mkdirSync(dirname(fichero), { recursive: true })
     writeFileSync(fichero, pagina)
     hechas++
@@ -338,4 +339,4 @@ writeFileSync(join(DIST, 'index.html'), html)
 
 const kb = (s) => (Buffer.byteLength(s) / 1024).toFixed(0)
 const critico = (html.match(/<style>[\s\S]*?<\/style>/) || [''])[0]
-console.log(`prerender: ${hechas} rutas en HTML · index.html ${kb(html)} KB (cabecera EN ${kb(en)} KB + ES ${kb(es)} KB, CSS crítico ${kb(critico)} KB) · app.html para el resto de rutas`)
+console.log(`prerender: ${hechas} rutas en HTML · index.html ${kb(html)} KB (cabecera ${kb(en)} KB, CSS crítico ${kb(critico)} KB) · app.html para el resto de rutas`)

@@ -26,7 +26,8 @@ const PUERTO = Number(process.argv[2] || 4816)
 const { redirects } = JSON.parse(readFileSync(join(RAIZ, 'vercel.json'), 'utf8'))
 
 // Misma lista que RUTAS_SPA en genera-htaccess.mjs.
-const SPA = /^\/(book\/.+|my-booking|account|events\/[^/]+\/thank-you|fundaciones|blog\/[^/]+|legal\/[^/]+)\/?$/
+// [2026-12-02, URLs /es/] Y las mismas bajo /es/.
+const SPA = /^\/(es\/)?(book\/.+|my-booking|account|events\/[^/]+\/thank-you|fundaciones|blog\/[^/]+|legal\/[^/]+)\/?$/
 
 const TIPOS = {
   '.html': 'text/html; charset=utf-8',
@@ -103,6 +104,8 @@ createServer((req, res) => {
   // con y sin prerender en Lighthouse. Solo existe en este servidor de pruebas.
   if (url.searchParams.has('sin-prerender')) return envia(req, res, join(DIST, 'app.html'))
   if (ruta === '/') return envia(req, res, join(DIST, 'index.html'))
+  // [2026-12-02, URLs /es/] La home española, índice de su carpeta.
+  if (ruta === '/es' || ruta === '/es/') return envia(req, res, join(DIST, 'es', 'index.html'))
   if (esFichero(fisico)) return envia(req, res, fisico)
   const limpia = ruta.replace(/\/+$/, '')
   const html = join(DIST, `${limpia}.html`)

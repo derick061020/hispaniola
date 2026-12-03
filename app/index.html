@@ -22,21 +22,14 @@
          visitante eligió a mano, luego lo que trae el navegador). Si algún día
          cambia allí, hay que cambiarla aquí: son dos copias a propósito,
          porque esta tiene que existir antes de que exista el bundle. -->
+    <!-- [2026-12-02, Samuel: URLs en español bajo /es/] Desde hoy el idioma
+         lo dice SOLO la URL (/es/… = español), igual que lib/i18n/nucleo.ts.
+         Las páginas prerenderizadas ya traen su `lang` escrito; esto cubre las
+         que pinta solo el navegador (funnel, cuenta, 404). -->
     <script>
       (function () {
-        try {
-          var guardado = window.localStorage.getItem('hispaniola.idioma')
-          if (guardado === 'es' || guardado === 'en') {
-            document.documentElement.lang = guardado
-            return
-          }
-        } catch (e) {
-          /* Safari en privado tira al leer localStorage: se cae al navegador. */
-        }
-        var idiomas = (navigator.languages || [navigator.language || '']).join(',')
-        if (idiomas.toLowerCase().split(',').some(function (c) { return c.indexOf('es') === 0 })) {
-          document.documentElement.lang = 'es'
-        }
+        var p = location.pathname
+        if (p === '/es' || p.indexOf('/es/') === 0) document.documentElement.lang = 'es'
       })()
     </script>
 
