@@ -80,6 +80,30 @@ export function PasoContacto({
       </div>
 
       <div className="flex flex-col gap-4">
+        {/* [2026-12-03, Melvin, punto 8] El correo PRIMERO: el 70 % de los que
+            abren el checkout se va en este paso sin dejar nada. Con el correo
+            arriba (y guardado al salir del campo) se le puede recuperar con el
+            seguimiento de correos aunque no rellene el resto. */}
+        <div>
+          <Campo
+            etiqueta={t('Email')}
+            type="email"
+            autoComplete="email"
+            placeholder={t('you@email.com')}
+            value={datos.email}
+            onChange={(e) => onCambio({ email: e.target.value })}
+            onBlur={(e) => {
+              const email = e.target.value.trim()
+              // Solo si parece un correo: guardar «juan@» no sirve para nada y
+              // dejaria un dato roto en el pedido.
+              if (email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                onGuardarContacto?.({ email })
+              }
+            }}
+          />
+          <p className="mt-1.5 text-xs text-navy-soft">{t('We’ll send your booking confirmation to this address.')}</p>
+        </div>
+
         {/* [2026-10-03, Derick: «junta nombre y apellido en uno solo como
             nombre completo, con un ejemplo en el input que diga John Doe, y el
             sistema pida un mínimo de 2 palabras con una advertencia clara»] */}
@@ -109,26 +133,6 @@ export function PasoContacto({
               {t('As it appears on the ID you’ll bring on the day of the tour.')}
             </p>
           )}
-        </div>
-
-        <div>
-          <Campo
-            etiqueta={t('Email')}
-            type="email"
-            autoComplete="email"
-            placeholder={t('you@email.com')}
-            value={datos.email}
-            onChange={(e) => onCambio({ email: e.target.value })}
-            onBlur={(e) => {
-              const email = e.target.value.trim()
-              // Solo si parece un correo: guardar «juan@» no sirve para nada y
-              // dejaria un dato roto en el pedido.
-              if (email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-                onGuardarContacto?.({ email })
-              }
-            }}
-          />
-          <p className="mt-1.5 text-xs text-navy-soft">{t('We’ll send your booking confirmation to this address.')}</p>
         </div>
 
         {/* [2026-08-25, pedido de Samuel] Prefijo de pais aparte. Sin el

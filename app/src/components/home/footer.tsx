@@ -1,3 +1,4 @@
+import { whatsappConRef } from '@/lib/whatsapp-ref'
 import { useSyncExternalStore } from 'react'
 import { UserRound } from 'lucide-react'
 import { escuchaMoneda, fechaTasas, instantaneaMoneda, monedaActiva } from '@/lib/moneda'
@@ -6,7 +7,6 @@ import { Link } from 'react-router-dom'
 import { useCatalogo } from '@/lib/api/use-catalogo'
 import { fusionarLista } from '@/lib/api/fusion-catalogo'
 import { TOURS, OCASIONES, MEDIOS_PAGO, REDES, RESENAS_AGREGADO } from '@/data/home'
-import { WHATSAPP_URL } from '@/data/tours'
 import { EnlacePrototipo } from '@/components/ui/enlace-prototipo'
 import { Logo } from '@/components/ui/logo'
 import { Boton } from '@/components/ui/boton'
@@ -310,7 +310,7 @@ export function Footer({ cta = t('Ready for an unforgettable day?') }: { cta?: s
               </Link>
             </li>
             <li>
-              <a href={WHATSAPP_URL} target="_blank" rel="noopener" className="hover:text-white">
+              <a href={whatsappConRef()} target="_blank" rel="noopener" className="hover:text-white">
                 {t('WhatsApp +1 829 305 2804')}
               </a>
             </li>

@@ -179,6 +179,33 @@ export function GraciasPage() {
     }).catch(() => {})
   }
 
+  // [2026-12-03, Melvin, punto 3] Conversiones mejoradas de Google (y la base
+  // para la API de conversiones de Meta): los datos del cliente en el
+  // dataLayer, en la misma página donde GTM dispara la compra. En la etiqueta
+  // de conversión del GTM hay que marcar «Incluir datos proporcionados por el
+  // usuario» con la variable de capa de datos `user_data`. Google los cifra
+  // (SHA-256) antes de enviarlos; aquí van en claro y normalizados.
+  useEffect(() => {
+    if (!reserva) return
+    const nombre = (reserva.contacto.nombre ?? '').trim().split(/\s+/)
+    const telefono = (reserva.contacto.telefono ?? '').replace(/[^\d+]/g, '')
+    const dl = ((window as unknown as { dataLayer?: unknown[] }).dataLayer ??= [])
+    dl.push({
+      event: 'hsp_user_data',
+      user_data: {
+        email: (reserva.contacto.email ?? '').trim().toLowerCase() || undefined,
+        phone_number: telefono.startsWith('+') && telefono.length > 8 ? telefono : undefined,
+        address: {
+          first_name: nombre[0] || undefined,
+          last_name: nombre.length > 1 ? nombre.slice(1).join(' ') : undefined,
+        },
+      },
+      transaction_id: reserva.codigo,
+      value: reserva.total,
+      currency: 'USD',
+    })
+  }, [reserva])
+
   // Celebración one-shot al confirmar la reserva. Deps []: se dispara
   // una sola vez al montar la página, no en cada re-render ni al
   // volver a la misma pantalla. canvas-confetti monta su propio canvas

@@ -1,6 +1,6 @@
+import { whatsappConRef } from '@/lib/whatsapp-ref'
 import { useLocation } from 'react-router-dom'
 import { MessageCircle, Phone } from 'lucide-react'
-import { WHATSAPP_URL } from '@/data/tours'
 import { CONTACTO } from '@/data/home'
 import { SelectorIdioma } from '@/components/ui/selector-idioma'
 import { t } from '@/lib/i18n'
@@ -46,16 +46,22 @@ export function Topbar() {
   return (
     <div className="hidden bg-papel sm:block">
       <div className="mx-auto flex max-w-contenido items-center justify-between px-5 py-1.5 text-xs text-navy-soft sm:px-10">
-        <a href={WHATSAPP_URL} target="_blank" rel="noopener" className="flex items-center gap-1.5 hover:text-navy">
+        <a href={whatsappConRef()} target="_blank" rel="noopener" className="flex items-center gap-1.5 hover:text-navy">
           <MessageCircle className="size-3.5" aria-hidden="true" />
           {t('Questions? WhatsApp')}{' '}{whatsapp?.dato}
         </a>
 
         <div className="flex items-center gap-4">
-          <a href={telefono?.href} className="flex items-center gap-1.5 hover:text-navy">
-            <Phone className="size-3.5" aria-hidden="true" />
-            {t('Bookings:')}{' '}{telefono?.dato}
-          </a>
+          {/* [2026-12-03, Melvin, punto 20] En las páginas de los anuncios
+              (fichas de tour y eventos) el teléfono no va arriba: compite con
+              «Book now» y la venta por teléfono no deja rastro. Sigue en el
+              pie de página y en Contacto. */}
+          {pathname.startsWith('/tours/') || pathname.startsWith('/events/') ? null : (
+            <a href={telefono?.href} className="flex items-center gap-1.5 hover:text-navy">
+              <Phone className="size-3.5" aria-hidden="true" />
+              {t('Bookings:')}{' '}{telefono?.dato}
+            </a>
+          )}
 
           <SelectorIdioma />
         </div>

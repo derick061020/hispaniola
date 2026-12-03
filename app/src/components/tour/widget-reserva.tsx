@@ -1,3 +1,4 @@
+import { whatsappConRef } from '@/lib/whatsapp-ref'
 import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { Minus, Plus, Users, Tag, ArrowDown, BadgeCheck, Heart, Share2, Check } from 'lucide-react'
@@ -11,7 +12,7 @@ import { SubVariantePicker } from '@/components/tour/sub-variante-picker'
 import { useDevFlag } from '@/dev/use-dev-flag'
 import { hoyISO, sumarDias } from '@/lib/fechas'
 import { formatoDinero, RESENAS_POR_TOUR, type Tour } from '@/data/home'
-import { WHATSAPP_URL, calcularTotalTour, type FichaTour } from '@/data/tours'
+import { calcularTotalTour, type FichaTour } from '@/data/tours'
 import {
   DESCUENTO_MAXIMO,
   addOnsDisponibles,
@@ -604,7 +605,7 @@ export function WidgetReserva({
           <Link to="/contact">{t('Request a quote')}</Link>
         </FancyButton.Root>
         <FancyButton.Root variant="basic" className="w-full" asChild>
-          <a href={WHATSAPP_URL} target="_blank" rel="noopener">
+          <a href={whatsappConRef()} target="_blank" rel="noopener">
             {t('WhatsApp us directly')}
           </a>
         </FancyButton.Root>
@@ -623,7 +624,7 @@ export function WidgetReserva({
           <strong className="font-semibold text-navy">{t('Price still to be confirmed with the client.')}</strong> {t('Duration and capacity are still to be defined too.')}
         </p>
         <FancyButton.Root variant="primary" className="w-full" asChild>
-          <a href={WHATSAPP_URL} target="_blank" rel="noopener">
+          <a href={whatsappConRef()} target="_blank" rel="noopener">
             {t('Ask on WhatsApp')}
           </a>
         </FancyButton.Root>
@@ -1241,7 +1242,7 @@ export function WidgetReserva({
         tourSlug={tour.slug}
         personas={paxActuales}
         maxPersonas={maxPersonas}
-        contactoUrl={WHATSAPP_URL}
+        contactoUrl={whatsappConRef()}
       />
 
       {/* [v2 2026-07-27] CAJA DE UPSELL A PREMIUM (slide 5: «agregar algo así
@@ -1405,7 +1406,7 @@ export function WidgetReserva({
               {t('This option is booked directly with our team. Message us and we will confirm availability for your date.')}
             </p>
             <FancyButton.Root variant="primary" className="w-full" asChild>
-              <a href={WHATSAPP_URL} target="_blank" rel="noopener">
+              <a href={whatsappConRef()} target="_blank" rel="noopener">
                 {t('Ask on WhatsApp')}
               </a>
             </FancyButton.Root>

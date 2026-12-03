@@ -1,7 +1,8 @@
+import { whatsappConRef } from '@/lib/whatsapp-ref'
 import * as FancyButton from '@/components/alignui/fancy-button'
 import { Link } from 'react-router-dom'
 import { formatoDinero, type Tour } from '@/data/home'
-import { WHATSAPP_URL, type SubVarianteTour } from '@/data/tours'
+import { type SubVarianteTour } from '@/data/tours'
 import { precioDeTramo, precioDesde, tramoDe } from '@/lib/tarifas'
 import { t, tp } from '@/lib/i18n'
 
@@ -98,7 +99,7 @@ export function BarraMovilFicha({
         </FancyButton.Root>
       ) : (
         <FancyButton.Root variant="primary" className="shrink-0" asChild>
-          <a href={WHATSAPP_URL} target="_blank" rel="noopener">
+          <a href={whatsappConRef()} target="_blank" rel="noopener">
             {t('Enquire')}
           </a>
         </FancyButton.Root>
