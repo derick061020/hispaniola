@@ -173,6 +173,10 @@ export function TourPage() {
     // tapado en un iPhone con home indicator.
     <div className="pb-[calc(4rem+env(safe-area-inset-bottom))] lg:pb-0">
       <Meta titulo={tour.nombre} descripcion={tour.descripcionCorta} ruta={`/tours/${tour.slug}`} />
+      {/* [2026-12-02, Samuel: Accesibilidad ~100 en Lighthouse] La página no tenía <main>:
+         Lighthouse (landmark-one-main) pedía exactamente uno. Envuelve del hero al
+         contenido; el Footer queda fuera, como landmark propio. */}
+      <main>
       <SchemaJsonLd datos={schemaTour(tour, ficha)} />
       {ficha.faqTour.length > 0 ? <SchemaJsonLd datos={schemaFaq(ficha.faqTour)} /> : null}
       {/* PLAN-INTERNAS-V2.md §C1: el header ya no vive suelto en variante
@@ -444,6 +448,7 @@ export function TourPage() {
           a ancho completo, sobre blanco, entre el gris de la ficha y el
           footer. */}
       <TambienTeGusta slugs={ficha.tambienTeGusta} />
+      </main>
 
       <Footer />
       {/* [2026-12-03, Melvin] Con el barco y las personas del widget, para que

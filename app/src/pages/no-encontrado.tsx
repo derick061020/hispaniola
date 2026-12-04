@@ -23,6 +23,10 @@ export function NoEncontradoPage() {
           justo donde el visitante ya se ha perdido una vez, no hacia nada.
           `/#tours` es lo que pasan las 18 internas via HeroInterna. */}
       <Header ctaHref="/tours" />
+      {/* [2026-12-02, Samuel: Accesibilidad ~100 en Lighthouse] La página no tenía <main>:
+         Lighthouse (landmark-one-main) pedía exactamente uno. Envuelve del hero al
+         contenido; el Footer queda fuera, como landmark propio. */}
+      <main>
       <div className="grid min-h-[70svh] place-items-center px-5 text-center">
         <div>
           {/* [v3 F8 · QA 2026-08-07] El «404» pasa de <p> a <h1>: era la única
@@ -36,6 +40,7 @@ export function NoEncontradoPage() {
           </Boton>
         </div>
       </div>
+      </main>
     </div>
   )
 }

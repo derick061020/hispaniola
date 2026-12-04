@@ -16,7 +16,9 @@
 // con Operaciones, porque cambia con el tiempo. Ya no dice «#1 on TripAdvisor
 // 7 years running», que habría que poder demostrar.
 
-export type SeoRuta = { titulo: string; descripcion: string }
+// [2026-12-02] `descripcion` opcional: sin ella, la página usa la suya (ver
+// el bloque de la Auditoría SEO de Miguel, al final).
+export type SeoRuta = { titulo: string; descripcion?: string }
 
 export const SEO_POR_RUTA: Record<string, SeoRuta> = {
   // objetivo: catamaran punta cana · 2.514 impresiones
@@ -64,4 +66,68 @@ export const SEO_POR_RUTA: Record<string, SeoRuta> = {
     descripcion:
       'Party boat in Punta Cana on a private catamaran: music, bar and the whole boat for your group. Birthdays, bachelor and bachelorette parties.',
   },
+
+  // ── [2026-12-02, Auditoría SEO de Miguel (29/11): «Solo 7 rutas tienen
+  // título SEO propio. El resto usa títulos genéricos como "Our fleet" o
+  // "Guides" más la marca — darles título y descripción con palabra clave y
+  // "Punta Cana"»] ─────────────────────────────────────────────────────────
+  // Escritos con lo que la propia página ya dice (su descripción y su H1):
+  // nada de datos nuevos. ≤ 60 caracteres. Sin `descripcion` = se queda la de
+  // la página, que ya nombra Punta Cana; con ella = la de la página con
+  // «Punta Cana» donde no lo decía. ⚠️ Pendientes de que Marketing los revise.
+  '/events': {
+    titulo: 'Private Events & Party Boats in Punta Cana | Hispaniola',
+    descripcion:
+      'Party boats, weddings and corporate charters in Punta Cana: the whole catamaran for your group, on the Caribbean. Ask for a quote.',
+  },
+  '/tours-and-events': { titulo: 'Tours and Events in Punta Cana | Hispaniola Aquatic' },
+  '/events/weddings': {
+    titulo: 'Catamaran Weddings in Punta Cana | Hispaniola Aquatic',
+    descripcion:
+      'Private catamaran weddings and pre and post wedding celebrations in Punta Cana – Bávaro: the whole boat for your guests, on the Caribbean.',
+  },
+  '/events/corporate': {
+    titulo: 'Corporate Events and MICE on a Catamaran in Punta Cana',
+    descripcion:
+      'Meetings, incentives, conferences and exhibitions on a private catamaran in Punta Cana – Bávaro. Corporate events for your team, ask for a quote.',
+  },
+  '/competitive-advantage': {
+    titulo: 'Sustainable Catamaran Tours in Punta Cana | Hispaniola',
+    descripcion:
+      'Coral reef restoration in Punta Cana, support for local communities and responsible operations: the Bávaro Reefs Foundation behind every tour.',
+  },
+  '/foundation': {
+    titulo: 'Bávaro Reefs Foundation: Coral Restoration in Punta Cana',
+    descripcion:
+      'Bávaro Reefs Foundation: coral restoration and artificial reefs in Punta Cana since 2016, in partnership with the Ministry of the Environment.',
+  },
+  '/crew': {
+    titulo: 'Our Crew: Captains and Guides in Punta Cana | Hispaniola',
+    descripcion:
+      'The people behind every Hispaniola tour in Punta Cana: captains, guides, kitchen, marine biology, office and the foundation.',
+  },
+  '/facilities': { titulo: 'Our Facilities in Punta Cana: Marine Museum and Lab' },
+  '/fleet': {
+    titulo: 'Catamaran and Speedboat Fleet in Punta Cana | Hispaniola',
+    descripcion:
+      'Our fleet in Punta Cana: sailing and power catamarans, speedboats and the event catamaran, each with video, gallery and a full spec sheet.',
+  },
+  '/food-and-bar': { titulo: 'Food and Open Bar on Our Punta Cana Tours | Hispaniola' },
+  '/faq': {
+    titulo: 'Punta Cana Catamaran Tours FAQ | Hispaniola Aquatic',
+    descripcion:
+      'Bookings and payments, what to bring, food, weather and children: the 17 most asked questions about our catamaran tours in Punta Cana.',
+  },
+  '/guides': { titulo: 'Snorkeling and Sailing Guides for Punta Cana | Hispaniola' },
+  '/blog': { titulo: 'Punta Cana Travel Blog: Tips, Guides and Stories' },
+  '/contact': { titulo: 'Contact Hispaniola Aquatic Adventures | Punta Cana' },
+  '/travel-agents': {
+    titulo: 'Travel Agents and DMCs: Catamaran Tours in Punta Cana',
+    descripcion:
+      'Registration for travel agencies and DMCs booking catamaran tours in Punta Cana: direct coordination, formal invoicing and real availability.',
+  },
+  '/careers': { titulo: 'Work With Us in Punta Cana | Hispaniola Aquatic Adventures' },
+  '/marine-park': { titulo: 'Marine Park in Punta Cana: Turtles, Reefs and Museum' },
+  '/underwater-museum': { titulo: 'Underwater Museum in Punta Cana (Bávaro) | Hispaniola' },
+  '/why-book-direct': { titulo: 'Why Book Your Punta Cana Catamaran Tour Direct' },
 }

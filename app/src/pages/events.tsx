@@ -27,6 +27,10 @@ export function EventsPage() {
         )}
         ruta="/events"
       />
+      {/* [2026-12-02, Samuel: Accesibilidad ~100 en Lighthouse] La página no tenía <main>:
+         Lighthouse (landmark-one-main) pedía exactamente uno. Envuelve del hero al
+         contenido; el Footer queda fuera, como landmark propio. */}
+      <main>
       <HeroInterna ctaHref="#events">
         <CabeceraInterna
           eyebrow={t('Private events')}
@@ -42,6 +46,7 @@ export function EventsPage() {
       {/* [2026-10-08] El tarifario de a bordo: qué se come y qué se bebe, con
           sus precios. Antes había que entrar en una landing para verlo. */}
       <ComidaYBarra />
+      </main>
 
       <Footer />
     </div>

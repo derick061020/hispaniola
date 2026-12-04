@@ -553,9 +553,10 @@ export function BuenoSaberFod() {
         intro={
           <>
             {t('The short version of our policies. Full text on the')}{' '}
-            <a href="/legal/cancellation-policy" className="font-semibold text-fod-acento underline">
+            {/* [2026-12-02, URLs /es/] Link y no <a>: en /es/ lleva a /es/legal/…. */}
+            <Link to="/legal/cancellation-policy" className="font-semibold text-fod-acento underline">
               {t('cancellation policy')}
-            </a>{' '}
+            </Link>{' '}
             {t('page.')}
           </>
         }

@@ -99,6 +99,10 @@ export function VentajaCompetitivaPage() {
         descripcion={t('Coral reef restoration, support for local communities and responsible operations: the Bávaro Reefs Foundation behind every tour.')}
         ruta="/competitive-advantage"
       />
+      {/* [2026-12-02, Samuel: Accesibilidad ~100 en Lighthouse] La página no tenía <main>:
+         Lighthouse (landmark-one-main) pedía exactamente uno. Envuelve del hero al
+         contenido; el Footer queda fuera, como landmark propio. */}
+      <main>
       <HeroInterna ctaHref="/tours">
         <CabeceraSostenibilidad />
       </HeroInterna>
@@ -171,6 +175,7 @@ export function VentajaCompetitivaPage() {
           STORY STARTS HERE» — el cliente pide OTRO texto para la misma banda
           de cierre que la home. Por eso el footer lo acepta por prop desde F2:
           esta es la pagina que lo estrena. */}
+      </main>
       <Footer cta={t('Your Caribbean story starts here')} />
     </div>
   )

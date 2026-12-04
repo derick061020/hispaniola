@@ -72,6 +72,30 @@ export type Articulo = {
   fotoUrl?: string
   /** Cuerpo en HTML (los de Odoo). Manda sobre `cuerpo`. */
   cuerpoHtml?: string
+  /** [2026-12-02, Auditoría SEO de Miguel: «la web no usa el meta title, la
+   *  meta description ni los datos estructurados que guarda el gestor»] Los
+   *  campos SEO que trae cada artículo de Odoo. Ver `lib/blog-remoto.ts`. */
+  seo?: SeoArticulo
+}
+
+export type SeoArticulo = {
+  tituloSeo?: string
+  descripcionSeo?: string
+  noindex?: boolean
+  /** El JSON-LD (BlogPosting) que arma el gestor, tal cual. */
+  jsonLd?: Record<string, unknown>
+}
+
+/** [2026-12-02, Auditoría SEO de Miguel: «/blog/comprobacion-del-blog —
+ *  artículo de prueba de 17 palabras, público — Despublicarlo»] Slugs de Odoo
+ *  que la web NO enseña ni declara a buscadores aunque la API los devuelva.
+ *  Despublicarlo en Odoo sigue pendiente; esto lo tapa mientras tanto. */
+export const ARTICULOS_OCULTOS = ['comprobacion-del-blog']
+
+/** ¿Tiene texto de verdad? Los que no (`cuerpo: null`, «en redacción») van
+ *  `noindex` y fuera del sitemap hasta que lo tengan (Auditoría SEO, 29/11). */
+export function tieneCuerpo(a: Pick<Articulo, 'cuerpo' | 'cuerpoHtml'>): boolean {
+  return Boolean((a.cuerpo && a.cuerpo.length) || (a.cuerpoHtml && a.cuerpoHtml.trim()))
 }
 
 /** La portada del artículo, venga de /fotos o de Odoo. */

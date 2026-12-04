@@ -63,6 +63,10 @@ export function TripulacionPage() {
         descripcion={t('The people behind every Hispaniola Aquatic Adventures tour: captains, guides, kitchen, marine biology, office and the foundation.')}
         ruta="/crew"
       />
+      {/* [2026-12-02, Samuel: Accesibilidad ~100 en Lighthouse] La página no tenía <main>:
+         Lighthouse (landmark-one-main) pedía exactamente uno. Envuelve del hero al
+         contenido; el Footer queda fuera, como landmark propio. */}
+      <main>
       <HeroInterna ctaHref="/tours">
         <CabeceraInterna
           eyebrow={EQUIPO_PAGINA.eyebrow}
@@ -193,6 +197,7 @@ export function TripulacionPage() {
         src="/video/equipo/tripulacion.mp4"
         poster="/fotos/tripulacion-video-poster.webp"
       />
+      </main>
 
       <Footer />
     </div>

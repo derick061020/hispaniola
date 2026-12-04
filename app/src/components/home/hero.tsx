@@ -143,10 +143,29 @@ export function Hero() {
                 asomando cuadrado por las 4 esquinas redondeadas. border-
                 radius puesto en el propio elemento sí recorta su contenido
                 siempre, sea cual sea la ruta de composición. */}
+            {/* [2026-12-02, PageSpeed móvil 90+] EL POSTER ES UNA <img>, DEBAJO
+                DEL VÍDEO, y el <video> ya no lleva `poster`. Se ve igual: el
+                vídeo sin poster es transparente hasta su primer fotograma, y
+                entonces tapa la foto. Por qué: el poster es el elemento LCP
+                de la home y ahora llega en el HTML prerenderizado
+                (scripts/prerender.mjs). Medido con Lighthouse, Chrome no
+                apuntaba el poster de un <video> como LCP en el primer
+                pintado de forma fiable; lo apuntaba al montar React (otro
+                <video>, nuevo) y el LCP simulado se iba a 6,9 s. Una <img>
+                con prioridad alta sí se apunta al pintarse, y la que monta
+                React después, del mismo tamaño, ya no cuenta como nueva. */}
+            <img
+              src="/fotos/hero-video-poster.webp"
+              alt=""
+              aria-hidden="true"
+              width={1600}
+              height={900}
+              fetchPriority="high"
+              className="absolute inset-0 size-full rounded-hero object-cover"
+            />
             <video
               ref={videoRef}
               className="absolute inset-0 size-full rounded-hero object-cover"
-              poster="/fotos/hero-video-poster.webp"
               autoPlay={!reducirMovimiento && !forzarPoster}
               muted
               loop

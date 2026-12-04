@@ -94,6 +94,12 @@
      documenta su propio contexto de uso, no hace falta que uno dependa
      del otro. */
   --color-aqua-claro: #a9e5ee;
+  /* [2026-12-02, Samuel] LOS BOTONES SE QUEDAN COMO EN PRODUCCIÓN: coral
+     #ef5b44 con texto blanco y el verde #25d366 de WhatsApp con texto blanco,
+     a su tamaño de siempre (text-sm / text-base, semibold). Se probaron y se
+     DESCARTARON (no tocar sin que lo pida él): oscurecer el coral (#c94b38),
+     tinta navy en WhatsApp y texto de 19px bold en todos los botones para que
+     contaran como «texto grande» de WCAG. Ver DISENO.md. */
   --color-coral: #ef5b44; /* CTA de reserva */
   --color-coral-dark: #d6432c; /* hover del CTA */
   --color-coral-texto: #c53b25; /* coral para TEXTO pequeño sobre blanco: 5,1:1 (AA). coral-dark da 4,47:1 */
@@ -244,6 +250,12 @@
      acabarían siendo DOS variables de Figma que nadie sabría cuál usar. */
   --color-premium-oro-oscuro: #8c6d16; /* el borde hundido del degradado */
   --color-premium-oro-claro: #f0d98c; /* champán — la luz que cruza la lámina */
+  /* [2026-12-02, Samuel: Accesibilidad ~100 en Lighthouse] ORO PARA TEXTO
+     SOBRE CLARO. --color-premium-oro-oscuro (#8c6d16) da 4,29:1 sobre #eef1f4
+     (el gris de la cabecera del menú del tour) y AA pide 4,5. Mismo tono,
+     un 5% más oscuro: 4,64:1 sobre #eef1f4 y 5,27:1 sobre blanco. El
+     -oscuro original se queda para degradados y bordes (ahí no es texto). */
+  --color-premium-oro-texto: #856815;
 
   /* [v2 2026-07-28] Oro del SELLO de TripAdvisor. NO es --color-premium-oro:
      ese es nuestro acento de marca (#c9a227, apagado, para el bloque oscuro);

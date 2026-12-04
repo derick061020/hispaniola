@@ -49,6 +49,10 @@ export function GuiasPage() {
         descripcion={t('Real tips on snorkeling and sailing in Punta Cana: what the reef is like, how much of the trip is under sail, whether the sea is safe and what seafood we serve on board.')}
         ruta="/guides"
       />
+      {/* [2026-12-02, Samuel: Accesibilidad ~100 en Lighthouse] La página no tenía <main>:
+         Lighthouse (landmark-one-main) pedía exactamente uno. Envuelve del hero al
+         contenido; el Footer queda fuera, como landmark propio. */}
+      <main>
       <HeroInterna ctaHref="/tours">
         <CabeceraGuias />
       </HeroInterna>
@@ -56,6 +60,7 @@ export function GuiasPage() {
       <div ref={contenidoRef} className="mx-auto max-w-contenido px-5 py-12 sm:px-10 lg:py-16">
         <TipsRapidos />
       </div>
+      </main>
 
       <Footer />
     </div>

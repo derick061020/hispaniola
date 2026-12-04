@@ -60,6 +60,10 @@ export function FundacionPage() {
         descripcion={t('Bávaro Reefs Foundation: coral restoration and artificial reefs since 2016, in partnership with the Ministry of the Environment.')}
         ruta="/foundation"
       />
+      {/* [2026-12-02, Samuel: Accesibilidad ~100 en Lighthouse] La página no tenía <main>:
+         Lighthouse (landmark-one-main) pedía exactamente uno. Envuelve del hero al
+         contenido; el Footer queda fuera, como landmark propio. */}
+      <main>
 
       {/* El hero deja el video de marca (el catamarán, que es de la EMPRESA)
           por la cenital del agua de Bávaro, que es de lo que va esta página.
@@ -186,6 +190,7 @@ export function FundacionPage() {
           <CierreDoble id="membresias" anclaClase="scroll-mt-header-alto" />
         </div>
       </div>
+      </main>
 
       <Footer />
     </div>

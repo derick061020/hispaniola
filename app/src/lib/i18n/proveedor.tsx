@@ -40,7 +40,9 @@ export function ProveedorIdioma({ children }: { children: ReactNode }) {
     [],
   )
 
-  const idioma = useSyncExternalStore(suscribe, idiomaUI, () => 'en' as const)
+  // [2026-12-02] En el servidor (prerender) también vale el idioma fijado: las
+  // rutas /es/… se pintan en español.
+  const idioma = useSyncExternalStore(suscribe, idiomaUI, idiomaUI)
 
   useLayoutEffect(() => {
     if (primeraVez.current) {

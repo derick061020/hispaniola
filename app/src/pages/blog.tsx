@@ -31,6 +31,10 @@ export function BlogPage() {
         descripcion={t('Honest guides, stories from the sea and real advice for your trip to Punta Cana, told by the people who have been sailing this coast since 2010.')}
         ruta="/blog"
       />
+      {/* [2026-12-02, Samuel: Accesibilidad ~100 en Lighthouse] La página no tenía <main>:
+         Lighthouse (landmark-one-main) pedía exactamente uno. Envuelve del hero al
+         contenido; el Footer queda fuera, como landmark propio. */}
+      <main>
       {/* El fondo pasa de blanco a --color-fondo-ficha (el gris frío que ya
           usan las páginas internas) a la altura del propio hero, no en un
           punto arbitrario más abajo: así el gris ya está "puesto" antes de
@@ -68,6 +72,7 @@ export function BlogPage() {
           style={{ background: 'linear-gradient(to top, var(--color-papel) 0%, transparent 100%)' }}
         />
       </div>
+      </main>
 
       <Footer />
     </div>

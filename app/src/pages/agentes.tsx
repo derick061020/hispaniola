@@ -15,6 +15,10 @@ export function AgentesPage() {
         descripcion={t('Registration for travel agencies and DMCs: direct coordination, formal invoicing and real availability.')}
         ruta="/travel-agents"
       />
+      {/* [2026-12-02, Samuel: Accesibilidad ~100 en Lighthouse] La página no tenía <main>:
+         Lighthouse (landmark-one-main) pedía exactamente uno. Envuelve del hero al
+         contenido; el Footer queda fuera, como landmark propio. */}
+      <main>
       <HeroInterna ctaHref="/tours">
         <CabeceraAgentes />
       </HeroInterna>
@@ -22,6 +26,7 @@ export function AgentesPage() {
       <div className="mx-auto max-w-contenido px-5 py-12 sm:px-10 lg:py-16">
         <FormularioAgentes />
       </div>
+      </main>
 
       <Footer />
     </div>

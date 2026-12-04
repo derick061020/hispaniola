@@ -31,11 +31,16 @@ export function ContactoPage() {
         descripcion={t('Write to us, call or send a WhatsApp. You talk straight to the boat crew. Office in Punta Cana, reply in under 24 h.')}
         ruta="/contact"
       />
+      {/* [2026-12-02, Samuel: Accesibilidad ~100 en Lighthouse] La página no tenía <main>:
+         Lighthouse (landmark-one-main) pedía exactamente uno. Envuelve del hero al
+         contenido; el Footer queda fuera, como landmark propio. */}
+      <main>
       <HeroInterna ctaHref="/tours">
         <CabeceraContacto />
       </HeroInterna>
 
       <Contacto mostrarEncabezado={false} />
+      </main>
 
       <Footer />
     </div>

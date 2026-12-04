@@ -137,7 +137,7 @@ export function Footer({ cta = t('Ready for an unforgettable day?') }: { cta?: s
         </div>
 
         <div>
-          <h5 className="text-sm font-semibold uppercase tracking-wide text-white/50">{t('Tours')}</h5>
+          <h3 className="text-sm font-semibold uppercase tracking-wide text-white/50">{t('Tours')}</h3>
           <ul className="mt-3 flex flex-col gap-2 text-sm text-white/80">
             {tours.map((tour) => (
               <li key={tour.slug}>
@@ -166,7 +166,7 @@ export function Footer({ cta = t('Ready for an unforgettable day?') }: { cta?: s
         </div>
 
         <div>
-          <h5 className="text-sm font-semibold uppercase tracking-wide text-white/50">{t('Company')}</h5>
+          <h3 className="text-sm font-semibold uppercase tracking-wide text-white/50">{t('Company')}</h3>
           <ul className="mt-3 flex flex-col gap-2 text-sm text-white/80">
             {/* [v2 2026-07-27] `/nosotros` se partió en tres páginas; el footer
                 tiene que repetir la arquitectura del menú nuevo, no seguir
@@ -234,9 +234,9 @@ export function Footer({ cta = t('Ready for an unforgettable day?') }: { cta?: s
             Como columna hermana, las cuatro listas vuelven a arrancar a la
             misma altura. */}
         <div>
-          <h5 className="text-sm font-semibold uppercase tracking-wide text-white/50">
+          <h3 className="text-sm font-semibold uppercase tracking-wide text-white/50">
             {t('Work with us')}
-          </h5>
+          </h3>
           <ul className="mt-3 flex flex-col gap-2 text-sm text-white/80">
             {/* Los tres van a la MISMA página con distinto `?perfil=`; la
                 etiqueta sale tal cual de PERFILES_TRABAJO (data/trabaja.ts),
@@ -252,7 +252,7 @@ export function Footer({ cta = t('Ready for an unforgettable day?') }: { cta?: s
         </div>
 
         <div>
-          <h5 className="text-sm font-semibold uppercase tracking-wide text-white/50">{t('Bookings & help')}</h5>
+          <h3 className="text-sm font-semibold uppercase tracking-wide text-white/50">{t('Bookings & help')}</h3>
           <ul className="mt-3 flex flex-col gap-2 text-sm text-white/80">
             <li>
               {/* El enlace «Book now» del pie va al catálogo de tours. El que

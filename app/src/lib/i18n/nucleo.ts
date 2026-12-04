@@ -83,44 +83,81 @@ let pedido: IdiomaUI = 'en'
  *  sitio y el español se le da a quien lo trae en el navegador. Si el visitante
  *  elige a mano con el selector, manda su elección, por eso se mira primero el
  *  almacenamiento. (El 03/10 se había dejado la web solo en inglés.) */
+//
+// [2026-12-02, Samuel: «resuelve la estructura de URLs en español bajo /es/»,
+// a raíz de la Auditoría SEO de Miguel (Google solo veía la versión en inglés:
+// una sola URL por página y el idioma decidido por el navegador)] AHORA EL
+// IDIOMA LO DICE LA URL, Y SOLO LA URL: /es/… es español, todo lo demás es
+// inglés. Ni localStorage ni el idioma del navegador: así cada idioma tiene su
+// URL indexable, el HTML prerenderizado ya llega en su idioma (sin parpadeo) y
+// un enlace compartido abre en el idioma en que se compartió. El inglés sigue
+// en la raíz, sin prefijo, como idioma por defecto.
+export const PREFIJO_ES = '/es'
+
+/** ¿Esta ruta (pathname) es de la web en español? */
+export function esRutaES(ruta: string): boolean {
+  return ruta === PREFIJO_ES || ruta.startsWith(`${PREFIJO_ES}/`)
+}
+
+/** La misma página en el otro idioma: '/tours' ↔ '/es/tours', '/' ↔ '/es/'. */
+export function rutaEnIdioma(ruta: string, idioma: IdiomaUI): string {
+  const base = esRutaES(ruta) ? ruta.slice(PREFIJO_ES.length) || '/' : ruta
+  if (idioma === 'en') return base
+  return base === '/' ? `${PREFIJO_ES}/` : `${PREFIJO_ES}${base}`
+}
+
 function inicial(): IdiomaUI {
   if (typeof window === 'undefined') return 'en'
-  try {
-    const guardado = window.localStorage.getItem(CLAVE)
-    if (guardado === 'en' || guardado === 'es') return guardado
-  } catch {
-    // Safari en privado tira al leer localStorage. No es motivo para no pintar
-    // la web: se cae al idioma del navegador.
-  }
-  const navegador = [...(navigator.languages ?? []), navigator.language].filter(Boolean)
-  return navegador.some((c) => c.toLowerCase().startsWith('es')) ? 'es' : 'en'
+  return esRutaES(window.location.pathname) ? 'es' : 'en'
 }
 
 actual = inicial()
 if (typeof document !== 'undefined') document.documentElement.lang = actual
 
+// Quien eligió español antes del 02/12 lo tenía guardado aquí. Ya no manda (la
+// URL sí); se borra para que no quede un dato que nadie lee.
+try {
+  if (typeof window !== 'undefined') window.localStorage.removeItem(CLAVE)
+} catch {
+  /* Safari en privado: nada que borrar */
+}
+
 export function idiomaUI(): IdiomaUI {
   return actual
 }
 
-export function fijaIdiomaUI(idioma: IdiomaUI) {
+/** Solo para pintar en Node (scripts/prerender.mjs): fija el idioma de la
+ *  ruta que se va a pintar, con su diccionario ya cargado. No toca
+ *  `document` ni la URL, que allí no existen. */
+export async function fijaIdiomaServidor(idioma: IdiomaUI): Promise<void> {
+  if (idioma === 'es') await cargaES()
+  actual = idioma
+  pedido = idioma
+}
+
+/** Cambia el idioma de la web: lleva a la MISMA página en el otro idioma
+ *  ('/tours/coral-quest' ↔ '/es/tours/coral-quest') y remonta la app (ver
+ *  proveedor.tsx), sin recargar. `desdeHistorial`: el cambio lo ha hecho el
+ *  botón «atrás» del navegador, la URL ya es la nueva. */
+export function fijaIdiomaUI(idioma: IdiomaUI, desdeHistorial = false) {
   pedido = idioma
   if (idioma === actual) return
   // [2026-12-01] Español sin diccionario todavía: se pide y se cambia al
   // llegar. Si mientras tanto el visitante vuelve a inglés, gana lo último.
   if (idioma === 'es' && !ES) {
     void cargaES().then(() => {
-      if (pedido === 'es') fijaIdiomaUI('es')
+      if (pedido === 'es') fijaIdiomaUI('es', desdeHistorial)
     })
     return
   }
-  actual = idioma
-  try {
-    window.localStorage.setItem(CLAVE, idioma)
-  } catch {
-    // Sin persistencia se pierde la elección al recargar; el cambio de ahora
-    // sí se aplica, que es lo que el visitante acaba de pedir.
+  // La URL cambia JUSTO antes de avisar: el router que se monta después (con
+  // su `basename`, ver main.tsx) la lee ya nueva. El router viejo no se entera
+  // de un pushState, así que no llega a ver una URL que no es suya.
+  if (!desdeHistorial && typeof window !== 'undefined' && window.history) {
+    const { pathname, search, hash } = window.location
+    window.history.pushState(null, '', rutaEnIdioma(pathname, idioma) + search + hash)
   }
+  actual = idioma
   // `lang` no es cosmética: de ella dependen el corrector del navegador, los
   // lectores de pantalla (pronuncian «Saona» distinto en EN y ES) y el guionado
   // de los textos largos.
@@ -173,6 +210,15 @@ function vigilaAlTraductor() {
 // «Traducir» en Chrome, se le sirve NUESTRO español (escrito a mano) en vez del
 // automático.
 vigilaAlTraductor()
+
+// [2026-12-02] «Atrás» después de cambiar de idioma: la URL vuelve a la del
+// otro idioma y la web la sigue.
+if (typeof window !== 'undefined') {
+  window.addEventListener('popstate', () => {
+    const delaUrl: IdiomaUI = esRutaES(window.location.pathname) ? 'es' : 'en'
+    if (delaUrl !== actual) fijaIdiomaUI(delaUrl, true)
+  })
+}
 
 /** Traduce un texto de la interfaz. Si no está en el diccionario devuelve el
  *  inglés tal cual — deliberadamente, ver la cabecera. */

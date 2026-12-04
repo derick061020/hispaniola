@@ -76,6 +76,10 @@ export function FiestaOnDeckPage({ slug }: { slug: 'fiesta-on-deck-afro' | 'fies
   return (
     <div className={`fod-${fiesta.marca} overflow-x-clip bg-fod-fondo`}>
       <Meta titulo={`Fiesta on Deck ${fiesta.nombre}`} descripcion={fiesta.metaDescripcion} ruta={`/events/${slug}`} />
+      {/* [2026-12-02, Samuel: Accesibilidad ~100 en Lighthouse] La página no tenía <main>:
+         Lighthouse (landmark-one-main) pedía exactamente uno. Envuelve del hero al
+         contenido; el Footer queda fuera, como landmark propio. */}
+      <main>
       <HeroFod fiesta={fiesta} />
       <CintaFod items={fiesta.cinta} banderas={esLatin} />
       <CuatroFod fiesta={fiesta} />
@@ -100,6 +104,7 @@ export function FiestaOnDeckPage({ slug }: { slug: 'fiesta-on-deck-afro' | 'fies
       {esLatin ? <JergaFod fiesta={fiesta} /> : <DiaRealFod fiesta={fiesta} />}
       <BuenoSaberFod />
       <CierreFod fiesta={fiesta} desde={paquetes[0].precioBase} />
+      </main>
       {/* [2026-11-25, Sr. Fernando] El pie de la marca, no el de Hispaniola: ver PieFod. */}
       <PieFod fiesta={fiesta} />
     </div>

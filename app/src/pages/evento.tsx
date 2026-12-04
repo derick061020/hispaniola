@@ -130,6 +130,10 @@ export function EventoPage() {
         imagen={`/fotos/${evento.foto}.webp`}
         imagenAlt={evento.fotoAlt}
       />
+      {/* [2026-12-02, Samuel: Accesibilidad ~100 en Lighthouse] La página no tenía <main>:
+         Lighthouse (landmark-one-main) pedía exactamente uno. Envuelve del hero al
+         contenido; el Footer queda fuera, como landmark propio. */}
+      <main>
 
       {/* HeroInterna compartido con la home y la ficha de tour — mismo
           box redondeado, mismo video de marca, Header DENTRO del box
@@ -435,6 +439,7 @@ export function EventoPage() {
           patrón que «También te puede gustar» de la ficha de tour
           (PLAN-INTERNAS-V2.md §C4). Muestra los OTROS 2 eventos. */}
       <OtrasOcasiones slugActual={evento.slug} />
+      </main>
 
       <Footer />
 

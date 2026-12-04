@@ -43,7 +43,7 @@ function Plato({ p }: { p: PlatoComida }) {
   return (
     <li>
       {p.ninos ? (
-        <span className="inline-flex items-center gap-1 text-xs font-semibold text-premium-oro-oscuro">
+        <span className="inline-flex items-center gap-1 text-xs font-semibold text-premium-oro-texto">
           <Baby className="size-3.5" aria-hidden="true" />
           {t('Kids')} · {nombreTour('coral-quest')}
         </span>
@@ -173,7 +173,7 @@ export function MenusV3() {
                   incluye={
                     <>
                       <RotuloZona>{t('Includes')}</RotuloZona>
-                      {premium.bajada ? <p className="mt-3 text-xs font-semibold text-premium-oro-oscuro">{premium.bajada}</p> : null}
+                      {premium.bajada ? <p className="mt-3 text-xs font-semibold text-premium-oro-texto">{premium.bajada}</p> : null}
                       <PlatosPlegables platos={premium.platos} />
                       <NotaVeda />
                     </>

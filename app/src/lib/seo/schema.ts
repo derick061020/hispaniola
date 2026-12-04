@@ -1,11 +1,16 @@
-import { idiomaUI } from '@/lib/i18n'
+import { idiomaUI, rutaEnIdioma } from '@/lib/i18n'
 // Constructores de datos estructurados (schema.org). Todo sale de src/data/*
 // — nunca se inventa un dato que el sitio no muestre ya en algún lado.
 import { CONTACTO } from '@/data/home'
 import type { Tour } from '@/data/home'
 import type { FichaTour, PreguntaTour } from '@/data/tours'
+import { DOMINIO } from './dominio'
 
-const SITIO = () => window.location.origin
+// [2026-12-02, Auditoría SEO] El dominio definitivo, no el del navegador: ver lib/seo/dominio.ts.
+const SITIO = () => DOMINIO
+// [2026-12-02, URLs /es/] Las URL de PÁGINA (no las de fotos) en el idioma que se pinta:
+// el Product de /es/tours/coral-quest apunta a /es/tours/coral-quest.
+const pagina = (ruta: string) => `${DOMINIO}${rutaEnIdioma(ruta, idiomaUI())}`
 
 /** Organización — se monta una vez, en la home. Coordenadas y dirección
  *  parseadas de CONTACTO (data/home.ts), no re-tecleadas. */
@@ -62,7 +67,7 @@ export function schemaTour(tour: Tour, ficha?: FichaTour) {
     name: tour.nombre,
     description: tour.descripcionCorta,
     image: `${SITIO()}/fotos/${tour.foto}.webp`,
-    url: `${SITIO()}/tours/${tour.slug}`,
+    url: `${pagina(`/tours/${tour.slug}`)}`,
     aggregateRating: {
       '@type': 'AggregateRating',
       ratingValue: String(tour.rating),
@@ -87,7 +92,7 @@ export function schemaTour(tour: Tour, ficha?: FichaTour) {
           price: String(precioPublicado),
           priceCurrency: 'USD',
           availability: 'https://schema.org/InStock',
-          url: `${SITIO()}/tours/${tour.slug}`,
+          url: `${pagina(`/tours/${tour.slug}`)}`,
         })
       }
     }
@@ -123,7 +128,7 @@ export function schemaTour(tour: Tour, ficha?: FichaTour) {
               price: String(tour.precioLight),
               priceCurrency: 'USD',
               availability: 'https://schema.org/InStock',
-              url: `${SITIO()}/tours/${tour.slug}`,
+              url: `${pagina(`/tours/${tour.slug}`)}`,
             },
             {
               '@type': 'Offer',
@@ -131,7 +136,7 @@ export function schemaTour(tour: Tour, ficha?: FichaTour) {
               price: String(tour.precioNino),
               priceCurrency: 'USD',
               availability: 'https://schema.org/InStock',
-              url: `${SITIO()}/tours/${tour.slug}`,
+              url: `${pagina(`/tours/${tour.slug}`)}`,
             },
           ],
         },
@@ -144,7 +149,7 @@ export function schemaTour(tour: Tour, ficha?: FichaTour) {
         price: String(tour.precioLight),
         priceCurrency: 'USD',
         availability: 'https://schema.org/InStock',
-        url: `${SITIO()}/tours/${tour.slug}`,
+        url: `${pagina(`/tours/${tour.slug}`)}`,
       },
     }
   }
@@ -187,7 +192,7 @@ export function schemaListado(nombre: string, items: { nombre: string; ruta: str
       '@type': 'ListItem',
       position: i + 1,
       name: item.nombre,
-      url: `${SITIO()}${item.ruta}`,
+      url: pagina(item.ruta),
     })),
   }
 }

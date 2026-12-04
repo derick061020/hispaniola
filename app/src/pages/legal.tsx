@@ -22,6 +22,10 @@ export function LegalPage() {
   return (
     <div>
       <Meta titulo={doc.nombre} descripcion={doc.intro ?? `${doc.nombre} · Hispaniola Aquatic Adventures`}ruta={`/legal/${doc.slug}`} indexable={false} />
+      {/* [2026-12-02, Samuel: Accesibilidad ~100 en Lighthouse] La página no tenía <main>:
+         Lighthouse (landmark-one-main) pedía exactamente uno. Envuelve del hero al
+         contenido; el Footer queda fuera, como landmark propio. */}
+      <main>
       <HeroInterna ctaHref="/tours">
         <CabeceraLegal doc={doc} />
       </HeroInterna>
@@ -29,6 +33,7 @@ export function LegalPage() {
       <div className="mx-auto max-w-contenido px-5 py-12 sm:px-10 lg:py-16">
         <CuerpoLegal doc={doc} />
       </div>
+      </main>
 
       <Footer />
     </div>

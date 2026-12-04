@@ -76,6 +76,14 @@ export const Boton = forwardRef<HTMLAnchorElement | HTMLButtonElement, Props>(fu
     return <Link ref={ref as Ref<HTMLAnchorElement>} className={clases} {...(props as LinkProps)} />
   }
   if (props.href !== undefined) {
+    // [2026-12-02, URLs /es/] Un destino INTERNO ('/tours', '/#tours') va por
+    // <Link>: es el mismo <a> con la misma clase (no cambia nada a la vista),
+    // pero el router le pone /es/ delante en la web en español. Con un <a>
+    // plano, el «Book now» de /es/… llevaba a la página en inglés.
+    const { href, ...resto } = props as AnchorHTMLAttributes<HTMLAnchorElement> & { href: string }
+    if (/^\/(?!\/)/.test(href) && !/\.\w{2,5}($|[?#])/.test(href)) {
+      return <Link ref={ref as Ref<HTMLAnchorElement>} className={clases} to={href} {...(resto as Omit<LinkProps, 'to'>)} />
+    }
     return <a ref={ref as Ref<HTMLAnchorElement>} className={clases} {...(props as AnchorHTMLAttributes<HTMLAnchorElement>)} />
   }
   return (

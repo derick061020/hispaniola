@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import { useEffect, useRef, useState } from 'react'
 import { Header } from '@/components/home/header'
 import { useDevFlag } from '@/dev/use-dev-flag'
+import { useVideoDiferido } from '@/lib/use-video-diferido'
 
 // Hero compartido de las páginas internas (PLAN-INTERNAS-V2.md §C1) — ficha
 // de tour y landing de evento. Reproduce el lenguaje del hero de la home
@@ -88,6 +89,11 @@ export function HeroInterna({
   children: ReactNode
 }) {
   const videoRef = useRef<HTMLVideoElement>(null)
+  // [2026-12-02, PageSpeed móvil de las fichas] El vídeo entra como en la home
+  // (home/hero.tsx): tras la carga en escritorio y con la primera interacción
+  // en móvil. Hasta entonces se ve la <img> del poster, igual que antes. Con
+  // <source> en el JSX el móvil bajaba hero.mp4 compitiendo con el LCP.
+  useVideoDiferido(videoRef, '/video/hero.mp4', 'tras-carga')
 
   // [dev-mode] ?dev-hero-interna=pausado congela el video en el poster —
   // igual mecánica que ?dev-hero=poster en el hero de la home: es el frame
@@ -145,19 +151,33 @@ export function HeroInterna({
               className="absolute inset-0 size-full rounded-hero object-cover"
             />
           ) : (
+            <>
+            {/* [2026-12-02, PageSpeed móvil de las fichas] Mismo arreglo que
+                home/hero.tsx: el poster pasa a ser una <img> DEBAJO del vídeo
+                y el <video> ya no lleva `poster`. Se ve igual (el vídeo es
+                transparente hasta su primer fotograma y entonces la tapa).
+                Con el poster en el <video>, Lighthouse tomaba el vídeo como LCP
+                y en /tours/coral-quest móvil daba 11,2 s. */}
+            <img
+              src="/fotos/hero-video-poster.webp"
+              alt=""
+              aria-hidden="true"
+              width={1600}
+              height={900}
+              fetchPriority="high"
+              className="absolute inset-0 size-full rounded-hero object-cover"
+            />
             <video
               ref={videoRef}
               className="absolute inset-0 size-full rounded-hero object-cover"
-              poster="/fotos/hero-video-poster.webp"
               autoPlay={!reducirMovimiento && !pausado}
               muted
               loop
               playsInline
-              preload="metadata"
+              preload="none"
               aria-hidden="true"
-            >
-              <source src="/video/hero.mp4" type="video/mp4" />
-            </video>
+            />
+            </>
           )}
           <div className="absolute inset-0 bg-overlay-hero" />
           <div

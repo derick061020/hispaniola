@@ -22,6 +22,10 @@ export function TrabajaConNosotrosPage() {
         descripcion={t('Activity providers, content creators and affiliates: tell us who you are and let’s talk. We reply on WhatsApp within 24 hours.')}
         ruta="/careers"
       />
+      {/* [2026-12-02, Samuel: Accesibilidad ~100 en Lighthouse] La página no tenía <main>:
+         Lighthouse (landmark-one-main) pedía exactamente uno. Envuelve del hero al
+         contenido; el Footer queda fuera, como landmark propio. */}
+      <main>
       <HeroInterna ctaHref="/tours">
         <CabeceraTrabaja />
       </HeroInterna>
@@ -29,6 +33,7 @@ export function TrabajaConNosotrosPage() {
       <div className="mx-auto max-w-contenido px-5 py-12 sm:px-10 lg:py-16">
         <FormularioTrabaja />
       </div>
+      </main>
 
       <Footer />
     </div>

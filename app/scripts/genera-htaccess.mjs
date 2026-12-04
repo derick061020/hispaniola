@@ -9,12 +9,26 @@
  *  es lo que garantiza que las dos configuraciones no se separen nunca: si se
  *  añade un redirect en `vercel.json`, aparece solo en el `.htaccess`.
  */
-import { copyFileSync, readFileSync, writeFileSync } from 'node:fs'
+import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { dirname, join } from 'node:path'
 
 const raiz = join(dirname(fileURLToPath(import.meta.url)), '..')
 const vercel = JSON.parse(readFileSync(join(raiz, 'vercel.json'), 'utf8'))
+
+// [2026-12-02, Auditoría SEO] Las rutas que se pintan SOLO en el navegador
+// (sin HTML prerenderizado). Regex de Apache, sin la barra inicial. El resto
+// de rutas sin fichero dan 404. Si se añade una ruta así en App.tsx, va aquí
+// y en los `rewrites` de vercel.json.
+const RUTAS_SPA = [
+  'book/.+',
+  'my-booking',
+  'account',
+  'events/[^/]+/thank-you',
+  'fundaciones',
+  'blog/[^/]+',
+  'legal/[^/]+',
+]
 
 const lineas = [
   '# GENERADO por scripts/genera-htaccess.mjs a partir de vercel.json.',
@@ -64,10 +78,52 @@ for (const r of fotos) {
 
 lineas.push(
   '',
-  '# --- SPA: toda ruta que no sea un fichero real la pinta React ---',
+  // [2026-12-02, Samuel: «Agentic Browsing» 100 en Lighthouse 13] Los
+  // ficheros que leen agentes y rastreadores NO pasan por la regla SPA. Antes,
+  // `/.well-known/ai-catalog.json` (y cualquier otra ruta de /.well-known que
+  // no existiera) devolvía la web entera con 200 text/html, y Lighthouse lo da
+  // por un catálogo roto («Malformed JSON»). Si el fichero existe se sirve tal
+  // cual (p. ej. el de Apple Pay de /.well-known); si no, 404 de verdad.
+  '# --- Ficheros para agentes y rastreadores: reales o 404, nunca la SPA ---',
   'RewriteCond %{REQUEST_FILENAME} !-f',
-  'RewriteCond %{REQUEST_FILENAME} !-d',
-  'RewriteRule "^" "/index.html" [L]',
+  'RewriteRule "^(\\.well-known/|robots\\.txt$|sitemap\\.xml$|llms\\.txt$)" - [R=404,L]',
+  '',
+  // [2026-12-02, Auditoría SEO de Miguel: «cualquier URL inexistente responde
+  // 200 y el navegador la lleva a la home. No hay 404 real» y «todas las URL
+  // devuelven el mismo HTML vacío»] Desde hoy cada página indexable tiene su
+  // propio HTML prerenderizado (scripts/prerender.mjs): /tours/coral-quest
+  // sirve dist/tours/coral-quest.html. Con barra final, el mismo fichero (el
+  // canonical dice cuál es la buena).
+  '# --- Paginas prerenderizadas: /ruta -> /ruta.html (sin redireccion) ---',
+  // [2026-12-02, URLs /es/] La home española es dist/es/index.html: /es y /es/
+  // la sirven sin redirección (el canonical dice /es/).
+  'RewriteRule "^es/?$" "/es/index.html" [L]',
+  'RewriteCond %{REQUEST_FILENAME} !-f',
+  'RewriteCond %{REQUEST_FILENAME}.html -f',
+  'RewriteRule "^(.+)$" "/$1.html" [L]',
+  'RewriteCond %{REQUEST_URI} "^/(.+)/$"',
+  'RewriteCond %{DOCUMENT_ROOT}/%1.html -f',
+  'RewriteRule "^" "/%1.html" [L]',
+  '',
+  // Lo que NO se prerenderiza porque depende de quien lo abre (el funnel de
+  // reserva, la zona del cliente, las de gracias) o porque llega de Odoo
+  // después del build (artículos nuevos del blog): la SPA de siempre, con 200.
+  // [2026-12-02] La SPA sale de app.html, no de index.html: index.html es ya
+  // solo la home, con su cabecera prerenderizada.
+  '# --- SPA: solo las rutas que pinta React en el navegador (app.html) ---',
+  'RewriteCond %{REQUEST_FILENAME} !-f',
+  // [2026-12-02, URLs /es/] Las mismas, también bajo /es/.
+  `RewriteRule "^(es/)?(${RUTAS_SPA.join('|')})/?$" "/app.html" [L]`,
+  '',
+  // Todo lo demás que no sea un fichero real: 404 de verdad (ErrorDocument,
+  // abajo). El cuerpo es la SPA, que sigue mandando a la persona a la home
+  // (decisión de Samuel del 2026-09-14), pero el rastreador ya recibe un 404.
+  '# --- Cabeceras de seguridad ---',
+  '# [2026-12-02, Auditoria SEO] HSTS: el navegador no vuelve a intentar http.',
+  '# Sin includeSubDomains ni preload: no se sabe que subdominios hay.',
+  '<IfModule mod_headers.c>',
+  '  Header always set Strict-Transport-Security "max-age=31536000"',
+  '</IfModule>',
   '',
   '# --- Cache ---',
   '# Los ficheros de /assets llevan hash en el nombre: cachearlos un ano es',
@@ -81,13 +137,14 @@ lineas.push(
   '</IfModule>',
   '# [2026-12-01] /assets lleva ademas su PROPIO .htaccess (1 ano + immutable,',
   '# lo escribe este mismo script): ver el comentario de abajo del todo.',
-  '<FilesMatch "^index\\.html$">',
+  // [2026-12-02] Todos los .html: desde el prerender cada ruta tiene el suyo.
+  '<FilesMatch "\\.html$">',
   '  <IfModule mod_headers.c>',
   '    Header set Cache-Control "no-cache, must-revalidate"',
   '  </IfModule>',
   '</FilesMatch>',
   '',
-  'ErrorDocument 404 /index.html',
+  'ErrorDocument 404 /app.html',
   '',
 )
 
@@ -125,7 +182,17 @@ writeFileSync(
 // el .htaccess. Es una copia literal del index (la SPA resuelve la ruta en el
 // navegador), asi que tiene que regenerarse en CADA build o serviria el JS
 // viejo a quien caiga en una URL inexistente.
-copyFileSync(join(raiz, 'dist', 'index.html'), join(raiz, 'dist', '404.html'))
+// [2026-12-02] Copia de app.html (el HTML de la SPA sin prerender), no de
+// index.html, que ahora es solo la home.
+copyFileSync(join(raiz, 'dist', 'app.html'), join(raiz, 'dist', '404.html'))
+
+// [2026-12-02] En /.well-known, un 404 de texto plano y no la web: lo que
+// llega aquí es un agente buscando un fichero, no una persona.
+mkdirSync(join(raiz, 'dist', '.well-known'), { recursive: true })
+writeFileSync(
+  join(raiz, 'dist', '.well-known', '.htaccess'),
+  ['# Generado por scripts/genera-htaccess.mjs — no editar a mano.', 'ErrorDocument 404 "Not Found"', ''].join('\n'),
+)
 
 console.log(
   `.htaccess + 404.html generados: ${vercel.redirects.length} redirecciones + ${fotos.length} fotos renombradas + SPA + cache`,

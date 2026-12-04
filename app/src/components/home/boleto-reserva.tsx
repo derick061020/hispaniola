@@ -118,7 +118,7 @@ export function BoletoReserva({
                   (10px) ya no basta — el sello va girado −8°, su esquina alta
                   sube ~9px sobre su caja. mt-3 le da ese aire justo. */}
               <div className="mt-3 flex justify-end pr-2">
-                <p className="boleto-sello inline-block px-3.5 py-1.5 text-eyebrow font-bold uppercase tracking-[0.12em] text-aqua-dark opacity-85">
+                <p className="boleto-sello inline-block px-3.5 py-1.5 text-eyebrow font-bold uppercase tracking-[0.12em] text-aqua-dark">
                   {t('Direct booking')}
                 </p>
               </div>

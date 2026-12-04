@@ -46,7 +46,14 @@ export function TripulacionBarcoPage() {
         titulo={t('Crew (variant: the boat as an index)')}
         descripcion={t('Comparison variant of the Crew page: the team is filtered by tapping the boat plan instead of the department chips.')}
         ruta="/crew-boat"
+        // [2026-12-02, Auditoría SEO de Miguel: «/crew-boat, variante interna, indexable»]
+        // noindex, y el servidor ya no la prerenderiza (responde 404 al rastreador).
+        indexable={false}
       />
+      {/* [2026-12-02, Samuel: Accesibilidad ~100 en Lighthouse] La página no tenía <main>:
+         Lighthouse (landmark-one-main) pedía exactamente uno. Envuelve del hero al
+         contenido; el Footer queda fuera, como landmark propio. */}
+      <main>
       <HeroInterna ctaHref="/tours">
         <CabeceraInterna
           eyebrow={EQUIPO_PAGINA.eyebrow}
@@ -70,6 +77,7 @@ export function TripulacionBarcoPage() {
           </div>
         </div>
       </div>
+      </main>
 
       <Footer />
     </div>

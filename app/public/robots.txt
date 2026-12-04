@@ -21,5 +21,10 @@ Disallow: /book/
 Disallow: /my-booking
 Disallow: /account
 Disallow: /fundaciones
+# [2026-12-02] Lo mismo en la web en español (/es/).
+Disallow: /es/book/
+Disallow: /es/my-booking
+Disallow: /es/account
+Disallow: /es/fundaciones
 
 Sitemap: https://hispaniolaaquaticadventures.com/sitemap.xml
