@@ -1,0 +1,2 @@
+# Generado por scripts/genera-htaccess.mjs — no editar a mano.
+ErrorDocument 404 "Not Found"

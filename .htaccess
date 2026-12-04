@@ -8,51 +8,51 @@ RewriteEngine On
 RewriteCond %{HTTP_HOST} ^www\.hispaniolaaquaticadventures\.com$ [NC]
 RewriteRule ^ https://hispaniolaaquaticadventures.com%{REQUEST_URI} [R=301,L]
 
-# --- 57 redirecciones de las URLs viejas en espanol ---
+# --- 67 redirecciones de las URLs viejas en espanol ---
 RewriteRule "^tours/semi-private-premium/?$" "/tours/caribbean-escape" [R=301,L]
 RewriteRule "^book/semi-private-premium/?$" "/book/caribbean-escape" [R=301,L]
 RewriteRule "^book/semi-private-premium/thank-you/?$" "/book/caribbean-escape/thank-you" [R=301,L]
 RewriteRule "^tours/coral/?$" "/tours/coral-quest" [R=301,L]
 RewriteRule "^book/coral/?$" "/book/coral-quest" [R=301,L]
 RewriteRule "^book/coral/thank-you/?$" "/book/coral-quest/thank-you" [R=301,L]
-RewriteRule "^tours/semi-privado/?$" "/tours/caribbean-escape" [R=301,L]
-RewriteRule "^tours/charter-privado/?$" "/tours/private-charter" [R=301,L]
-RewriteRule "^tours/isla-saona/?$" "/tours/saona-island" [R=301,L]
+RewriteRule "^tours/semi-privado/?$" "/es/tours/caribbean-escape" [R=301,L]
+RewriteRule "^tours/charter-privado/?$" "/es/tours/private-charter" [R=301,L]
+RewriteRule "^tours/isla-saona/?$" "/es/tours/saona-island" [R=301,L]
 RewriteRule "^tours/snorkel-lovers/?$" "/tours/coral-quest" [R=301,L]
 RewriteRule "^book/snorkel-lovers/?$" "/book/coral-quest" [R=301,L]
 RewriteRule "^book/snorkel-lovers/thank-you/?$" "/book/coral-quest/thank-you" [R=301,L]
-RewriteRule "^eventos/bodas/gracias/?$" "/events/weddings/thank-you" [R=301,L]
-RewriteRule "^eventos/empresas/gracias/?$" "/events/corporate/thank-you" [R=301,L]
-RewriteRule "^eventos/bodas/?$" "/events/weddings" [R=301,L]
-RewriteRule "^eventos/empresas/?$" "/events/corporate" [R=301,L]
-RewriteRule "^reservar/semi-privado/gracias/?$" "/book/caribbean-escape/thank-you" [R=301,L]
-RewriteRule "^reservar/charter-privado/gracias/?$" "/book/private-charter/thank-you" [R=301,L]
-RewriteRule "^reservar/isla-saona/gracias/?$" "/book/saona-island/thank-you" [R=301,L]
-RewriteRule "^reservar/semi-privado/?$" "/book/caribbean-escape" [R=301,L]
-RewriteRule "^reservar/charter-privado/?$" "/book/private-charter" [R=301,L]
-RewriteRule "^reservar/isla-saona/?$" "/book/saona-island" [R=301,L]
-RewriteRule "^legal/politica-de-cancelacion/?$" "/legal/cancellation-policy" [R=301,L]
-RewriteRule "^legal/privacidad/?$" "/legal/privacy" [R=301,L]
-RewriteRule "^legal/terminos/?$" "/legal/terms" [R=301,L]
-RewriteRule "^sostenibilidad/?$" "/competitive-advantage" [R=301,L]
-RewriteRule "^ventaja-competitiva/?$" "/competitive-advantage" [R=301,L]
-RewriteRule "^nosotros/?$" "/crew" [R=301,L]
-RewriteRule "^tripulacion/?$" "/crew" [R=301,L]
-RewriteRule "^instalaciones/?$" "/facilities" [R=301,L]
-RewriteRule "^flota/?$" "/fleet" [R=301,L]
-RewriteRule "^comida-y-bar/?$" "/food-and-bar" [R=301,L]
-RewriteRule "^fundacion/?$" "/foundation" [R=301,L]
-RewriteRule "^guias/?$" "/guides" [R=301,L]
-RewriteRule "^agentes-de-viaje/?$" "/travel-agents" [R=301,L]
-RewriteRule "^trabaja-con-nosotros/?$" "/careers" [R=301,L]
-RewriteRule "^por-que-reservar/?$" "/why-book-direct" [R=301,L]
-RewriteRule "^reserva-directa/?$" "/why-book-direct" [R=301,L]
-RewriteRule "^contacto/?$" "/contact" [R=301,L]
-RewriteRule "^mi-reserva/?$" "/my-booking" [R=301,L]
-RewriteRule "^reservar/:slug/gracias/?$" "/book/:slug/thank-you" [R=301,L]
-RewriteRule "^reservar/:slug/?$" "/book/:slug" [R=301,L]
-RewriteRule "^eventos/:slug/gracias/?$" "/events/:slug/thank-you" [R=301,L]
-RewriteRule "^eventos/:slug/?$" "/events/:slug" [R=301,L]
+RewriteRule "^eventos/bodas/gracias/?$" "/es/events/weddings/thank-you" [R=301,L]
+RewriteRule "^eventos/empresas/gracias/?$" "/es/events/corporate/thank-you" [R=301,L]
+RewriteRule "^eventos/bodas/?$" "/es/events/weddings" [R=301,L]
+RewriteRule "^eventos/empresas/?$" "/es/events/corporate" [R=301,L]
+RewriteRule "^reservar/semi-privado/gracias/?$" "/es/book/caribbean-escape/thank-you" [R=301,L]
+RewriteRule "^reservar/charter-privado/gracias/?$" "/es/book/private-charter/thank-you" [R=301,L]
+RewriteRule "^reservar/isla-saona/gracias/?$" "/es/book/saona-island/thank-you" [R=301,L]
+RewriteRule "^reservar/semi-privado/?$" "/es/book/caribbean-escape" [R=301,L]
+RewriteRule "^reservar/charter-privado/?$" "/es/book/private-charter" [R=301,L]
+RewriteRule "^reservar/isla-saona/?$" "/es/book/saona-island" [R=301,L]
+RewriteRule "^legal/politica-de-cancelacion/?$" "/es/legal/cancellation-policy" [R=301,L]
+RewriteRule "^legal/privacidad/?$" "/es/legal/privacy" [R=301,L]
+RewriteRule "^legal/terminos/?$" "/es/legal/terms" [R=301,L]
+RewriteRule "^sostenibilidad/?$" "/es/competitive-advantage" [R=301,L]
+RewriteRule "^ventaja-competitiva/?$" "/es/competitive-advantage" [R=301,L]
+RewriteRule "^nosotros/?$" "/es/crew" [R=301,L]
+RewriteRule "^tripulacion/?$" "/es/crew" [R=301,L]
+RewriteRule "^instalaciones/?$" "/es/facilities" [R=301,L]
+RewriteRule "^flota/?$" "/es/fleet" [R=301,L]
+RewriteRule "^comida-y-bar/?$" "/es/food-and-bar" [R=301,L]
+RewriteRule "^fundacion/?$" "/es/foundation" [R=301,L]
+RewriteRule "^guias/?$" "/es/guides" [R=301,L]
+RewriteRule "^agentes-de-viaje/?$" "/es/travel-agents" [R=301,L]
+RewriteRule "^trabaja-con-nosotros/?$" "/es/careers" [R=301,L]
+RewriteRule "^por-que-reservar/?$" "/es/why-book-direct" [R=301,L]
+RewriteRule "^reserva-directa/?$" "/es/why-book-direct" [R=301,L]
+RewriteRule "^contacto/?$" "/es/contact" [R=301,L]
+RewriteRule "^mi-reserva/?$" "/es/my-booking" [R=301,L]
+RewriteRule "^reservar/:slug/gracias/?$" "/es/book/:slug/thank-you" [R=301,L]
+RewriteRule "^reservar/:slug/?$" "/es/book/:slug" [R=301,L]
+RewriteRule "^eventos/:slug/gracias/?$" "/es/events/:slug/thank-you" [R=301,L]
+RewriteRule "^eventos/:slug/?$" "/es/events/:slug" [R=301,L]
 RewriteRule "^index\.php/?$" "/" [R=301,L,QSD]
 RewriteRule "^private-catamaran-charter-excursion\.php/?$" "/tours/private-charter" [R=301,L,QSD]
 RewriteRule "^semi-private-catamaran-excursion\.php/?$" "/tours/caribbean-escape" [R=301,L,QSD]
@@ -60,12 +60,22 @@ RewriteRule "^party-boat\.php/?$" "/events/party-boat" [R=301,L,QSD]
 RewriteRule "^weddings\.php/?$" "/events/weddings" [R=301,L,QSD]
 RewriteRule "^contact\.php/?$" "/contact" [R=301,L,QSD]
 RewriteRule "^private-saona-island-excursion\.php/?$" "/tours/saona-island" [R=301,L,QSD]
-RewriteRule "^semi-private-snorkeling-catamaran-excursion-puntacana\.php/?$" "/tours/coral-quest" [R=301,L,QSD]
+RewriteRule "^semi-private-snorkeling-catamaran-excursion-puntacana\.php/?$" "/tours/caribbean-escape" [R=301,L,QSD]
 RewriteRule "^tips-for-punta-cana-snorkeling-and-sailing\.php/?$" "/guides" [R=301,L,QSD]
 RewriteRule "^private-catamaran-snorkeling-excursion-puntacana\.php/?$" "/tours/private-charter" [R=301,L,QSD]
-RewriteRule "^educational-snorkeling-for-snorkel-lovers\.php/?$" "/tours/caribbean-escape" [R=301,L,QSD]
+RewriteRule "^educational-snorkeling-for-snorkel-lovers\.php/?$" "/tours/coral-quest" [R=301,L,QSD]
 RewriteRule "^about-hispaniola\.php/?$" "/competitive-advantage" [R=301,L,QSD]
 RewriteRule "^events-party-boat-puntacana\.php/?$" "/events/party-boat" [R=301,L,QSD]
+RewriteRule "^pevents-party-boat-puntacana\.php/?$" "/events/party-boat" [R=301,L,QSD]
+RewriteRule "^why-book-with-us\.php/?$" "/why-book-direct" [R=301,L,QSD]
+RewriteRule "^competitive-advantage\.php/?$" "/competitive-advantage" [R=301,L,QSD]
+RewriteRule "^sustainability\.php/?$" "/competitive-advantage" [R=301,L,QSD]
+RewriteRule "^mice\.php/?$" "/events/corporate" [R=301,L,QSD]
+RewriteRule "^frequently-asked-questions\.php/?$" "/faq" [R=301,L,QSD]
+RewriteRule "^travel-agent-registration\.php/?$" "/travel-agents" [R=301,L,QSD]
+RewriteRule "^webres\.php/?$" "/tours" [R=301,L,QSD]
+RewriteRule "^excursion-booking\.php/?$" "/tours" [R=301,L,QSD]
+RewriteRule "^mi-cuenta/?$" "/es/account" [R=301,L]
 
 # --- 155 fotos renombradas (Guia SEO de fotografias, 27/11) ---
 RewriteRule "^fotos/ev-corporate-1\.webp$" "/fotos/corporate-catamaran-event-punta-cana.webp" [R=301,L]
@@ -224,10 +234,29 @@ RewriteRule "^fotos/weddings-1\.webp$" "/fotos/couple-coconuts-beach-catamaran-p
 RewriteRule "^fotos/weddings-2-v2\.webp$" "/fotos/group-toast-beach-signs-punta-cana.webp" [R=301,L]
 RewriteRule "^fotos/weddings-4-v2\.webp$" "/fotos/natural-pool-crowd-catamarans-punta-cana.webp" [R=301,L]
 
-# --- SPA: toda ruta que no sea un fichero real la pinta React ---
+# --- Ficheros para agentes y rastreadores: reales o 404, nunca la SPA ---
 RewriteCond %{REQUEST_FILENAME} !-f
-RewriteCond %{REQUEST_FILENAME} !-d
-RewriteRule "^" "/index.html" [L]
+RewriteRule "^(\.well-known/|robots\.txt$|sitemap\.xml$|llms\.txt$)" - [R=404,L]
+
+# --- Paginas prerenderizadas: /ruta -> /ruta.html (sin redireccion) ---
+RewriteRule "^es/?$" "/es/index.html" [L]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME}.html -f
+RewriteRule "^(.+)$" "/$1.html" [L]
+RewriteCond %{REQUEST_URI} "^/(.+)/$"
+RewriteCond %{DOCUMENT_ROOT}/%1.html -f
+RewriteRule "^" "/%1.html" [L]
+
+# --- SPA: solo las rutas que pinta React en el navegador (app.html) ---
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule "^(es/)?(book/.+|my-booking|account|events/[^/]+/thank-you|fundaciones|blog/[^/]+|legal/[^/]+)/?$" "/app.html" [L]
+
+# --- Cabeceras de seguridad ---
+# [2026-12-02, Auditoria SEO] HSTS: el navegador no vuelve a intentar http.
+# Sin includeSubDomains ni preload: no se sabe que subdominios hay.
+<IfModule mod_headers.c>
+  Header always set Strict-Transport-Security "max-age=31536000"
+</IfModule>
 
 # --- Cache ---
 # Los ficheros de /assets llevan hash en el nombre: cachearlos un ano es
@@ -241,10 +270,10 @@ RewriteRule "^" "/index.html" [L]
 </IfModule>
 # [2026-12-01] /assets lleva ademas su PROPIO .htaccess (1 ano + immutable,
 # lo escribe este mismo script): ver el comentario de abajo del todo.
-<FilesMatch "^index\.html$">
+<FilesMatch "\.html$">
   <IfModule mod_headers.c>
     Header set Cache-Control "no-cache, must-revalidate"
   </IfModule>
 </FilesMatch>
 
-ErrorDocument 404 /index.html
+ErrorDocument 404 /app.html

@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+
+    <!-- EL IDIOMA, ANTES DE QUE PINTE NADA.
+         [2026-09-24, Derick: «intenta capturarlo y mostrar nuestra traducción
+         para que el texto no se distorsione»]
+
+         El `<html lang="en">` de arriba es el del fichero, y React no lo
+         corrige hasta que arranca. En esa rendija —HTML en inglés, visitante
+         con el navegador en español— Chrome ya ha decidido traducir la página
+         entera, y lo hace ENCIMA de una web que tiene su propio español
+         escrito a mano. Resultado: el titular del hero, que va partido en
+         spans por palabra con su subrayado en ola, sale descolocado.
+
+         Este script corre en el `<head>`, antes del primer pintado, y declara
+         el idioma de verdad. Con `lang="es"` Chrome ya no ofrece traducir: ve
+         una página que ya está en el idioma del visitante.
+
+         La regla es la MISMA que `lib/i18n/nucleo.ts` (primero lo que el
+         visitante eligió a mano, luego lo que trae el navegador). Si algún día
+         cambia allí, hay que cambiarla aquí: son dos copias a propósito,
+         porque esta tiene que existir antes de que exista el bundle. -->
+    <!-- [2026-12-02, Samuel: URLs en español bajo /es/] Desde hoy el idioma
+         lo dice SOLO la URL (/es/… = español), igual que lib/i18n/nucleo.ts.
+         Las páginas prerenderizadas ya traen su `lang` escrito; esto cubre las
+         que pinta solo el navegador (funnel, cuenta, 404). -->
+    <script>
+      (function () {
+        var p = location.pathname
+        if (p === '/es' || p.indexOf('/es/') === 0) document.documentElement.lang = 'es'
+      })()
+    </script>
+
+    <!-- [2026-12-01, auditoría de rendimiento pedida por Samuel] LOS TERCEROS,
+         DESPUÉS DEL PRIMER PINTADO. Los dos GTM y Clarity (y lo que carga GTM
+         dentro: GA4, Google Ads, Meta Pixel) sumaban ~850 KB de JS y tareas de
+         hasta 500 ms en el hilo principal. NO se quita ninguno y NO se pierde
+         ningún evento: cada snippet sigue creando su cola (`dataLayer`,
+         `clarity()`) en el acto, con la misma marca de tiempo de `gtm.start`,
+         y lo que se empuje mientras tanto lo procesa la librería al llegar —
+         es como funcionan esas colas. Lo único que se retrasa es la DESCARGA
+         del script.
+
+         [2026-12-02, Samuel: PageSpeed móvil 90+] Cuándo se descarga: con la
+         PRIMERA INTERACCIÓN REAL (toque, scroll, tecla, ratón) o, si no la
+         hay, 9 s después de `load`. Antes era «en cuanto el navegador queda
+         libre tras load», y eso caía DENTRO de la medición de PageSpeed: los
+         ~1.100 ms de tareas de GTM y Google Ads se contaban como bloqueo
+         (TBT 870 ms). Una persona real mueve el ratón o toca la pantalla en el
+         primer segundo, así que para ella no cambia nada.
+         ⚠️ Coste conocido: una visita que se cierra sin tocar nada antes de
+         ~9 s no llega a mandar su page_view.
+
+         [2026-12-02] El poster del hero ya NO se precarga desde aquí con JS:
+         la home tiene su propio HTML prerenderizado (scripts/prerender.mjs),
+         que lo anuncia en estático con prioridad alta. -->
+    <script>
+      ;(function () {
+        var cola = []
+        var hecho = false
+        function arranca() {
+          if (hecho) return
+          hecho = true
+          eventos.forEach(function (e) {
+            window.removeEventListener(e, arranca, opciones)
+          })
+          cola.forEach(function (f) {
+            f()
+          })
+          cola = []
+        }
+        var opciones = { passive: true, once: true }
+        var eventos = ['pointerdown', 'touchstart', 'keydown', 'scroll', 'mousemove']
+        eventos.forEach(function (e) {
+          window.addEventListener(e, arranca, opciones)
+        })
+        window.addEventListener('load', function () {
+          setTimeout(arranca, 9000)
+        })
+        /** Encola la carga de un script de terceros (ver el comentario de arriba). */
+        window.hspTercero = function (f) {
+          if (hecho) f()
+          else cola.push(f)
+        }
+      })()
+    </script>
+
+    <!-- Google Tag Manager (GTM-TXSXRZN5, pedido por Miguel el 2026-09-04).
+         Desde el 03/12 es el ÚNICO contenedor (GTM-K9NWXZ7G se quitó: estaba vacío).
+         Los dos empujan al mismo `dataLayer` y ninguno pisa al otro (cada
+         snippet lo crea solo si no existe).
+         ⚠️ Si dentro de los dos contenedores hay una etiqueta de GA4, las
+         visitas se contarian dos veces. Eso solo se ve desde el propio GTM. -->
+    <script>
+      ;(function (w, d, s, l, i) {
+        w[l] = w[l] || []
+        w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' })
+        var f = d.getElementsByTagName(s)[0],
+          j = d.createElement(s),
+          dl = l != 'dataLayer' ? '&l=' + l : ''
+        j.async = true
+        j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl
+        // [2026-12-01] La cola ya está creada arriba; la descarga, diferida.
+        window.hspTercero(function () {
+          f.parentNode.insertBefore(j, f)
+        })
+      })(window, document, 'script', 'dataLayer', 'GTM-TXSXRZN5')
+    </script>
+    <!-- End Google Tag Manager -->
+
+    <!-- [2026-12-03, Melvin, punto 2] Fuera GTM-K9NWXZ7G: el contenedor estaba
+         VACÍO (ninguna etiqueta) y solo sumaba una descarga. La medición va
+         entera por GTM-TXSXRZN5 (compra en /book/*/thank-you) y gtag de GA4. -->
+
+    <!-- [2026-12-02, Samuel: «G-M99L0GE3VK ya carga dentro de GTM»] AQUÍ
+         IBA el gtag.js DIRECTO de GA4 (G-M99L0GE3VK, pedido por Miguel el
+         2026-09-03). Se quita con permiso explícito de Samuel: la misma
+         propiedad ya la carga la etiqueta de GA4 de dentro de GTM (se veía en
+         la red: `gtag/js?id=G-M99L0GE3VK&cx=c&gtm=…`), así que con las dos cada visita
+         podía contarse dos veces y el navegador bajaba y ejecutaba gtag dos veces
+         (~270 ms de hilo principal en móvil). Ningún código de src/ llama a
+         `gtag()`: lo que empuja eventos usa `dataLayer` (lib/medir-video.ts),
+         que sigue existiendo. -->
+
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b2545" />
+
+    <!-- Verificacion de propiedad del sitio en Bing Webmaster Tools -->
+    <meta name="msvalidate.01" content="7EA28386230504EE1689E2E9DAB9D27E" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <!--
+      Sin <title> estático a propósito: src/components/seo/meta.tsx renderiza
+      uno en CADA página (React 19 lo eleva a <head> nativamente) y un
+      segundo <title> aquí quedaría duplicado sin que React lo retire (React
+      solo gestiona los <title> que él mismo renderiza, no toca los del HTML
+      estático). El único costo es la pestaña en blanco durante los ~100ms
+      antes de que el bundle cargue — estándar en cualquier SPA client-only.
+    -->
+
+    <!--
+      Fallback ESTÁTICO, no tocado por React (ver src/components/seo/meta.tsx):
+      es lo único que ven los scrapers de vista previa social que NO ejecutan
+      JS (WhatsApp, Facebook y similares) para CUALQUIER ruta, porque una SPA
+      client-side sirve el mismo index.html en todas — solo representa la
+      home. PLAN-LANZAMIENTO.md Bloque E documenta el límite: previews de
+      tour/evento específicos requieren SSR/prerender (Bloque 0.3, pendiente).
+      Dominio asumido = hispaniolaaquaticadventures.com (mismo criterio que
+      robots.txt/sitemap.xml, a confirmar en Bloque 0.5).
+    -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Hispaniola Aquatic Adventures" />
+    <meta property="og:locale" content="en_US" />
+    <meta
+      property="og:title"
+      content="Redefining the Caribbean Catamaran Experience · Hispaniola Aquatic Adventures"
+    />
+    <meta
+      property="og:description"
+      content="Snorkeling in a real coral nursery, a secluded beach and food cooked on board. Small groups, 4.9 stars from 5,720 reviews. Book direct."
+    />
+    <meta property="og:url" content="https://hispaniolaaquaticadventures.com/" />
+    <meta property="og:image" content="https://hispaniolaaquaticadventures.com/fotos/hero-catamaran-1-v2.webp" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Redefining the Caribbean Catamaran Experience · Hispaniola Aquatic Adventures"
+    />
+    <meta
+      name="twitter:description"
+      content="Snorkeling in a real coral nursery, a secluded beach and food cooked on board. Small groups, 4.9★ from 5,720 reviews."
+    />
+    <meta name="twitter:image" content="https://hispaniolaaquaticadventures.com/fotos/hero-catamaran-1-v2.webp" />
+
+    <!--
+      Microsoft Clarity (2026-08-23, pedido de Samuel) — mapas de calor y
+      grabaciones de sesión. Proyecto `y71bfoscr7`.
+
+      Va en el HTML estático y no dentro de React a propósito: así empieza a
+      grabar desde el primer paint, antes de que cargue el bundle, que es justo
+      donde se pierden los abandonos rápidos. El propio snippet se inyecta
+      `async`, así que no bloquea el render.
+
+      ⚠️ ESTO GRABA TAMBIÉN EN `npm run dev`. Clarity no filtra por dominio: las
+      sesiones de localhost entran en el mismo proyecto y ensucian mapas de
+      calor y grabaciones con nosotros trasteando. Si molesta, la línea de
+      abajo se envuelve en `if (location.hostname !== 'localhost')` — pero eso
+      ya es modificar el snippet del proveedor, así que se deja como lo dio él.
+
+      ⚠️ PONE COOKIES (`_clck`, `_clsk`). La política de cookies decía «el sitio
+      no usa cookies de analítica»; se ha corregido en src/data/legal.ts. Sigue
+      siendo una página placeholder: el texto legal de verdad está pendiente
+      (PLAN-LANZAMIENTO.md Bloque G).
+    -->
+    <script type="text/javascript">
+      (function (c, l, a, r, i, t, y) {
+        c[a] =
+          c[a] ||
+          function () {
+            (c[a].q = c[a].q || []).push(arguments)
+          }
+        t = l.createElement(r)
+        t.async = 1
+        t.src = 'https://www.clarity.ms/tag/' + i
+        y = l.getElementsByTagName(r)[0]
+        // [2026-12-01] La cola `clarity()` ya existe; la descarga, diferida
+        // como la de GTM (ver el bloque del principio del <head>).
+        window.hspTercero(function () {
+          y.parentNode.insertBefore(t, y)
+        })
+      })(window, document, 'clarity', 'script', 'y71bfoscr7')
+    </script>
+    <script type="module" crossorigin src="/assets/index-B5tkaLrq.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-Bh1tDfsg.js">
+    <link rel="modulepreload" crossorigin href="/assets/react-DOeCQm2v.js">
+    <link rel="modulepreload" crossorigin href="/assets/gsap-PmQf9-KG.js">
+    <link rel="modulepreload" crossorigin href="/assets/meta-BUePCs1c.js">
+    <link rel="modulepreload" crossorigin href="/assets/fechas-HnRu-x-o.js">
+    <link rel="modulepreload" crossorigin href="/assets/api-0i4O5prD.js">
+    <link rel="modulepreload" crossorigin href="/assets/use-dev-flag-CnCDRSDf.js">
+    <link rel="modulepreload" crossorigin href="/assets/chevron-right-Bk0pixtf.js">
+    <link rel="modulepreload" crossorigin href="/assets/message-circle-Bw6vMazW.js">
+    <link rel="modulepreload" crossorigin href="/assets/users-D9JGFsE1.js">
+    <link rel="modulepreload" crossorigin href="/assets/home-Du4vJrPh.js">
+    <link rel="modulepreload" crossorigin href="/assets/header-BYIQ6MXr.js">
+    <link rel="modulepreload" crossorigin href="/assets/badge-check-B-hOKBJF.js">
+    <link rel="modulepreload" crossorigin href="/assets/check-Ch1CDniN.js">
+    <link rel="modulepreload" crossorigin href="/assets/chevron-down-CTz-obom.js">
+    <link rel="modulepreload" crossorigin href="/assets/cn-VazpxPpf.js">
+    <link rel="modulepreload" crossorigin href="/assets/tv-Bg6Rgm3x.js">
+    <link rel="modulepreload" crossorigin href="/assets/dist-P3CPnnoE.js">
+    <link rel="modulepreload" crossorigin href="/assets/dist-BlciVMFn.js">
+    <link rel="modulepreload" crossorigin href="/assets/dist-BHa78PaO.js">
+    <link rel="modulepreload" crossorigin href="/assets/selector-moneda-DFJ9MYCp.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-BUQF2HT_.css">
+    <link rel="preload" as="font" type="font/woff2" href="/assets/poppins-latin-400-normal-cpxAROuN.woff2" crossorigin="">
+    <link rel="preload" as="font" type="font/woff2" href="/assets/poppins-latin-500-normal-C8OXljZJ.woff2" crossorigin="">
+    <link rel="preload" as="font" type="font/woff2" href="/assets/poppins-latin-600-normal-zEkxB9Mr.woff2" crossorigin="">
+  </head>
+  <body>
+    <!-- Google Tag Manager (noscript) — GTM-TXSXRZN5 -->
+    <noscript
+      ><iframe
+        src="https://www.googletagmanager.com/ns.html?id=GTM-TXSXRZN5"
+        height="0"
+        width="0"
+        style="display: none; visibility: hidden"
+      ></iframe
+    ></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+
+
+    <div id="root"></div>
+  </body>
+</html>

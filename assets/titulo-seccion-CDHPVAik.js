@@ -1,1 +1,0 @@
-import{t as e}from"./react-Dws3642k.js";var t=e();function n({children:e}){return(0,t.jsx)(`h2`,{className:`font-display text-h3 font-semibold text-navy`,children:e})}export{n as t};

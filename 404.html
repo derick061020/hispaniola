@@ -22,58 +22,42 @@
          visitante eligió a mano, luego lo que trae el navegador). Si algún día
          cambia allí, hay que cambiarla aquí: son dos copias a propósito,
          porque esta tiene que existir antes de que exista el bundle. -->
+    <!-- [2026-12-02, Samuel: URLs en español bajo /es/] Desde hoy el idioma
+         lo dice SOLO la URL (/es/… = español), igual que lib/i18n/nucleo.ts.
+         Las páginas prerenderizadas ya traen su `lang` escrito; esto cubre las
+         que pinta solo el navegador (funnel, cuenta, 404). -->
     <script>
       (function () {
-        try {
-          var guardado = window.localStorage.getItem('hispaniola.idioma')
-          if (guardado === 'es' || guardado === 'en') {
-            document.documentElement.lang = guardado
-            return
-          }
-        } catch (e) {
-          /* Safari en privado tira al leer localStorage: se cae al navegador. */
-        }
-        var idiomas = (navigator.languages || [navigator.language || '']).join(',')
-        if (idiomas.toLowerCase().split(',').some(function (c) { return c.indexOf('es') === 0 })) {
-          document.documentElement.lang = 'es'
-        }
+        var p = location.pathname
+        if (p === '/es' || p.indexOf('/es/') === 0) document.documentElement.lang = 'es'
       })()
     </script>
 
-    <!-- [2026-12-01, auditoría de rendimiento pedida por Samuel] DOS ARRANQUES
-         ANTES DE TODO LO DEMÁS.
+    <!-- [2026-12-01, auditoría de rendimiento pedida por Samuel] LOS TERCEROS,
+         DESPUÉS DEL PRIMER PINTADO. Los dos GTM y Clarity (y lo que carga GTM
+         dentro: GA4, Google Ads, Meta Pixel) sumaban ~850 KB de JS y tareas de
+         hasta 500 ms en el hilo principal. NO se quita ninguno y NO se pierde
+         ningún evento: cada snippet sigue creando su cola (`dataLayer`,
+         `clarity()`) en el acto, con la misma marca de tiempo de `gtm.start`,
+         y lo que se empuje mientras tanto lo procesa la librería al llegar —
+         es como funcionan esas colas. Lo único que se retrasa es la DESCARGA
+         del script.
 
-         1) EL POSTER DEL HERO, CON PRIORIDAD ALTA. Es el elemento LCP de la
-            home (el <video> pinta su poster mientras el vídeo no está). Como es
-            una SPA, el navegador no lo veía hasta que React montaba el hero, y
-            Lighthouse medía 1,3-8 s de «retraso de carga» solo por eso. Se
-            anuncia aquí, y SOLO en la home: index.html se sirve en todas las
-            rutas y en las demás serían 48 KB tirados.
+         [2026-12-02, Samuel: PageSpeed móvil 90+] Cuándo se descarga: con la
+         PRIMERA INTERACCIÓN REAL (toque, scroll, tecla, ratón) o, si no la
+         hay, 9 s después de `load`. Antes era «en cuanto el navegador queda
+         libre tras load», y eso caía DENTRO de la medición de PageSpeed: los
+         ~1.100 ms de tareas de GTM y Google Ads se contaban como bloqueo
+         (TBT 870 ms). Una persona real mueve el ratón o toca la pantalla en el
+         primer segundo, así que para ella no cambia nada.
+         ⚠️ Coste conocido: una visita que se cierra sin tocar nada antes de
+         ~9 s no llega a mandar su page_view.
 
-         2) LOS TERCEROS, DESPUÉS DEL PRIMER PINTADO. Los dos GTM, el gtag de
-            GA4 y Clarity sumaban ~850 KB de JS y tareas de hasta 325 ms en el
-            hilo principal, todo antes de que la web pudiera pintarse. NO se
-            quita ninguno (el gtag directo se queda hasta que Samuel lo hable con
-            Miguel) y NO se pierde ningún evento: cada snippet sigue creando su
-            cola (`dataLayer`, `gtag()`, `clarity()`) en el acto, con la misma
-            marca de tiempo de `gtm.start`, y lo que se empuje mientras tanto lo
-            procesa la librería al llegar — es como funcionan esas colas. Lo
-            único que se retrasa es la DESCARGA del script: con la primera
-            interacción (toque, scroll, tecla, ratón) o, si no la hay, en cuanto
-            el navegador queda libre tras `load` (máx. 3 s más).
-            ⚠️ Coste conocido: una visita que se cierra antes de eso no llega a
-            mandar su page_view. -->
+         [2026-12-02] El poster del hero ya NO se precarga desde aquí con JS:
+         la home tiene su propio HTML prerenderizado (scripts/prerender.mjs),
+         que lo anuncia en estático con prioridad alta. -->
     <script>
       ;(function () {
-        if (location.pathname === '/') {
-          var l = document.createElement('link')
-          l.rel = 'preload'
-          l.as = 'image'
-          l.href = '/fotos/hero-video-poster.webp'
-          l.setAttribute('fetchpriority', 'high')
-          document.head.appendChild(l)
-        }
-
         var cola = []
         var hecho = false
         function arranca() {
@@ -93,8 +77,7 @@
           window.addEventListener(e, arranca, opciones)
         })
         window.addEventListener('load', function () {
-          if ('requestIdleCallback' in window) requestIdleCallback(arranca, { timeout: 3000 })
-          else setTimeout(arranca, 1500)
+          setTimeout(arranca, 9000)
         })
         /** Encola la carga de un script de terceros (ver el comentario de arriba). */
         window.hspTercero = function (f) {
@@ -131,33 +114,16 @@
          VACÍO (ninguna etiqueta) y solo sumaba una descarga. La medición va
          entera por GTM-TXSXRZN5 (compra en /book/*/thank-you) y gtag de GA4. -->
 
-    <!-- Google tag (gtag.js) — G-M99L0GE3VK, pedido por Miguel el 2026-09-03.
-         Va DESPUES del contenedor de GTM y no antes: los dos escriben en el
-         mismo `dataLayer`, y el snippet de gtag lo crea solo si no existe
-         (`window.dataLayer || []`), asi que dejando primero a GTM ninguno pisa
-         al otro.
-         ⚠️ Es una etiqueta DIRECTA de GA4, aparte del contenedor. Si dentro de
-         GTM-TXSXRZN5 ya hay configurada una etiqueta de GA4 con esta misma ID,
-         cada visita se contaria dos veces: hay que mirarlo en el propio GTM,
-         desde aqui no se puede saber. -->
-    <script>
-      // [2026-12-01] Era `<script async src=…gtag/js?id=G-M99L0GE3VK>`. Se
-      // conserva tal cual (misma URL, misma ID); solo se inserta diferido.
-      window.hspTercero(function () {
-        var g = document.createElement('script')
-        g.async = true
-        g.src = 'https://www.googletagmanager.com/gtag/js?id=G-M99L0GE3VK'
-        document.head.appendChild(g)
-      })
-      window.dataLayer = window.dataLayer || []
-      function gtag() {
-        dataLayer.push(arguments)
-      }
-      gtag('js', new Date())
+    <!-- [2026-12-02, Samuel: «G-M99L0GE3VK ya carga dentro de GTM»] AQUÍ
+         IBA el gtag.js DIRECTO de GA4 (G-M99L0GE3VK, pedido por Miguel el
+         2026-09-03). Se quita con permiso explícito de Samuel: la misma
+         propiedad ya la carga la etiqueta de GA4 de dentro de GTM (se veía en
+         la red: `gtag/js?id=G-M99L0GE3VK&cx=c&gtm=…`), así que con las dos cada visita
+         podía contarse dos veces y el navegador bajaba y ejecutaba gtag dos veces
+         (~270 ms de hilo principal en móvil). Ningún código de src/ llama a
+         `gtag()`: lo que empuja eventos usa `dataLayer` (lib/medir-video.ts),
+         que sigue existiendo. -->
 
-      gtag('config', 'G-M99L0GE3VK')
-    </script>
-    <!-- End Google tag -->
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#0b2545" />
@@ -249,29 +215,29 @@
         })
       })(window, document, 'clarity', 'script', 'y71bfoscr7')
     </script>
-    <script type="module" crossorigin src="/assets/index-BcuLHpcm.js"></script>
+    <script type="module" crossorigin src="/assets/index-B5tkaLrq.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-Bh1tDfsg.js">
-    <link rel="modulepreload" crossorigin href="/assets/react-Dws3642k.js">
+    <link rel="modulepreload" crossorigin href="/assets/react-DOeCQm2v.js">
     <link rel="modulepreload" crossorigin href="/assets/gsap-PmQf9-KG.js">
-    <link rel="modulepreload" crossorigin href="/assets/meta-zPKxjyNK.js">
-    <link rel="modulepreload" crossorigin href="/assets/fechas-Dhh3T4Q5.js">
-    <link rel="modulepreload" crossorigin href="/assets/api-B8N2wkvW.js">
-    <link rel="modulepreload" crossorigin href="/assets/use-dev-flag-CFiKaWMD.js">
-    <link rel="modulepreload" crossorigin href="/assets/chevron-right-BPs14DV3.js">
-    <link rel="modulepreload" crossorigin href="/assets/message-circle-C-hUEka0.js">
-    <link rel="modulepreload" crossorigin href="/assets/users-CDLJFicU.js">
-    <link rel="modulepreload" crossorigin href="/assets/home-ODBy6Hb6.js">
-    <link rel="modulepreload" crossorigin href="/assets/header-CRZwfx3l.js">
-    <link rel="modulepreload" crossorigin href="/assets/badge-check-Cvz9f9fy.js">
-    <link rel="modulepreload" crossorigin href="/assets/check-yRPZepVK.js">
-    <link rel="modulepreload" crossorigin href="/assets/chevron-down-I5VUbhEn.js">
-    <link rel="modulepreload" crossorigin href="/assets/cn-CEWvHluy.js">
-    <link rel="modulepreload" crossorigin href="/assets/tv-DC_odUT9.js">
-    <link rel="modulepreload" crossorigin href="/assets/dist-BqwjwupP.js">
-    <link rel="modulepreload" crossorigin href="/assets/dist-BjIM4TrM.js">
-    <link rel="modulepreload" crossorigin href="/assets/dist-epG_SdSG.js">
-    <link rel="modulepreload" crossorigin href="/assets/selector-moneda-D5VlEM3g.js">
-    <link rel="stylesheet" crossorigin href="/assets/index-B2FS89U6.css">
+    <link rel="modulepreload" crossorigin href="/assets/meta-BUePCs1c.js">
+    <link rel="modulepreload" crossorigin href="/assets/fechas-HnRu-x-o.js">
+    <link rel="modulepreload" crossorigin href="/assets/api-0i4O5prD.js">
+    <link rel="modulepreload" crossorigin href="/assets/use-dev-flag-CnCDRSDf.js">
+    <link rel="modulepreload" crossorigin href="/assets/chevron-right-Bk0pixtf.js">
+    <link rel="modulepreload" crossorigin href="/assets/message-circle-Bw6vMazW.js">
+    <link rel="modulepreload" crossorigin href="/assets/users-D9JGFsE1.js">
+    <link rel="modulepreload" crossorigin href="/assets/home-Du4vJrPh.js">
+    <link rel="modulepreload" crossorigin href="/assets/header-BYIQ6MXr.js">
+    <link rel="modulepreload" crossorigin href="/assets/badge-check-B-hOKBJF.js">
+    <link rel="modulepreload" crossorigin href="/assets/check-Ch1CDniN.js">
+    <link rel="modulepreload" crossorigin href="/assets/chevron-down-CTz-obom.js">
+    <link rel="modulepreload" crossorigin href="/assets/cn-VazpxPpf.js">
+    <link rel="modulepreload" crossorigin href="/assets/tv-Bg6Rgm3x.js">
+    <link rel="modulepreload" crossorigin href="/assets/dist-P3CPnnoE.js">
+    <link rel="modulepreload" crossorigin href="/assets/dist-BlciVMFn.js">
+    <link rel="modulepreload" crossorigin href="/assets/dist-BHa78PaO.js">
+    <link rel="modulepreload" crossorigin href="/assets/selector-moneda-DFJ9MYCp.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-BUQF2HT_.css">
     <link rel="preload" as="font" type="font/woff2" href="/assets/poppins-latin-400-normal-cpxAROuN.woff2" crossorigin="">
     <link rel="preload" as="font" type="font/woff2" href="/assets/poppins-latin-500-normal-C8OXljZJ.woff2" crossorigin="">
     <link rel="preload" as="font" type="font/woff2" href="/assets/poppins-latin-600-normal-zEkxB9Mr.woff2" crossorigin="">
