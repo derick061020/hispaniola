@@ -1,0 +1,206 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@id": "https://hispaniolaaquaticadventures.com/#empresa",
+      "@type": "LocalBusiness",
+      "name": "Hispaniola Aquatic Adventures",
+      "legalName": "LAMY CATAMARAN TOURS COMPANY S.R.L",
+      "taxID": "130878161",
+      "url": "https://hispaniolaaquaticadventures.com/",
+      "telephone": "+18006570016",
+      "email": "info@hispaniolaaquaticadventures.com",
+      "description": {
+        "@language": "es",
+        "@value": "Hispaniola Aquatic Adventures es un operador de excursiones marítimas en Bávaro y Punta Cana, República Dominicana. Organizamos salidas compartidas de snorkel, chárteres privados en catamarán y excursiones a Isla Saona para parejas, familias y grupos. En nuestras salidas por Bávaro ofrecemos experiencias vinculadas al arrecife, el museo submarino y la restauración de corales."
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "C. P.º del Sol",
+        "addressLocality": "Punta Cana",
+        "addressRegion": "La Altagracia",
+        "postalCode": "23500",
+        "addressCountry": "DO"
+      },
+      "hasMap": "https://maps.app.goo.gl/iuu1EGaNYGCjhreC7",
+      "areaServed": {
+        "@type": "AdministrativeArea",
+        "name": "La Altagracia"
+      },
+      "hasOfferCatalog": {
+        "@id": "https://hispaniolaaquaticadventures.com/#excursiones"
+      },
+      "contactPoint": [
+        {
+          "@type": "ContactPoint",
+          "contactType": "reservations",
+          "url": "https://hispaniolaaquaticadventures.com/contact",
+          "telephone": "+18006570016",
+          "hoursAvailable": {
+            "@id": "https://hispaniolaaquaticadventures.com/#horario-reservas"
+          }
+        },
+        {
+          "@type": "ContactPoint",
+          "contactType": "reservations",
+          "url": "https://wa.me/18293052804",
+          "telephone": "+18293052804",
+          "hoursAvailable": {
+            "@id": "https://hispaniolaaquaticadventures.com/#horario-reservas"
+          }
+        }
+      ]
+    },
+    {
+      "@id": "https://hispaniolaaquaticadventures.com/#horario-reservas",
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": [
+        "https://schema.org/Monday",
+        "https://schema.org/Tuesday",
+        "https://schema.org/Wednesday",
+        "https://schema.org/Thursday",
+        "https://schema.org/Friday",
+        "https://schema.org/Saturday",
+        "https://schema.org/Sunday"
+      ],
+      "opens": "00:00",
+      "closes": "23:59"
+    },
+    {
+      "@id": "https://hispaniolaaquaticadventures.com/#website",
+      "@type": "WebSite",
+      "name": "Hispaniola Aquatic Adventures",
+      "url": "https://hispaniolaaquaticadventures.com/",
+      "inLanguage": [
+        "en",
+        "es"
+      ],
+      "publisher": {
+        "@id": "https://hispaniolaaquaticadventures.com/#empresa"
+      }
+    },
+    {
+      "@id": "https://hispaniolaaquaticadventures.com/#home",
+      "@type": "WebPage",
+      "name": "Hispaniola Aquatic Adventures",
+      "url": "https://hispaniolaaquaticadventures.com/",
+      "inLanguage": [
+        "en",
+        "es"
+      ],
+      "about": {
+        "@id": "https://hispaniolaaquaticadventures.com/#empresa"
+      },
+      "isPartOf": {
+        "@id": "https://hispaniolaaquaticadventures.com/#website"
+      },
+      "mainEntity": {
+        "@id": "https://hispaniolaaquaticadventures.com/#excursiones"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "contentUrl": "https://hispaniolaaquaticadventures.com/fotos/hero-video-poster.webp"
+      }
+    },
+    {
+      "@id": "https://hispaniolaaquaticadventures.com/#excursiones",
+      "@type": "OfferCatalog",
+      "name": "Excursiones y chárteres privados",
+      "numberOfItems": 4,
+      "itemListElement": [
+        {
+          "@type": "Offer",
+          "url": "https://hispaniolaaquaticadventures.com/tours/caribbean-escape",
+          "seller": {
+            "@id": "https://hispaniolaaquaticadventures.com/#empresa"
+          },
+          "itemOffered": {
+            "@id": "https://hispaniolaaquaticadventures.com/#caribbean-escape"
+          }
+        },
+        {
+          "@type": "Offer",
+          "url": "https://hispaniolaaquaticadventures.com/tours/coral-quest",
+          "seller": {
+            "@id": "https://hispaniolaaquaticadventures.com/#empresa"
+          },
+          "itemOffered": {
+            "@id": "https://hispaniolaaquaticadventures.com/#coral-quest"
+          }
+        },
+        {
+          "@type": "Offer",
+          "url": "https://hispaniolaaquaticadventures.com/tours/private-charter",
+          "seller": {
+            "@id": "https://hispaniolaaquaticadventures.com/#empresa"
+          },
+          "itemOffered": {
+            "@id": "https://hispaniolaaquaticadventures.com/#private-charter"
+          }
+        },
+        {
+          "@type": "Offer",
+          "url": "https://hispaniolaaquaticadventures.com/tours/saona-island",
+          "seller": {
+            "@id": "https://hispaniolaaquaticadventures.com/#empresa"
+          },
+          "itemOffered": {
+            "@id": "https://hispaniolaaquaticadventures.com/#saona-island"
+          }
+        }
+      ]
+    },
+    {
+      "@id": "https://hispaniolaaquaticadventures.com/#caribbean-escape",
+      "@type": "Service",
+      "name": "Caribbean Escape",
+      "url": "https://hispaniolaaquaticadventures.com/tours/caribbean-escape",
+      "description": {
+        "@language": "es",
+        "@value": "Excursión compartida en catamarán con snorkel en Bávaro."
+      },
+      "provider": {
+        "@id": "https://hispaniolaaquaticadventures.com/#empresa"
+      }
+    },
+    {
+      "@id": "https://hispaniolaaquaticadventures.com/#coral-quest",
+      "@type": "Service",
+      "name": "Coral Quest",
+      "url": "https://hispaniolaaquaticadventures.com/tours/coral-quest",
+      "description": {
+        "@language": "es",
+        "@value": "Excursión familiar de snorkel y conservación marina."
+      },
+      "provider": {
+        "@id": "https://hispaniolaaquaticadventures.com/#empresa"
+      }
+    },
+    {
+      "@id": "https://hispaniolaaquaticadventures.com/#private-charter",
+      "@type": "Service",
+      "name": "Private Charter",
+      "url": "https://hispaniolaaquaticadventures.com/tours/private-charter",
+      "description": {
+        "@language": "es",
+        "@value": "Chárter privado con selección de embarcación."
+      },
+      "provider": {
+        "@id": "https://hispaniolaaquaticadventures.com/#empresa"
+      }
+    },
+    {
+      "@id": "https://hispaniolaaquaticadventures.com/#saona-island",
+      "@type": "Service",
+      "name": "Saona Island",
+      "url": "https://hispaniolaaquaticadventures.com/tours/saona-island",
+      "description": {
+        "@language": "es",
+        "@value": "Excursión privada de día completo a Isla Saona."
+      },
+      "provider": {
+        "@id": "https://hispaniolaaquaticadventures.com/#empresa"
+      }
+    }
+  ]
+}

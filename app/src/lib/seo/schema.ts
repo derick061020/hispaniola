@@ -1,10 +1,10 @@
 import { idiomaUI, rutaEnIdioma } from '@/lib/i18n'
 // Constructores de datos estructurados (schema.org). Todo sale de src/data/*
 // — nunca se inventa un dato que el sitio no muestre ya en algún lado.
-import { CONTACTO } from '@/data/home'
 import type { Tour } from '@/data/home'
 import type { FichaTour, PreguntaTour } from '@/data/tours'
 import { DOMINIO } from './dominio'
+import schemaHomeMiguel from './schema-home-miguel.json'
 
 // [2026-12-02, Auditoría SEO] El dominio definitivo, no el del navegador: ver lib/seo/dominio.ts.
 const SITIO = () => DOMINIO
@@ -12,44 +12,23 @@ const SITIO = () => DOMINIO
 // el Product de /es/tours/coral-quest apunta a /es/tours/coral-quest.
 const pagina = (ruta: string) => `${DOMINIO}${rutaEnIdioma(ruta, idiomaUI())}`
 
-/** Organización — se monta una vez, en la home. Coordenadas y dirección
- *  parseadas de CONTACTO (data/home.ts), no re-tecleadas. */
+/** Organización — se monta una vez, en la home.
+ *  [2026-12-04, Miguel (Gerencia): «insertar esta etiqueta JSON en el head de la web
+ *  para indexar en las IA»] Es su @graph (LocalBusiness, horario, WebSite, WebPage,
+ *  catálogo de excursiones) tal cual lo mandó, aplicado por orden de Derick. A su
+ *  LocalBusiness se le suman logo, coordenadas y la valoración que ya publicaba la web
+ *  (mismo 4.9 / 5.720 de las fichas), para no perderlos. */
 export function schemaOrganizacion() {
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'TravelAgency',
-    name: 'Hispaniola Aquatic Adventures',
-    url: SITIO(),
-    image: `${SITIO()}/marca/logo.png`,
-    // [v3 2026-08-06] El sitio es en inglés (plan 01). Declararlo aquí evita
-    // que Google infiera el idioma solo del contenido.
-    // [2026-08-19] Y desde que el selector traduce de verdad, sigue al idioma
-    // que se está pintando: el JSON-LD tiene que describir la página que el
-    // rastreador está viendo, no la que había antes de pulsar el toggle.
-    inLanguage: idiomaUI(),
-    telephone: '+1-829-305-2804',
-    email: CONTACTO.email,
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: 'Calle P.º del Sol',
-      addressLocality: 'Punta Cana',
-      postalCode: '23500',
-      addressCountry: 'DO',
-    },
-    geo: {
-      '@type': 'GeoCoordinates',
-      latitude: 18.66974,
-      longitude: -68.401262,
-    },
-    // Mismo 4.9 / 5.720 reseñas que se muestra en las 4 fichas de tour y en
-    // la cinta de confianza de la home (data/home.ts TOURS + STATS) — no es
-    // un número aparte inventado para el schema.
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: '4.9',
-      reviewCount: '5720',
-    },
+  const datos = JSON.parse(JSON.stringify(schemaHomeMiguel)) as { '@graph': Record<string, unknown>[] }
+  const empresa = datos['@graph'].find((n) => n['@type'] === 'LocalBusiness')
+  if (empresa) {
+    Object.assign(empresa, {
+      image: `${SITIO()}/marca/logo.png`,
+      geo: { '@type': 'GeoCoordinates', latitude: 18.66974, longitude: -68.401262 },
+      aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.9', reviewCount: '5720' },
+    })
   }
+  return datos
 }
 
 /** Un tour bookeable (Product es el tipo con más soporte real de rich
