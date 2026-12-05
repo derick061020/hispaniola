@@ -673,10 +673,42 @@ function FlujoReserva({
     setPaso(siguienteDe(paso))
   }
 
-  const ctaPaso: { texto: string; habilitado: boolean; accion: () => void; cargando?: boolean } =
+  // [2026-12-05, Melvin: «en /book (iPhone) el botón fijo Continue aparece gris y al
+  // tocarlo no pasa nada; el formulario está 2 pantallas más abajo… de 5 clientes de los
+  // anuncios, ninguno dejó su correo»] Con datos sin rellenar, «Continue» ya no está
+  // muerto: lleva al primer campo que falta, lo enfoca y lo marca en coral.
+  const llevarAlQueFalta = () => {
+    const sec = document.getElementById('paso-contacto')
+    if (!sec) return
+    const candidatos: Array<Element | null> = [
+      // En el orden en que salen en pantalla: el correo va antes que el nombre.
+      contacto.email.trim() === '' ? sec.querySelector('input[type="email"]') : null,
+      !nombreCompletoValido(contacto.nombre) ? sec.querySelector('input[autocomplete="name"]') : null,
+      recogida.hotel.trim() === ''
+        ? sec.querySelector('[data-campo="hotel"] input, [data-campo="hotel"] button')
+        : null,
+    ]
+    const el = (candidatos.find(Boolean) as HTMLElement | undefined) ?? sec
+    const suave = !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    el.scrollIntoView({ block: 'center', behavior: suave ? 'smooth' : 'auto' })
+    window.setTimeout(() => (el as HTMLElement).focus?.({ preventScroll: true }), suave ? 400 : 0)
+    const marca = el.closest('[data-campo="hotel"]') ?? el
+    marca.classList.add('ring-2', 'ring-coral', 'rounded-lg')
+    window.setTimeout(() => marca.classList.remove('ring-2', 'ring-coral', 'rounded-lg'), 2500)
+  }
+
+  const ctaPaso: {
+    texto: string
+    habilitado: boolean
+    accion: () => void
+    cargando?: boolean
+    /** Si existe, el botón no se apaga: con datos a medias hace esto en vez de nada. */
+    alFaltar?: () => void
+  } =
     pasoActivo === 'contacto'
       ? {
           texto: 'Continue',
+          alFaltar: llevarAlQueFalta,
           habilitado:
             nombreCompletoValido(contacto.nombre) &&
             contacto.email.trim() !== '' &&
@@ -974,6 +1006,7 @@ function FlujoReserva({
                   />
                 </div>
                 <Continuar
+                  alFaltar={llevarAlQueFalta}
                   habilitado={
                     nombreCompletoValido(contacto.nombre) &&
                     contacto.email.trim() !== '' &&
@@ -1168,6 +1201,7 @@ function FlujoReserva({
         habilitado={ctaPaso.habilitado}
         cargando={ctaPaso.cargando}
         onAccion={ctaPaso.accion}
+        alFaltar={ctaPaso.alFaltar}
       />
     </div>
   )
@@ -1290,11 +1324,14 @@ function Continuar({
   habilitado,
   texto = t('Continue'),
   onClick,
+  alFaltar,
 }: {
   habilitado: boolean
   /** Texto del botón; el paso del menú lo cambia cuando se avanza sin elegir. */
   texto?: string
   onClick: () => void
+  /** [2026-12-05] Con datos a medias: llevar al campo que falta en vez de quedarse gris. */
+  alFaltar?: () => void
 }) {
   return (
     // [2026-08-21, auditoría móvil] `max-lg:hidden`: por debajo de lg este
@@ -1304,7 +1341,7 @@ function Continuar({
     // cuanto la sección crece. Los dos leen el MISMO descriptor (`ctaPaso`),
     // así que no pueden decir cosas distintas.
     <div className="mt-5 max-lg:hidden">
-      <FancyButton.Root variant="primary" disabled={!habilitado} onClick={onClick}>
+      <FancyButton.Root variant="primary" disabled={!habilitado && !alFaltar} onClick={habilitado ? onClick : alFaltar}>
         {texto}
       </FancyButton.Root>
     </div>

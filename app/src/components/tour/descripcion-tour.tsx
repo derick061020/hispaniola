@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { ChevronDown } from 'lucide-react'
+import { t } from '@/lib/i18n'
 
 // Descripción del tour con «leer más» (2026-07-17): la web aprobada trae una
 // descripción larga (varios párrafos) que no cabe entera sin empujar el
@@ -47,7 +48,7 @@ export function DescripcionTour({ parrafos, corta }: { parrafos?: string[]; cort
             aria-expanded={abierto}
             className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-aqua-dark transition-colors hover:text-aqua"
           >
-            {abierto ? 'Leer menos' : 'Leer más'}
+            {abierto ? t('Read less') : t('Read more')}
             <ChevronDown className={`size-4 transition-transform ${abierto ? 'rotate-180' : ''}`} aria-hidden="true" />
           </button>
         </>

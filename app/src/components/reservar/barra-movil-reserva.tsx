@@ -38,6 +38,7 @@ export function BarraMovilReserva({
   habilitado,
   cargando = false,
   onAccion,
+  alFaltar,
 }: {
   deposito: number
   total: number
@@ -47,6 +48,8 @@ export function BarraMovilReserva({
   /** Cobro en curso: rueda de carga y botón bloqueado hasta que Stripe conteste. */
   cargando?: boolean
   onAccion: () => void
+  /** [2026-12-05] Con datos a medias el botón no se queda gris y mudo: lleva al campo que falta. */
+  alFaltar?: () => void
 }) {
   // [2026-10-30, Samuel: seguir el PDF HAA-LEG-002 §6, «para confirmar la reserva se paga un depósito»]
   // Se fue `metodoPago`. La barra cambiaba a «Total, in cash · US$ X on the day»
@@ -66,8 +69,8 @@ export function BarraMovilReserva({
       <FancyButton.Root
         variant="primary"
         className="h-11 shrink-0"
-        disabled={!habilitado || cargando}
-        onClick={onAccion}
+        disabled={cargando || (!habilitado && !alFaltar)}
+        onClick={habilitado ? onAccion : alFaltar}
       >
         {cargando ? (
           // En móvil esta barra es el ÚNICO botón de pagar (el de dentro del

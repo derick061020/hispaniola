@@ -58,11 +58,14 @@ export function PasoRecogida({
       </div>
 
       <div className="flex flex-col gap-4">
-        <SelectorHotel
-          etiqueta={t('Hotel or pick-up point')}
-          value={datos.hotel}
-          onChange={(hotel) => onCambio({ hotel })}
-        />
+        {/* `data-campo`: el «Continue» de la barra móvil trae aquí si falta el hotel. */}
+        <div data-campo="hotel">
+          <SelectorHotel
+            etiqueta={t('Hotel or pick-up point')}
+            value={datos.hotel}
+            onChange={(hotel) => onCambio({ hotel })}
+          />
+        </div>
         <Campo
           etiqueta={t('Pick-up notes (optional)')}
           textarea

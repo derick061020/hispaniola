@@ -5,7 +5,7 @@ import { fusionarFicha, fusionarTarjeta } from '@/lib/api/fusion-catalogo'
 import { Footer } from '@/components/home/footer'
 import { HeroInterna } from '@/components/internas/hero-interna'
 import { CabeceraFicha } from '@/components/tour/cabecera-ficha'
-import { WidgetReserva } from '@/components/tour/widget-reserva'
+import { WidgetReserva, type ListoReserva } from '@/components/tour/widget-reserva'
 import { BarraMovilFicha } from '@/components/tour/barra-movil-ficha'
 import { Itinerario } from '@/components/tour/itinerario'
 import { IncluyeTour } from '@/components/tour/incluye-tour'
@@ -88,6 +88,8 @@ export function TourPage() {
   // número de personas del widget sin poder hacerlo. Ver `onPersonasChange`
   // en widget-reserva.tsx.
   const [personas, setPersonas] = useState<number | null>(null)
+  // [2026-12-05, Melvin] El «Continue» del widget, para que la barra móvil lo repita.
+  const [listo, setListo] = useState<ListoReserva | null>(null)
   // [2026-08-07, pedido de Samuel: «que el banner de add premium lobster sirva
   // para seleccionarlo en el widget»] CUARTO estado que sube aquí, y el primero
   // de doble sentido: lo escriben el panel de add-ons del widget (columna
@@ -435,6 +437,7 @@ export function TourPage() {
                 onVarianteChange={setVariante}
                 onPaqueteChange={setPaquete}
                 onPersonasChange={setPersonas}
+                onListoChange={setListo}
                 addOnsElegidos={addOnsElegidos}
                 onAddOnsChange={setAddOnsElegidos}
               />
@@ -461,6 +464,7 @@ export function TourPage() {
             : null
         }
         personas={personas}
+        listo={listo}
       />
     </div>
   )

@@ -100,6 +100,8 @@ type Props = {
    *  aplica según las personas que elijas en el widget» — y no lo hacía. Era
    *  una promesa falsa en pantalla, no solo una función que faltaba. */
   onPersonasChange?: (n: number) => void
+  /** [2026-12-05] Enlace y total del «Continue» cuando ya se puede reservar (o null). */
+  onListoChange?: (listo: ListoReserva | null) => void
   /** [2026-08-07] Los add-ons marcados. CUARTO estado que sube a la página, y
    *  el primero que es de DOBLE sentido: el panel de aquí los marca, pero la
    *  franja de la langosta del bloque de menú —columna izquierda— también, y
@@ -173,6 +175,20 @@ export function maxPersonasDe(tour: Tour, ficha: FichaTour): number {
 // Además el ticker ya es el lenguaje del widget de evento (misma pieza,
 // mismo componente en Figma), así que volver a él también deshace una
 // divergencia entre dos widgets que deberían ser hermanos.
+
+export type ListoReserva = { href: string; total: number }
+
+/** Hijo sin pintura: un hook aquí no cambia el nº de hooks del widget (que tiene
+ *  `return` tempranos). Publica el «listo para reservar» hacia la página. */
+function PublicaListo({ listo, onChange }: { listo: ListoReserva | null; onChange?: (l: ListoReserva | null) => void }) {
+  const href = listo?.href ?? null
+  const total = listo?.total ?? null
+  useEffect(() => {
+    onChange?.(href !== null && total !== null ? { href, total } : null)
+  }, [href, total, onChange])
+  useEffect(() => () => onChange?.(null), [onChange])
+  return null
+}
 
 function Caja({
   children,
@@ -305,6 +321,7 @@ export function WidgetReserva({
   onVarianteChange,
   onPaqueteChange,
   onPersonasChange,
+  onListoChange,
   addOnsElegidos,
   onAddOnsChange,
 }: Props) {
@@ -787,6 +804,52 @@ export function WidgetReserva({
     : paquete === 'premium' && tienePaquetes
       ? 'persona'
       : 'desde'
+
+  // [2026-12-05, Melvin: «la barra fija sigue en "Pick a date" después de elegir fecha»]
+  // El enlace al checkout se arma una vez y se publica a la barra móvil (`onListoChange`),
+  // para que diga «Continue · US$ total» y lleve al mismo sitio que este botón.
+  const hrefContinuar = `/book/${tour.slug}?${new URLSearchParams({
+                // Saona (subVariantes) manda `variante` en vez de `paquete` (no
+                // hay Light/Premium — el menú buffet es igual en las 3
+                // sub-variantes; lo que cambia es el BOTE). El funnel aún no
+                // conoce `variante` — cuando se desbloquee la frontera con el
+                // motor, leerá este param y hará la rama de sub-variante.
+                ...(tieneSubVariantes ? { variante: variante ?? '' } : { paquete }),
+                fecha: fecha ?? '',
+                horario: String(horario),
+                // Snorkel Lovers (tarifa dual, v3 2026-07-17): manda adultos y
+                // niños por separado, Y la suma como `personas` (compatibilidad
+                // con el funnel cuando se construya, que hoy lee `personas`).
+                ...(esDual
+                  ? {
+                      adultos: String(adultos),
+                      ninos: String(ninos),
+                      // [v2] Los bebés viajan al funnel aunque no paguen: la
+                      // tripulación necesita saber cuántos van a bordo
+                      // (chalecos, sillas). Solo se añade si hay alguno, para no
+                      // ensuciar la URL del caso normal.
+                      ...(bebes > 0 ? { bebes: String(bebes) } : {}),
+                      // [2026-09-04] El upgrade de menú de los niños viaja al
+                      // funnel como los bebés: solo si está pedido, para no
+                      // ensuciar la URL del caso normal. Sin esto, marcar la
+                      // casilla en la ficha no llegaba al checkout y Odoo
+                      // cobraba sin el salto.
+                      ...(ninosPremium ? { ninosPremium: '1' } : {}),
+                      personas: String(totalPersonas),
+                    }
+                  : { personas: String(personas) }),
+                // [2026-08-18] LOS ADD-ONS VIAJAN. No lo hacían: el álbum de
+                // US$ 20 y la langosta de US$ 30/pax se elegían aquí y
+                // desaparecían entre dos pantallas. Desde que la ficha cotiza
+                // contra Odoo eso además descuadraba el precio — la ficha los
+                // sumaba y el checkout no—, así que ya no es solo una compra
+                // perdida: son dos números distintos para la misma reserva.
+                ...(elegidosEfectivos.length > 0
+                  ? { addons: elegidosEfectivos.filter((id) => addOns.some((a) => a.id === id)).join(',') }
+                  : {}),
+              }).toString()}`
+  const listo = !subActiva?.soloConsulta && fecha !== null && total !== null
+    ? { href: hrefContinuar, total } : null
 
   return (
     <Caja premium={pielOscura} pieFijo>
@@ -1398,6 +1461,7 @@ export function WidgetReserva({
           Cediéndolo, el pie llega al borde real y el hueco bajo el botón lo
           pone él. */}
       <div className="widget-pie lg:sticky lg:bottom-0 lg:z-10 lg:-mx-5 lg:px-5 lg:pb-5 lg:pt-3">
+        <PublicaListo listo={listo} onChange={onListoChange} />
         {subActiva?.soloConsulta ? (
           // [2026-10-30, Blanka] Saona en catamarán: lo opera un tercero y la
           // reserva la hace la oficina. Ver `soloConsulta` en data/tours.ts.
@@ -1427,46 +1491,7 @@ export function WidgetReserva({
         ) : (
           <FancyButton.Root variant="primary" className="w-full" asChild>
             <Link
-              to={`/book/${tour.slug}?${new URLSearchParams({
-                // Saona (subVariantes) manda `variante` en vez de `paquete` (no
-                // hay Light/Premium — el menú buffet es igual en las 3
-                // sub-variantes; lo que cambia es el BOTE). El funnel aún no
-                // conoce `variante` — cuando se desbloquee la frontera con el
-                // motor, leerá este param y hará la rama de sub-variante.
-                ...(tieneSubVariantes ? { variante: variante ?? '' } : { paquete }),
-                fecha,
-                horario: String(horario),
-                // Snorkel Lovers (tarifa dual, v3 2026-07-17): manda adultos y
-                // niños por separado, Y la suma como `personas` (compatibilidad
-                // con el funnel cuando se construya, que hoy lee `personas`).
-                ...(esDual
-                  ? {
-                      adultos: String(adultos),
-                      ninos: String(ninos),
-                      // [v2] Los bebés viajan al funnel aunque no paguen: la
-                      // tripulación necesita saber cuántos van a bordo
-                      // (chalecos, sillas). Solo se añade si hay alguno, para no
-                      // ensuciar la URL del caso normal.
-                      ...(bebes > 0 ? { bebes: String(bebes) } : {}),
-                      // [2026-09-04] El upgrade de menú de los niños viaja al
-                      // funnel como los bebés: solo si está pedido, para no
-                      // ensuciar la URL del caso normal. Sin esto, marcar la
-                      // casilla en la ficha no llegaba al checkout y Odoo
-                      // cobraba sin el salto.
-                      ...(ninosPremium ? { ninosPremium: '1' } : {}),
-                      personas: String(totalPersonas),
-                    }
-                  : { personas: String(personas) }),
-                // [2026-08-18] LOS ADD-ONS VIAJAN. No lo hacían: el álbum de
-                // US$ 20 y la langosta de US$ 30/pax se elegían aquí y
-                // desaparecían entre dos pantallas. Desde que la ficha cotiza
-                // contra Odoo eso además descuadraba el precio — la ficha los
-                // sumaba y el checkout no—, así que ya no es solo una compra
-                // perdida: son dos números distintos para la misma reserva.
-                ...(elegidosEfectivos.length > 0
-                  ? { addons: elegidosEfectivos.filter((id) => addOns.some((a) => a.id === id)).join(',') }
-                  : {}),
-              }).toString()}`}
+              to={hrefContinuar}
             >
               {t('Continue ·')}{' '}{formatoDinero(total)}
             </Link>
@@ -1551,7 +1576,7 @@ export function WidgetReserva({
           className="inline-flex items-center gap-1.5 text-xs font-semibold text-navy-sub transition-colors hover:text-navy"
         >
           <Share2 className="size-4" aria-hidden="true" />
-          {copiado ? '¡Enlace copiado!' : 'Compartir'}
+          {copiado ? t('Link copied!') : t('Share')}
         </button>
       </div>
     </Caja>

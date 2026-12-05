@@ -5,6 +5,7 @@ import { formatoDinero, type Tour } from '@/data/home'
 import { type SubVarianteTour } from '@/data/tours'
 import { precioDeTramo, precioDesde, tramoDe } from '@/lib/tarifas'
 import { t, tp } from '@/lib/i18n'
+import type { ListoReserva } from '@/components/tour/widget-reserva'
 
 // Barra inferior fija de la ficha en móvil (wireframe A5) — el CTA persistente
 // que la home resolvió con su propio sticky (hero.tsx). Con la ficha entera de
@@ -40,12 +41,15 @@ export function BarraMovilFicha({
   tour,
   barco = null,
   personas = null,
+  listo = null,
 }: {
   tour: Tour
   /** El barco elegido en el widget (`subVariantes`), o null si el tour no tiene. */
   barco?: SubVarianteTour | null
   /** Personas del widget, o null si todavía no ha publicado su contador. */
   personas?: number | null
+  /** [2026-12-05, Melvin] El «Continue» del widget cuando ya hay fecha y precio. */
+  listo?: ListoReserva | null
 }) {
   const irAlWidget = () => document.getElementById('ficha-widget')?.scrollIntoView({ block: 'center' })
   const tramo = barco && personas ? tramoDe(barco.tabla, personas) : null
@@ -87,7 +91,16 @@ export function BarraMovilFicha({
         )}
       </div>
 
-      {tour.booking === 'completo' ? (
+      {/* [2026-12-05, Melvin: «la barra fija sigue en "US$ 99 · Pick a date" después de
+          elegir fecha y tapa el botón Continue»] Con fecha y precio, la barra ES el
+          botón de reservar: mismo enlace y mismo total que el del widget. */}
+      {tour.booking === 'completo' && listo ? (
+        <FancyButton.Root variant="primary" className="shrink-0" asChild>
+          <Link to={listo.href}>
+            {t('Continue ·')} {formatoDinero(listo.total)}
+          </Link>
+        </FancyButton.Root>
+      ) : tour.booking === 'completo' ? (
         <FancyButton.Root variant="primary" className="shrink-0" onClick={irAlWidget}>
           {t('Pick a date')}
         </FancyButton.Root>

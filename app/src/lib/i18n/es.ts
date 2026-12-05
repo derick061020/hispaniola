@@ -27,6 +27,10 @@
  *  nombres propios (Maite, GrandMa, Bávaro Reefs Foundation), marcas y los
  *  códigos de idioma del propio selector. */
 export const ES: Record<string, string> = {
+  // [2026-12-05, Melvin] «Leer más» y «Compartir» salían en español en la versión en inglés.
+  'Read more': 'Leer más',
+  'Read less': 'Leer menos',
+  'Link copied!': '¡Enlace copiado!',
   // [27/11, Marketing] Casilla de autorización de marketing del checkout.
   "I’d like to receive offers and news from Hispaniola by email/WhatsApp": "Quiero recibir ofertas y novedades de Hispaniola por email/WhatsApp",
   "Optional. You can unsubscribe at any time.": "Opcional. Puedes darte de baja cuando quieras.",
