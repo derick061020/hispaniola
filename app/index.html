@@ -79,6 +79,13 @@
         window.addEventListener('load', function () {
           setTimeout(arranca, 9000)
         })
+        // [2026-12-08, Sr. Fernando / Melvin: «Meta Purchase no llega desde el 4/12»]
+        // En el CHECKOUT y en las páginas de GRACIAS no se espera: quien vuelve de
+        // pagar y cierra la pestaña sin tocar nada antes de 9 s no mandaba la compra
+        // (la espera entró el 02/12). Estas páginas no cuentan para PageSpeed.
+        if (/^\/(es\/)?((book|reservar)\/[^/]+(\/(thank-you|gracias))?|(events|eventos)\/[^/]+\/(thank-you|gracias))\/?$/.test(location.pathname)) {
+          setTimeout(arranca, 0)
+        }
         /** Encola la carga de un script de terceros (ver el comentario de arriba). */
         window.hspTercero = function (f) {
           if (hecho) f()

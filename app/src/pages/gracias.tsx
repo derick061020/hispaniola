@@ -204,6 +204,32 @@ export function GraciasPage() {
       value: reserva.total,
       currency: 'USD',
     })
+    // [2026-12-08, Sr. Fernando / Melvin: «Meta Purchase no llega desde el 4/12»]
+    // El evento de la COMPRA, con importe y nº de reserva, UNA vez por reserva
+    // (recargar la página no la cuenta otra vez). En GTM, Meta Purchase y la
+    // conversión de Google Ads «Reserva online» se disparan con este evento.
+    const clave = `hsp_compra_${reserva.codigo}`
+    let yaMedida = false
+    try {
+      yaMedida = localStorage.getItem(clave) === '1'
+      localStorage.setItem(clave, '1')
+    } catch {
+      /* sin almacenamiento: se mide igual */
+    }
+    if (yaMedida) return
+    dl.push({ ecommerce: null })
+    dl.push({
+      event: 'purchase',
+      transaction_id: reserva.codigo,
+      value: reserva.total,
+      currency: 'USD',
+      ecommerce: {
+        transaction_id: reserva.codigo,
+        value: reserva.total,
+        currency: 'USD',
+        items: [{ item_id: slug, item_name: reserva.tour.nombre, price: reserva.total, quantity: 1 }],
+      },
+    })
   }, [reserva])
 
   // Celebración one-shot al confirmar la reserva. Deps []: se dispara

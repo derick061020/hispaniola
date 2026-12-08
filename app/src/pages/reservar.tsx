@@ -308,6 +308,29 @@ function FlujoReserva({
   const deposito = checkout.pedido?.amounts.deposit ?? Math.round(estimacionLocal * 0.25)
   const saldo = checkout.pedido?.amounts.balance ?? total - deposito
 
+  // [2026-12-08, Sr. Fernando / Melvin, Gerencia: «añadir InitiateCheckout cuando
+  // el cliente empieza una reserva»] Una vez por visita al checkout, en cuanto
+  // Odoo devuelve el total real. En GTM: activador «Evento personalizado
+  // begin_checkout» → Meta InitiateCheckout (value/currency) y GA4 begin_checkout.
+  const checkoutMedido = useRef(false)
+  const totalServidor = checkout.pedido?.amounts.total
+  useEffect(() => {
+    if (checkoutMedido.current || totalServidor == null) return
+    checkoutMedido.current = true
+    const dl = ((window as unknown as { dataLayer?: unknown[] }).dataLayer ??= [])
+    dl.push({ ecommerce: null })
+    dl.push({
+      event: 'begin_checkout',
+      value: totalServidor,
+      currency: 'USD',
+      ecommerce: {
+        value: totalServidor,
+        currency: 'USD',
+        items: [{ item_id: tour.slug, item_name: tour.nombre, price: totalServidor, quantity: 1 }],
+      },
+    })
+  }, [totalServidor, tour.slug, tour.nombre])
+
   // QUÉ COME ESTE GRUPO. Resuelto en un solo sitio (lib/menu-reserva.ts) a
   // partir del paquete, del bote y del aforo — los tres datos que pueden
   // cambiarlo, y los tres editables sin salir de esta pantalla.
