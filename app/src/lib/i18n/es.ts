@@ -965,6 +965,7 @@ export const ES: Record<string, string> = {
   "Fuel": "Combustible",
   "Full day": "Día completo",
   "full day": "día completo",
+  "(Private Charters Only)": "(Solo charters privados)",
   "Full day (8 hours)": "Día completo (8 horas)",
   "Full kitchen on board": "Cocina completa a bordo",
   "Full menu on confirmation. Message us on WhatsApp and we’ll send it over.": "Menú completo al confirmar. Escríbenos por WhatsApp y te lo mandamos.",

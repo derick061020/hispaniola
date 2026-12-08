@@ -85,6 +85,10 @@ export function CardTour({ tour, className = '' }: { tour: Tour; className?: str
         )}
         {tour.duracionCorta}
       </span>
+      {/* [2026-12-08, Blanka en Gerencia] Saona solo se vende como chárter privado. */}
+      {tour.slug === 'saona-island' ? (
+        <span className="mt-0.5 block text-xs font-semibold text-[#e11d48]">{t('(Private Charters Only)')}</span>
+      ) : null}
       {/* [2026-10-30, Blanka] El cartel de la promo, debajo del precio. */}
       <ChipPromo slug={tour.slug} className="mt-1" />
     </Link>
