@@ -16,6 +16,12 @@ export function Itinerario({ ficha, variante }: { ficha: FichaTour; variante?: s
   // Mano Juan, catamarán), se pinta ese; si no, el de la ficha.
   const sub = ficha.subVariantes?.find((s) => s.id === variante)
   const pasos = sub?.itinerario ?? ficha.itinerario
+  // [2026-12-10] Un solo «See the map» por itinerario: en el centro de interpretación si lo
+  // hay (Coral Quest) y, si no, en la parada de snorkel del parque (Caribbean Escape).
+  const idxMapa = (() => {
+    const i = pasos.findIndex((p) => llevaMapaMuseo(p.titulo))
+    return i >= 0 ? i : pasos.findIndex((p) => /^Snorkeling at the Marine Park/i.test(p.titulo))
+  })()
   return (
     <section id="ancla-itinerario" className={`${BLOQUE_FICHA} scroll-mt-sticky-top`}>
       {/* [v3 2026-08-06, WEBSITE-TOURS pág. 8] «Itinerary — 4 Hours» + la
@@ -51,7 +57,7 @@ export function Itinerario({ ficha, variante }: { ficha: FichaTour; variante?: s
             <h3 className="font-display text-base font-semibold text-navy">
               {paso.titulo}
               {/* [2026-12-08, Sr. Fernando] «See the Map» junto al centro de interpretación. */}
-              {llevaMapaMuseo(paso.titulo) ? <BotonMapaMuseo className="ml-2 align-middle" /> : null}
+              {i === idxMapa ? <BotonMapaMuseo className="ml-2 align-middle" /> : null}
             </h3>
             {/* [v3] La condición va DELANTE del texto y como chip: «Only on
                 4-hour charters» es lo que decide si esta parada te aplica, así
