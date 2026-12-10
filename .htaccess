@@ -249,7 +249,7 @@ RewriteRule "^" "/%1.html" [L]
 
 # --- SPA: solo las rutas que pinta React en el navegador (app.html) ---
 RewriteCond %{REQUEST_FILENAME} !-f
-RewriteRule "^(es/)?(book/.+|my-booking|account|events/[^/]+/thank-you|fundaciones|blog/[^/]+|legal/[^/]+)/?$" "/app.html" [L]
+RewriteRule "^(es/)?(book/.+|my-booking|group-pay/[^/]+|account|events/[^/]+/thank-you|fundaciones|blog/[^/]+|legal/[^/]+)/?$" "/app.html" [L]
 
 # --- Cabeceras de seguridad ---
 # [2026-12-02, Auditoria SEO] HSTS: el navegador no vuelve a intentar http.
