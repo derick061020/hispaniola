@@ -2,6 +2,7 @@ import { TituloSeccion } from '@/components/tour/titulo-seccion'
 import { BLOQUE_FICHA } from '@/components/tour/bloque-ficha'
 import type { FichaTour } from '@/data/tours'
 import { t } from '@/lib/i18n'
+import { BotonMapaMuseo, llevaMapaMuseo } from '@/components/ui/mapa-museo'
 
 // Itinerario (wireframe A3): los 5 párrafos de prosa de la web actual se
 // convierten en un timeline con horas. El turista escanea «a qué hora me
@@ -47,7 +48,11 @@ export function Itinerario({ ficha, variante }: { ficha: FichaTour; variante?: s
                 {paso.hora}
               </span>
             ) : null}
-            <h3 className="font-display text-base font-semibold text-navy">{paso.titulo}</h3>
+            <h3 className="font-display text-base font-semibold text-navy">
+              {paso.titulo}
+              {/* [2026-12-08, Sr. Fernando] «See the Map» junto al centro de interpretación. */}
+              {llevaMapaMuseo(paso.titulo) ? <BotonMapaMuseo className="ml-2 align-middle" /> : null}
+            </h3>
             {/* [v3] La condición va DELANTE del texto y como chip: «Only on
                 4-hour charters» es lo que decide si esta parada te aplica, así
                 que no puede leerse después de la descripción de una parada que

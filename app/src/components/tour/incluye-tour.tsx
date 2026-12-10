@@ -4,6 +4,7 @@ import { BLOQUE_FICHA } from '@/components/tour/bloque-ficha'
 import * as Modal from '@/components/alignui/modal'
 import type { FichaTour } from '@/data/tours'
 import { t } from '@/lib/i18n'
+import { BotonMapaMuseo, llevaMapaMuseo } from '@/components/ui/mapa-museo'
 
 // Qué incluye + Qué llevar (wireframe A4).
 //
@@ -107,7 +108,10 @@ export function IncluyeTour({ ficha }: { ficha: FichaTour }) {
                 <Check className="size-4" aria-hidden="true" />
               </span>
               <div>
-                <p className="text-sm font-semibold text-navy">{b.titulo}</p>
+                <p className="text-sm font-semibold text-navy">
+                  {b.titulo}
+                  {llevaMapaMuseo(b.titulo) ? <BotonMapaMuseo className="ml-2 align-middle" /> : null}
+                </p>
                 {b.texto ? <p className="mt-0.5 text-xs text-navy-soft">{b.texto}</p> : null}
               </div>
             </div>

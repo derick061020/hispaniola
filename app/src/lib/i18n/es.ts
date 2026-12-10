@@ -3737,4 +3737,11 @@ export const ES: Record<string, string> = {
   "Required": "Obligatorio",
   "Lunch cooked on board, charged per guest. Required for groups of up to 8; from 9 guests the per-person rate already includes it.": "Almuerzo cocinado a bordo, se cobra por persona. Obligatorio para grupos de hasta 8; desde 9 personas la tarifa por persona ya lo incluye.",
   "Lunch cooked on board, charged per guest. Required for groups of up to 13; from 14 guests the per-person rate already includes it.": "Almuerzo cocinado a bordo, se cobra por persona. Obligatorio para grupos de hasta 13; desde 14 personas la tarifa por persona ya lo incluye.",
+  "See the map": "Ver el mapa",
+  "Underwater Museum map": "Mapa del Museo Subacuático",
+  "Swipe sideways to see the whole map.": "Desliza hacia los lados para ver el mapa completo.",
+  "Open the map in full size": "Abrir el mapa en tamaño completo",
+  "Tap to enlarge": "Pulsa para ampliar",
+  "Museum map": "Mapa del museo",
+  "Find your way around the museum": "Así se recorre el museo",
 }

@@ -6,6 +6,7 @@ import { CabeceraInterna } from '@/components/internas/cabecera-interna'
 import { Meta } from '@/components/seo/meta'
 import { MARINE_PARK } from '@/data/marine-park'
 import { t } from '@/lib/i18n'
+import { BotonMapaMuseo, llevaMapaMuseo } from '@/components/ui/mapa-museo'
 
 // MARINE PARK — página NUEVA de las correcciones v3 (plan 05 §6,
 // WEBSITE - NOSOTROS págs. 16–17).
@@ -84,6 +85,7 @@ export function MarineParkPage() {
                 className={`font-display text-h2 font-semibold text-navy ${b.numero ? '-mt-4' : ''}`}
               >
                 {b.titulo}
+                {llevaMapaMuseo(b.titulo) ? <BotonMapaMuseo className="ml-3 align-middle" /> : null}
               </h2>
               {/* [2026-09-01, UPDATES 09/01] El aviso de que esto TODAVÍA NO
                   ABRE. Va aquí —entre el título y el claim— y no dentro del H2:

@@ -6,6 +6,7 @@ import { MedidorProfundidad } from '@/components/museo/medidor-profundidad'
 import { HeroMuseo } from '@/components/museo/hero-museo'
 import { QueEsMuseo } from '@/components/museo/que-es-museo'
 import { LlevasMuseo } from '@/components/museo/llevas-museo'
+import { MapaMuseoSeccion } from '@/components/museo/mapa-museo-seccion'
 import { GaleriaMuseo } from '@/components/museo/galeria-museo'
 import { VideosMuseo } from '@/components/museo/videos-museo'
 import { CienciaMuseo } from '@/components/museo/ciencia-museo'
@@ -63,6 +64,7 @@ export function MuseoSubacuaticoPage() {
         <main className="relative z-10">
           <HeroMuseo />
           <QueEsMuseo />
+          <MapaMuseoSeccion />
           <LlevasMuseo />
           <GaleriaMuseo />
           <VideosMuseo />
