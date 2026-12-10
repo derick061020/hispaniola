@@ -21,6 +21,7 @@ const ToursPage = lazy(() => import('@/pages/tours').then((m) => ({ default: m.T
 const ReservarPage = lazy(() => import('@/pages/reservar').then((m) => ({ default: m.ReservarPage })))
 const GraciasPage = lazy(() => import('@/pages/gracias').then((m) => ({ default: m.GraciasPage })))
 const CuentaPage = lazy(() => import('@/pages/cuenta').then((m) => ({ default: m.CuentaPage })))
+const PagoGrupoPage = lazy(() => import('@/pages/pago-grupo').then((m) => ({ default: m.PagoGrupoPage })))
 const MiReservaPage = lazy(() => import('@/pages/mi-reserva').then((m) => ({ default: m.MiReservaPage })))
 const EventoPage = lazy(() => import('@/pages/evento').then((m) => ({ default: m.EventoPage })))
 const EventsPage = lazy(() => import('@/pages/events').then((m) => ({ default: m.EventsPage })))
@@ -222,6 +223,8 @@ function App() {
         <Route path="/book/:slug" element={<ReservarPage />} />
         <Route path="/book/:slug/thank-you" element={<GraciasPage />} />
         <Route path="/my-booking" element={<MiReservaPage />} />
+        {/* [2026-12-10, Sr. Fernando] Pago por grupos: el enlace que comparte el organizador. */}
+        <Route path="/group-pay/:token" element={<PagoGrupoPage />} />
         {/* [2026-08-18] El área privada. `/mi-cuenta` queda como alias en
             español, igual que /mi-reserva → /my-booking. */}
         <Route path="/account" element={<CuentaPage />} />

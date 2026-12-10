@@ -404,3 +404,42 @@ export function metaOrigen() {
 
 export { ErrorApi } from './cliente'
 export type * from './tipos'
+
+// ── Pago por grupos ────────────────────────────────────────────────────────
+// [2026-12-10, Sr. Fernando, Gerencia 09/12] El organizador comparte un enlace;
+// cada integrante paga sus personas, a precio completo, sobre la misma reserva.
+
+export type PagoGrupo = {
+  tour: string
+  date: string | null
+  time: string
+  organizer: string
+  reference: string
+  price_per_person: number
+  currency: string
+  total_people: number
+  paid_people: number
+  pending_people: number
+  collected: number
+  balance: number
+  open: boolean
+  payers: { name: string; people: number }[]
+}
+
+export function obtenerPagoGrupo(token: string, signal?: AbortSignal) {
+  return llamar<PagoGrupo>(`/group-pay/${encodeURIComponent(token)}`, { signal })
+}
+
+export function pagarPagoGrupo(token: string, datos: { people: number; name: string; email: string }) {
+  return llamar<IntencionPago & { people: number }>(`/group-pay/${encodeURIComponent(token)}/pay`, {
+    metodo: 'POST',
+    cuerpo: datos,
+  })
+}
+
+export function confirmarPagoGrupo(token: string, paymentIntentId: string) {
+  return llamar<{ group: PagoGrupo }>(`/group-pay/${encodeURIComponent(token)}/confirm`, {
+    metodo: 'POST',
+    cuerpo: { payment_intent_id: paymentIntentId },
+  })
+}
