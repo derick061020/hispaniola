@@ -27,7 +27,7 @@ const { redirects } = JSON.parse(readFileSync(join(RAIZ, 'vercel.json'), 'utf8')
 
 // Misma lista que RUTAS_SPA en genera-htaccess.mjs.
 // [2026-12-02, URLs /es/] Y las mismas bajo /es/.
-const SPA = /^\/(es\/)?(book\/.+|my-booking|account|events\/[^/]+\/thank-you|fundaciones|blog\/[^/]+|legal\/[^/]+)\/?$/
+const SPA = /^\/(es\/)?(book\/.+|my-booking|group-pay\/[^/]+|account|events\/[^/]+\/thank-you|fundaciones|blog\/[^/]+|legal\/[^/]+)\/?$/
 
 const TIPOS = {
   '.html': 'text/html; charset=utf-8',

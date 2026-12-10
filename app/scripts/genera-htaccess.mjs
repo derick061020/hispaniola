@@ -23,6 +23,7 @@ const vercel = JSON.parse(readFileSync(join(raiz, 'vercel.json'), 'utf8'))
 const RUTAS_SPA = [
   'book/.+',
   'my-booking',
+  'group-pay/[^/]+',  // [2026-12-10] pago por grupos
   'account',
   'events/[^/]+/thank-you',
   'fundaciones',
