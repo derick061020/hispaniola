@@ -1,0 +1,1 @@
+var e=`rounded-card-grande bg-papel p-6 ring-1 ring-linea sm:p-8`;export{e as t};

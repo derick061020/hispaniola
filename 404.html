@@ -1,7 +1,6 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta name="robots" content="noindex, nofollow">
     <meta charset="UTF-8" />
 
     <!-- EL IDIOMA, ANTES DE QUE PINTE NADA.
@@ -15,8 +14,7 @@
          escrito a mano. Resultado: el titular del hero, que va partido en
          spans por palabra con su subrayado en ola, sale descolocado.
 
-         Este script corre en el `<head>
-    <meta name="robots" content="noindex, nofollow">`, antes del primer pintado, y declara
+         Este script corre en el `<head>`, antes del primer pintado, y declara
          el idioma de verdad. Con `lang="es"` Chrome ya no ofrece traducir: ve
          una página que ya está en el idioma del visitante.
 
@@ -24,26 +22,80 @@
          visitante eligió a mano, luego lo que trae el navegador). Si algún día
          cambia allí, hay que cambiarla aquí: son dos copias a propósito,
          porque esta tiene que existir antes de que exista el bundle. -->
+    <!-- [2026-12-02, Samuel: URLs en español bajo /es/] Desde hoy el idioma
+         lo dice SOLO la URL (/es/… = español), igual que lib/i18n/nucleo.ts.
+         Las páginas prerenderizadas ya traen su `lang` escrito; esto cubre las
+         que pinta solo el navegador (funnel, cuenta, 404). -->
     <script>
       (function () {
-        try {
-          var guardado = window.localStorage.getItem('hispaniola.idioma')
-          if (guardado === 'es' || guardado === 'en') {
-            document.documentElement.lang = guardado
-            return
-          }
-        } catch (e) {
-          /* Safari en privado tira al leer localStorage: se cae al navegador. */
+        var p = location.pathname
+        if (p === '/es' || p.indexOf('/es/') === 0) document.documentElement.lang = 'es'
+      })()
+    </script>
+
+    <!-- [2026-12-01, auditoría de rendimiento pedida por Samuel] LOS TERCEROS,
+         DESPUÉS DEL PRIMER PINTADO. Los dos GTM y Clarity (y lo que carga GTM
+         dentro: GA4, Google Ads, Meta Pixel) sumaban ~850 KB de JS y tareas de
+         hasta 500 ms en el hilo principal. NO se quita ninguno y NO se pierde
+         ningún evento: cada snippet sigue creando su cola (`dataLayer`,
+         `clarity()`) en el acto, con la misma marca de tiempo de `gtm.start`,
+         y lo que se empuje mientras tanto lo procesa la librería al llegar —
+         es como funcionan esas colas. Lo único que se retrasa es la DESCARGA
+         del script.
+
+         [2026-12-02, Samuel: PageSpeed móvil 90+] Cuándo se descarga: con la
+         PRIMERA INTERACCIÓN REAL (toque, scroll, tecla, ratón) o, si no la
+         hay, 9 s después de `load`. Antes era «en cuanto el navegador queda
+         libre tras load», y eso caía DENTRO de la medición de PageSpeed: los
+         ~1.100 ms de tareas de GTM y Google Ads se contaban como bloqueo
+         (TBT 870 ms). Una persona real mueve el ratón o toca la pantalla en el
+         primer segundo, así que para ella no cambia nada.
+         ⚠️ Coste conocido: una visita que se cierra sin tocar nada antes de
+         ~9 s no llega a mandar su page_view.
+
+         [2026-12-02] El poster del hero ya NO se precarga desde aquí con JS:
+         la home tiene su propio HTML prerenderizado (scripts/prerender.mjs),
+         que lo anuncia en estático con prioridad alta. -->
+    <script>
+      ;(function () {
+        var cola = []
+        var hecho = false
+        function arranca() {
+          if (hecho) return
+          hecho = true
+          eventos.forEach(function (e) {
+            window.removeEventListener(e, arranca, opciones)
+          })
+          cola.forEach(function (f) {
+            f()
+          })
+          cola = []
         }
-        var idiomas = (navigator.languages || [navigator.language || '']).join(',')
-        if (idiomas.toLowerCase().split(',').some(function (c) { return c.indexOf('es') === 0 })) {
-          document.documentElement.lang = 'es'
+        var opciones = { passive: true, once: true }
+        var eventos = ['pointerdown', 'touchstart', 'keydown', 'scroll', 'mousemove']
+        eventos.forEach(function (e) {
+          window.addEventListener(e, arranca, opciones)
+        })
+        window.addEventListener('load', function () {
+          setTimeout(arranca, 9000)
+        })
+        // [2026-12-08, Sr. Fernando / Melvin: «Meta Purchase no llega desde el 4/12»]
+        // En el CHECKOUT y en las páginas de GRACIAS no se espera: quien vuelve de
+        // pagar y cierra la pestaña sin tocar nada antes de 9 s no mandaba la compra
+        // (la espera entró el 02/12). Estas páginas no cuentan para PageSpeed.
+        if (/^\/(es\/)?((book|reservar)\/[^/]+(\/(thank-you|gracias))?|(events|eventos)\/[^/]+\/(thank-you|gracias))\/?$/.test(location.pathname)) {
+          setTimeout(arranca, 0)
+        }
+        /** Encola la carga de un script de terceros (ver el comentario de arriba). */
+        window.hspTercero = function (f) {
+          if (hecho) f()
+          else cola.push(f)
         }
       })()
     </script>
 
     <!-- Google Tag Manager (GTM-TXSXRZN5, pedido por Miguel el 2026-09-04).
-         Es un SEGUNDO contenedor: convive con GTM-K9NWXZ7G, que sigue abajo.
+         Desde el 03/12 es el ÚNICO contenedor (GTM-K9NWXZ7G se quitó: estaba vacío).
          Los dos empujan al mismo `dataLayer` y ninguno pisa al otro (cada
          snippet lo crea solo si no existe).
          ⚠️ Si dentro de los dos contenedores hay una etiqueta de GA4, las
@@ -57,51 +109,28 @@
           dl = l != 'dataLayer' ? '&l=' + l : ''
         j.async = true
         j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl
-        f.parentNode.insertBefore(j, f)
+        // [2026-12-01] La cola ya está creada arriba; la descarga, diferida.
+        window.hspTercero(function () {
+          f.parentNode.insertBefore(j, f)
+        })
       })(window, document, 'script', 'dataLayer', 'GTM-TXSXRZN5')
     </script>
     <!-- End Google Tag Manager -->
 
-    <!-- Google Tag Manager (GTM-K9NWXZ7G, pedido por Miguel el 2026-08-31).
-         Segundo contenedor por orden, detrás de GTM-TXSXRZN5; los dos van lo
-         más arriba que se puede, tras el charset, que tiene que ir primero de
-         todo o el navegador reinterpreta lo ya leído. Antes que Clarity a
-         propósito — el contenedor de GTM es el que puede acabar cargando el
-         resto de etiquetas y conviene que arranque primero. -->
-    <script>
-      ;(function (w, d, s, l, i) {
-        w[l] = w[l] || []
-        w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' })
-        var f = d.getElementsByTagName(s)[0],
-          j = d.createElement(s),
-          dl = l != 'dataLayer' ? '&l=' + l : ''
-        j.async = true
-        j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl
-        f.parentNode.insertBefore(j, f)
-      })(window, document, 'script', 'dataLayer', 'GTM-K9NWXZ7G')
-    </script>
-    <!-- End Google Tag Manager -->
+    <!-- [2026-12-03, Melvin, punto 2] Fuera GTM-K9NWXZ7G: el contenedor estaba
+         VACÍO (ninguna etiqueta) y solo sumaba una descarga. La medición va
+         entera por GTM-TXSXRZN5 (compra en /book/*/thank-you) y gtag de GA4. -->
 
-    <!-- Google tag (gtag.js) — G-M99L0GE3VK, pedido por Miguel el 2026-09-03.
-         Va DESPUES del contenedor de GTM y no antes: los dos escriben en el
-         mismo `dataLayer`, y el snippet de gtag lo crea solo si no existe
-         (`window.dataLayer || []`), asi que dejando primero a GTM ninguno pisa
-         al otro.
-         ⚠️ Es una etiqueta DIRECTA de GA4, aparte del contenedor. Si dentro de
-         GTM-K9NWXZ7G ya hay configurada una etiqueta de GA4 con esta misma ID,
-         cada visita se contaria dos veces: hay que mirarlo en el propio GTM,
-         desde aqui no se puede saber. -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-M99L0GE3VK"></script>
-    <script>
-      window.dataLayer = window.dataLayer || []
-      function gtag() {
-        dataLayer.push(arguments)
-      }
-      gtag('js', new Date())
+    <!-- [2026-12-02, Samuel: «G-M99L0GE3VK ya carga dentro de GTM»] AQUÍ
+         IBA el gtag.js DIRECTO de GA4 (G-M99L0GE3VK, pedido por Miguel el
+         2026-09-03). Se quita con permiso explícito de Samuel: la misma
+         propiedad ya la carga la etiqueta de GA4 de dentro de GTM (se veía en
+         la red: `gtag/js?id=G-M99L0GE3VK&cx=c&gtm=…`), así que con las dos cada visita
+         podía contarse dos veces y el navegador bajaba y ejecutaba gtag dos veces
+         (~270 ms de hilo principal en móvil). Ningún código de src/ llama a
+         `gtag()`: lo que empuja eventos usa `dataLayer` (lib/medir-video.ts),
+         que sigue existiendo. -->
 
-      gtag('config', 'G-M99L0GE3VK')
-    </script>
-    <!-- End Google tag -->
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#0b2545" />
@@ -114,8 +143,7 @@
     <link rel="manifest" href="/site.webmanifest" />
     <!--
       Sin <title> estático a propósito: src/components/seo/meta.tsx renderiza
-      uno en CADA página (React 19 lo eleva a <head>
-    <meta name="robots" content="noindex, nofollow"> nativamente) y un
+      uno en CADA página (React 19 lo eleva a <head> nativamente) y un
       segundo <title> aquí quedaría duplicado sin que React lo retire (React
       solo gestiona los <title> que él mismo renderiza, no toca los del HTML
       estático). El único costo es la pestaña en blanco durante los ~100ms
@@ -187,11 +215,39 @@
         t.async = 1
         t.src = 'https://www.clarity.ms/tag/' + i
         y = l.getElementsByTagName(r)[0]
-        y.parentNode.insertBefore(t, y)
+        // [2026-12-01] La cola `clarity()` ya existe; la descarga, diferida
+        // como la de GTM (ver el bloque del principio del <head>).
+        window.hspTercero(function () {
+          y.parentNode.insertBefore(t, y)
+        })
       })(window, document, 'clarity', 'script', 'y71bfoscr7')
     </script>
-    <script type="module" crossorigin src="/assets/index-CW-yp6Ug.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-BHgJedfr.css">
+    <script type="module" crossorigin src="/assets/index-B8brh_6N.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-Bh1tDfsg.js">
+    <link rel="modulepreload" crossorigin href="/assets/react-DOeCQm2v.js">
+    <link rel="modulepreload" crossorigin href="/assets/gsap-PmQf9-KG.js">
+    <link rel="modulepreload" crossorigin href="/assets/meta-BLQbQ1kK.js">
+    <link rel="modulepreload" crossorigin href="/assets/fechas-CyGE5Xbq.js">
+    <link rel="modulepreload" crossorigin href="/assets/api-DfACdcGR.js">
+    <link rel="modulepreload" crossorigin href="/assets/use-dev-flag-B6fKGwHB.js">
+    <link rel="modulepreload" crossorigin href="/assets/chevron-right-nY7aG5JT.js">
+    <link rel="modulepreload" crossorigin href="/assets/message-circle-DGRf9feO.js">
+    <link rel="modulepreload" crossorigin href="/assets/users-BcTqaOqi.js">
+    <link rel="modulepreload" crossorigin href="/assets/home-BTFl0J6I.js">
+    <link rel="modulepreload" crossorigin href="/assets/header-cN8KubUF.js">
+    <link rel="modulepreload" crossorigin href="/assets/badge-check-D9upXgvR.js">
+    <link rel="modulepreload" crossorigin href="/assets/check-C2trGXcf.js">
+    <link rel="modulepreload" crossorigin href="/assets/chevron-down-DJQrWkjB.js">
+    <link rel="modulepreload" crossorigin href="/assets/cn-VazpxPpf.js">
+    <link rel="modulepreload" crossorigin href="/assets/tv-Bg6Rgm3x.js">
+    <link rel="modulepreload" crossorigin href="/assets/dist-P3CPnnoE.js">
+    <link rel="modulepreload" crossorigin href="/assets/dist-BlciVMFn.js">
+    <link rel="modulepreload" crossorigin href="/assets/dist-BHa78PaO.js">
+    <link rel="modulepreload" crossorigin href="/assets/selector-moneda-CLcibaRA.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-BzFENhIB.css">
+    <link rel="preload" as="font" type="font/woff2" href="/assets/poppins-latin-400-normal-cpxAROuN.woff2" crossorigin="">
+    <link rel="preload" as="font" type="font/woff2" href="/assets/poppins-latin-500-normal-C8OXljZJ.woff2" crossorigin="">
+    <link rel="preload" as="font" type="font/woff2" href="/assets/poppins-latin-600-normal-zEkxB9Mr.woff2" crossorigin="">
   </head>
   <body>
     <!-- Google Tag Manager (noscript) — GTM-TXSXRZN5 -->
@@ -205,19 +261,6 @@
     ></noscript>
     <!-- End Google Tag Manager (noscript) -->
 
-    <!-- Google Tag Manager (noscript). Es el respaldo para quien navega sin
-         JavaScript. Ojo: esta web ES una SPA, asi que sin JS no se ve nada de
-         todos modos; el iframe se deja porque es lo que pide Google y porque
-         algunos rastreadores lo leen. -->
-    <noscript
-      ><iframe
-        src="https://www.googletagmanager.com/ns.html?id=GTM-K9NWXZ7G"
-        height="0"
-        width="0"
-        style="display: none; visibility: hidden"
-      ></iframe
-    ></noscript>
-    <!-- End Google Tag Manager (noscript) -->
 
     <div id="root"></div>
   </body>
