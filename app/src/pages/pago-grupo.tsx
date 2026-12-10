@@ -7,7 +7,7 @@ import { FormularioStripe, type EstadoFormularioStripe } from '@/components/pago
 import { Spinner } from '@/components/ui/spinner'
 import { confirmarPagoGrupo, obtenerConfig, obtenerPagoGrupo, pagarPagoGrupo, type PagoGrupo } from '@/lib/api/api'
 import { formatoDinero } from '@/data/home'
-import { t, tp } from '@/lib/i18n'
+import { idiomaUI, t, tp } from '@/lib/i18n'
 
 // PAGO POR GRUPOS — [2026-12-09/10, Sr. Fernando, Gerencia]
 //
@@ -21,7 +21,7 @@ import { t, tp } from '@/lib/i18n'
 function fecha(iso: string | null) {
   if (!iso) return ''
   const d = new Date(iso + 'T12:00:00')
-  return d.toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })
+  return d.toLocaleDateString(idiomaUI() === 'es' ? 'es-DO' : 'en-US', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })
 }
 
 export function PagoGrupoPage() {
