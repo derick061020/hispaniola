@@ -114,6 +114,7 @@ function referrerExterno(): string | undefined {
 }
 
 export function recordarOrigenVisita() {
+  guardarFbclid()
   const nuevo = origenDeLaUrl()
   if (nuevo) {
     const externo = referrerExterno()
@@ -131,6 +132,36 @@ export function recordarOrigenVisita() {
       desde: new Date().toISOString(),
     })
   }
+}
+
+// ── [2026-12-12, Sr. Fernando] API de conversiones de Meta ──────────────────
+// Odoo manda el Purchase desde el servidor y Meta lo empareja con el clic del
+// anuncio por `fbc` (o `fbclid`) y con el navegador por `fbp`. El `fbclid`
+// solo está en la URL de aterrizaje: se guarda con la hora del clic, 90 días
+// (lo que dura la cookie `_fbc` de Meta).
+const CLAVE_FBCLID = 'hispaniola.fbclid'
+const DIAS_FBCLID = 90
+
+type ClicMeta = { fbclid: string; ms: number }
+
+function guardarFbclid() {
+  if (typeof window === 'undefined') return
+  const fbclid = (new URLSearchParams(window.location.search).get('fbclid') ?? '').trim().slice(0, 240)
+  if (fbclid) escribirLocal(CLAVE_FBCLID, { fbclid, ms: Date.now() } satisfies ClicMeta)
+}
+
+function cookie(nombre: string): string | undefined {
+  if (typeof document === 'undefined') return undefined
+  const m = document.cookie.match(new RegExp('(?:^|; )' + nombre + '=([^;]*)'))
+  return m ? decodeURIComponent(m[1]).slice(0, 255) : undefined
+}
+
+/** fbp, fbc y fbclid para mandar con el pedido. */
+export function datosMeta(): { fbp?: string; fbc?: string; fbclid?: string } {
+  const clic = leerLocal<ClicMeta>(CLAVE_FBCLID)
+  const vigenteClic = clic?.fbclid && Date.now() - clic.ms < DIAS_FBCLID * 86_400_000 ? clic : null
+  const fbc = cookie('_fbc') ?? (vigenteClic ? `fb.1.${vigenteClic.ms}.${vigenteClic.fbclid}` : undefined)
+  return { fbp: cookie('_fbp'), fbc, fbclid: vigenteClic?.fbclid }
 }
 
 /** El origen que se manda a Odoo: lo que traiga la URL ahora mismo, y si no,

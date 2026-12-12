@@ -425,4 +425,9 @@ export type MetaOrigen = {
   /** Página de aterrizaje de la visita (con sus parámetros). */
   landing?: string
   language?: string
+  /** [2026-12-12] API de conversiones de Meta: cookie `_fbp` del píxel. */
+  fbp?: string
+  /** Cookie `_fbc`, o construida con el `fbclid` del clic (fb.1.<ms>.<fbclid>). */
+  fbc?: string
+  fbclid?: string
 }

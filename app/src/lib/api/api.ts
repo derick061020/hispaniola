@@ -1,6 +1,6 @@
 import { llamar, llamarSobre, enviarBaliza } from './cliente'
 import { idiomaDelNavegador } from '@/lib/idioma'
-import { origenVisita } from '@/lib/origen-visita'
+import { datosMeta, origenVisita } from '@/lib/origen-visita'
 import type {
   ConfigPublica, Cotizacion, Disponibilidad, Hotel, IntencionPago, ParcheCheckout,
   Paquete, Pax, Pedido, Reserva, Tour,
@@ -399,6 +399,8 @@ export function metaOrigen() {
     // el sitio está en inglés). Es lo que decide en qué lengua recibe sus
     // correos si no elige otra cosa en el paso de contacto.
     language: idiomaDelNavegador(),
+    // [2026-12-12] API de conversiones de Meta (fbp, fbc, fbclid).
+    ...datosMeta(),
   }
 }
 
