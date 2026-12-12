@@ -163,6 +163,7 @@ export const FOTOS_SEO: Record<string, FotoSeo> = {
   "fiesta-on-deck/guest-dancing-latin-party-boat-punta-cana": { alt: "Guests dancing to Latin music aboard a Caribbean catamaran", title: "Hero video poster – Fiesta on Deck Latin Party" },
   "fiesta-on-deck/latin-party-menu-illustrative": { alt: "Illustrative image of the Latin Party menu: chicken and cheese empanadas, chicken skewers, quesadillas, shrimp-stuffed yuca and fried yuca", title: "Latin Party menu – Fiesta on Deck Latin Party" },
   "flota-maite": { alt: "Maite private catamaran rental in Punta Cana", title: "Maite – Private Boats" },
+  "flota-follow-your-dreams": { alt: "Follow Your Dreams private boat in Punta Cana", title: "Follow Your Dreams – Private Boats" },
   "flota-santa-maria": { alt: "Santa Maria private catamaran with waterslide in Punta Cana", title: "Santa Maria – Private Boats" },
   "flota-grandma": { alt: "Aerial view of the GrandMa catamaran with guests on deck in Punta Cana", title: "GrandMa – Private Boats" },
   "flota-forever-teresa": { alt: "Forever Teresa catamaran sailing over turquoise water in Punta Cana", title: "Forever Teresa – Private Boats" },
