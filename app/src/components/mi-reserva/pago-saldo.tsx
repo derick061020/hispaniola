@@ -107,8 +107,14 @@ export function PagoSaldo({
   // El intento de cobro se crea al ABRIR el formulario, no al pulsar «Pay».
   // Así el formulario ya está montado y validado cuando el visitante decide,
   // y un fallo de configuración (Stripe apagado) se ve antes de teclear nada.
+  // [2026-12-14, Rossanna: «los clientes cuando eligen card se queda así (No hay conexión con el
+  // servidor) y obligado hay que darle a PayPal y volver a card»] Se espera a saber qué pasarelas
+  // hay (`medios`). Antes el efecto corría DOS veces al abrir: una con `medios` aún vacío y otra
+  // al llegar la config. Las dos pedían el cobro a Stripe con la misma clave de idempotencia, la
+  // segunda chocaba («another in-progress request using this Idempotent Key») y su error era el
+  // que se veía, aunque la primera hubiera ido bien.
   useEffect(() => {
-    if (!abierto || metodo !== 'card' || medios?.tarjeta === false) return
+    if (!abierto || metodo !== 'card' || medios === null || !medios.tarjeta) return
     let vivo = true
     setPreparando(true)
     setError(null)
