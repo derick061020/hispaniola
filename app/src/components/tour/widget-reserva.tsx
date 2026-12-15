@@ -147,9 +147,11 @@ export function maxPersonasDe(tour: Tour, ficha: FichaTour): number {
     // aquí no hay tramos que recorrer. El aforo entonces es el del producto.
     return topes.length ? Math.max(...topes) : tour.maxPax ?? MAX_PERSONAS_DEFAULT
   }
-  // Sin sub-variantes se mantiene el tope de siempre: tocar esto subiría de 6
-  // a su aforo el stepper de semi-privado, que es otra decisión y no la de hoy.
-  return MAX_PERSONAS_DEFAULT
+  // [2026-12-15, Gerencia: «no permite seleccionar más de 6; tengo una clienta esperando hacer
+  // una reserva de 7»] El semi-privado y los clásicos topan en su AFORO de Odoo (`maxPax`, 25 en
+  // Caribbean Escape), no en 6. Lo que queda libre en cada salida lo sigue controlando Odoo al
+  // abrir/guardar el pedido (aforo por turno), así que no se puede vender más de lo que hay.
+  return tour.maxPax ?? MAX_PERSONAS_DEFAULT
 }
 
 // Garantías del pie del widget — TICKER (components/ui/checks-ticker.tsx).
