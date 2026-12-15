@@ -147,6 +147,9 @@ function aSubVariante(v: Variante, estatica?: SubVarianteTour, respaldo?: Varian
     // El aforo REAL del barco es del front (copy aprobado, = la FAQ): Odoo manda
     // `capacity` 20 en el Maite y 120 en los Forever Teresa.
     ...(estatica?.aforoMaximo ? { aforoMaximo: estatica.aforoMaximo } : {}),
+    // [2026-12-15] El catamarán de Saona es solo consulta: la fusión lo perdía y la ficha
+    // enseñaba «Continue», abría el pedido y /pay lo rechazaba.
+    ...(estatica?.soloConsulta ? { soloConsulta: true } : {}),
     // La foto es del front y se conserva siempre. [2026-12-12, Sr. Fernando: «el Follow Your
     // Dream no tiene la foto»] Un barco que solo existe en Odoo (sin entrada estática) usa la
     // `photo` de Odoo, que es el nombre de un archivo de /fotos. Saona y eventos la tienen vacía.

@@ -17,8 +17,7 @@ import {
   DESCUENTO_MAXIMO,
   addOnsDisponibles,
   totalAddOns,
-  saltoDeTramo,
-} from '@/lib/tarifas'
+  saltoDeTramo, aforoDe } from '@/lib/tarifas'
 import { AddOnsWidget } from '@/components/tour/add-ons-widget'
 import { useCotizacion } from '@/components/tour/use-cotizacion'
 import { BannerGrupo } from '@/components/tour/banner-grupo'
@@ -130,9 +129,18 @@ export const MAX_PERSONAS_DEFAULT = 6
 // y con el menú equivocado, porque de 21 en adelante la carta pasa a buffet de
 // pinchos (lib/menu-reserva.ts). Detectado el 2026-08-07 al revisar por qué el
 // paso del menú salía vacío en Saona y en el charter.
-export function maxPersonasDe(tour: Tour, ficha: FichaTour): number {
+export function maxPersonasDe(tour: Tour, ficha: FichaTour, varianteId?: string | null): number {
   // Tarifa dual (Snorkel Lovers): el aforo del tour.
   if (tour.precioNino != null) return tour.maxPax ?? 30
+  // [2026-12-15, revisión de productos pedida por Gerencia] Con barco elegido, el tope es el
+  // AFORO DE ESE BARCO (`aforoDe`, lo mismo que enseña el selector: Maite 15, FYD 12, speedboat
+  // 25…). Antes era el tramo más alto de TODOS los barcos: el Maite dejaba subir a 85, Odoo
+  // contestaba 422 y el cliente se quedaba sin precio ni «Continue», sin explicación.
+  const sub = varianteId ? ficha.subVariantes?.find((s) => s.id === varianteId) : undefined
+  if (sub) {
+    const aforo = aforoDe(sub.tabla, sub.aforoMaximo)
+    if (aforo != null) return aforo
+  }
   // Sub-variantes (Saona, charter): el tramo más alto de cualquier bote.
   if (ficha.subVariantes) {
     const topes = ficha.subVariantes.flatMap((v) =>
@@ -462,7 +470,7 @@ export function WidgetReserva({
   // Tope del stepper de personas — misma fórmula que el funnel (ver
   // maxPersonasDe, arriba): aforo del tour si la tarifa es dual, el tramo más
   // alto si hay sub-variantes, y 6 en el resto.
-  const maxPersonas = maxPersonasDe(tour, ficha)
+  const maxPersonas = maxPersonasDe(tour, ficha, variante ?? varianteInicial)
   // Para Snorkel Lovers (dual), adultos + niños no puede superar maxPax.
   const totalPersonas = esDual ? adultos + ninos : personas
 
@@ -516,6 +524,9 @@ export function WidgetReserva({
           paquete,
           ninosPremium,
           addons: elegidosEfectivos.filter((id) => addOns.some((a) => a.id === id)),
+          // [2026-12-15] Con la fecha, la ficha aplica el 5% de anticipación igual que el checkout
+          // (antes: Maite 10 pax, ficha 990 y checkout 940,50).
+          fecha,
         },
   )
 
@@ -942,6 +953,8 @@ export function WidgetReserva({
           activa={variante ?? ficha.subVariantes![0].id}
           onChange={(id) => {
             setVariante(id)
+            // [2026-12-15] Al pasar a un barco más pequeño, las personas se recortan a su aforo.
+            setPersonas((p) => Math.min(p, maxPersonasDe(tour, ficha, id)))
             // Reset horario al cambiar de bote (cada bote tiene sus horarios).
             setHorario(0)
           }}

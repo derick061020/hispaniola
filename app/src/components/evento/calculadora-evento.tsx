@@ -14,6 +14,9 @@ import {
 } from '@/data/eventos'
 import { t } from '@/lib/i18n'
 
+// Aforo de eventos (Party Boat y bodas) en Odoo: `max_pax` 85.
+const MAX_INVITADOS = 85
+
 // Reserva online de eventos (correcciones v2, plan 03 §1 — slides 14 y 15:
 // «agregar reserva online y debajo el formulario de cotización»).
 //
@@ -80,7 +83,10 @@ export function CalculadoraEvento({
   // igual que `personas`, que es lo que `reservar.tsx` ya sabe leer.
   const [fecha, setFecha] = useState('')
   // No tiene sentido reservar un evento para ayer.
-  const hoyISO = new Date().toISOString().slice(0, 10)
+  // [2026-12-15] En hora LOCAL: con toISOString (UTC) desde las 20:00 en RD ya no dejaba
+  // elegir el día de hoy.
+  const ahora = new Date()
+  const hoyISO = `${ahora.getFullYear()}-${String(ahora.getMonth() + 1).padStart(2, '0')}-${String(ahora.getDate()).padStart(2, '0')}`
 
   if (conPrecio.length === 0) return null
 
@@ -267,14 +273,16 @@ export function CalculadoraEvento({
         >
           <span className="flex items-center gap-1 text-paragraph-sm text-text-strong-950">
             <Users className="mr-1 size-5 shrink-0 text-text-sub-600" aria-hidden="true" />
-            {/* Sin tope: el tarifario de eventos es marginal (base hasta 12 +
+            {/* [2026-12-15] Tope MAX_INVITADOS = aforo de Odoo (max_pax 85): sin él la
+                calculadora pintaba el precio de 120 y el funnel lo recortaba a 85 sin avisar.
+                Antes: «Sin tope»: el tarifario de eventos es marginal (base hasta 12 +
                 US$ 99 por cabeza) y no publica aforo máximo — igual que el
                 botón «+», que tampoco se deshabilita nunca. El único freno es
                 el de 4 dígitos del propio campo. */}
             <NumeroEditable
               valor={personas}
               min={1}
-              max={Number.POSITIVE_INFINITY}
+              max={MAX_INVITADOS}
               onCambio={setPersonas}
               etiqueta={t('Number of guests')}
               className="tabular-nums"
@@ -298,7 +306,8 @@ export function CalculadoraEvento({
               variant="stroke"
               fullRadius
               aria-label={t('Add one guest')}
-              onClick={() => setPersonas((n) => n + 1)}
+              disabled={personas >= MAX_INVITADOS}
+              onClick={() => setPersonas((n) => Math.min(MAX_INVITADOS, n + 1))}
               className="size-11 active:scale-90 active:border-transparent active:bg-navy active:text-papel active:shadow-none"
             >
               <CompactButton.Icon as={Plus} />

@@ -129,7 +129,7 @@ export function ReservarPage() {
   // Mismo tope que el stepper del widget de la ficha, con la misma fórmula
   // (maxPersonasDe): antes aquí había una copia que topaba en 6 salvo tarifa
   // dual, así que un charter de 30 personas entraba al checkout como uno de 6.
-  const maxPersonas = maxPersonasDe(tour, ficha)
+  const maxPersonas = maxPersonasDe(tour, ficha, variante)
   const personas = Math.min(Math.max(Number(params.get('personas')) || 2, 1), maxPersonas)
 
   return (
@@ -160,7 +160,7 @@ export function ReservarPage() {
       }}
       // Si el widget no mandó desglose (el caso normal, tarifa única), todas
       // las personas son adultos: es lo que este funnel ha asumido siempre.
-      adultosIniciales={adultosUrl || personas}
+      adultosIniciales={Math.min(adultosUrl || personas, maxPersonas)}
       ninosIniciales={ninosUrl}
       bebesIniciales={bebesUrl}
       ninosPremiumInicial={ninosPremiumUrl}

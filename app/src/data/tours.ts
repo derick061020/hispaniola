@@ -7,7 +7,7 @@
 // duplica: la página une `TOURS` (nombre, precio, rating, chip, foto de
 // portada) con `FICHAS` por slug. Si un campo vive en home.ts, se lee de allí.
 
-import type { AddOn } from '@/lib/tarifas'
+import { precioDeTramo, type AddOn } from '@/lib/tarifas'
 import { traducible } from '@/lib/i18n'
 import { REELS_PRODUCTO } from '@/data/reels-producto'
 
@@ -1969,7 +1969,9 @@ export function calcularTotalTour(
       (tr) => tr.desde <= personas && (tr.hasta === null || tr.hasta >= personas),
     )
     if (!t) return null
-    return t.tipo === 'grupo' ? t.precio : t.precio * personas
+    // [2026-12-15] Con el suplemento por persona del tramo de grupo (catamarán de Saona: Odoo
+    // cobra 1.950 + 45 pp y aquí se pintaba 1.950 mientras llegaba la cotización).
+    return precioDeTramo(t, personas)
   }
   if (precioLight === null) return null
   // Tarifa dual (Snorkel Lovers): adultos + niños × su tarifa.
