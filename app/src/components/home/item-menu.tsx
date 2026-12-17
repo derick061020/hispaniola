@@ -1,6 +1,7 @@
 import type { ComponentType } from 'react'
 import { Link } from 'react-router-dom'
 import {
+  Briefcase,
   Building2,
   CircleHelp,
   Compass,
@@ -51,6 +52,8 @@ const ICONOS: Record<string, ComponentType<{ className?: string }>> = {
   // [2026-10-07] El museo subacuático: el edificio con columnas es el icono
   // universal de «museo». Fish ya lo usa el parque marino.
   museo: Landmark,
+  // [2026-12-17] «Travel Agents Only» (Ayuda).
+  agentes: Briefcase,
 }
 
 // [v2 2026-07-27] Red de seguridad. Este archivo ya ha tumbado el menú DOS
@@ -108,6 +111,15 @@ export function ItemMenu({ item, conDescripcion = false }: { item: ItemNav; conD
   // busca con querySelectorAll al abrir el panel y anima cada uno con un
   // stagger corto. No pasa por props (ItemMenu no sabe ni le importa que lo
   // estén animando desde afuera) — mismo trato que MegaTours/MegaEventos.
+  // [2026-12-17] Sale del sitio (portal de agentes): enlace normal en pestaña
+  // nueva. Un <Link> lo resolvería dentro de la SPA y daría «no encontrado».
+  if (item.to && item.externo) {
+    return (
+      <a href={item.to} target="_blank" rel="noopener" className={clases} data-mega-item>
+        {contenido}
+      </a>
+    )
+  }
   if (item.to) {
     return (
       <Link to={item.to} className={clases} data-mega-item>

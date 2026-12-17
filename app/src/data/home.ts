@@ -502,6 +502,8 @@ export type ItemNav = {
   descripcion: string
   /** ruta real (Link SPA) — sin ella el ítem es placeholder del prototipo */
   to?: string
+  /** [2026-12-17] Enlace que sale del sitio: <a> en pestaña nueva, no Link SPA. */
+  externo?: boolean
 }
 
 // Nosotros (PLAN-v3.md §12.2) — fuente: TRIPULACION (4 roles) + FLOTA (3
@@ -649,6 +651,17 @@ export const NAV_AYUDA: ItemNav[] = traducible([
     nombre: 'Blog',
     descripcion: 'Honest guides, stories from the sea and real advice for your trip.',
     to: '/blog',
+  },
+  // [2026-12-17, Gerencia: «¿Pueden añadir, por favor, Travel Agents Only?»]
+  // 6º ítem, en la celda libre. Apunta a /agents, que el .htaccess manda con
+  // 302 a la plataforma de agentes (vercel.json): el dominio de la plataforma
+  // va a cambiar y así basta con tocar el redirect, sin otro build del menú.
+  {
+    id: 'agentes',
+    nombre: 'Travel Agents Only',
+    descripcion: 'Partner portal for travel agents: register, book and get your commission.',
+    to: '/agents',
+    externo: true,
   },
 ])
 

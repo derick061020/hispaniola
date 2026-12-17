@@ -339,6 +339,21 @@
       "source": "/mi-cuenta",
       "destination": "/es/account",
       "permanent": true
+    },
+    {
+      "source": "/agents",
+      "destination": "https://darkgrey-alligator-759168.hostingersite.com/",
+      "permanent": false
+    },
+    {
+      "source": "/es/agents",
+      "destination": "https://darkgrey-alligator-759168.hostingersite.com/",
+      "permanent": false
+    },
+    {
+      "source": "/es/agentes",
+      "destination": "https://darkgrey-alligator-759168.hostingersite.com/",
+      "permanent": false
     }
   ],
   "cleanUrls": true,

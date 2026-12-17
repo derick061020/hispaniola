@@ -27,6 +27,9 @@
  *  nombres propios (Maite, GrandMa, Bávaro Reefs Foundation), marcas y los
  *  códigos de idioma del propio selector. */
 export const ES: Record<string, string> = {
+  // [2026-12-17, Gerencia] 6º ítem de Ayuda: portal de agentes.
+  "Travel Agents Only": "Solo para agentes de viaje",
+  "Partner portal for travel agents: register, book and get your commission.": "Portal para agentes de viaje: regístrate, reserva y cobra tu comisión.",
   // [2026-12-16, Gerencia] Aviso de revisar Spam al reservar (components/reservar/aviso-spam.tsx).
   "Your confirmation email is on its way": "Tu correo de confirmación va en camino",
   "Your receipt email is on its way": "Tu correo con el recibo va en camino",
