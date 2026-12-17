@@ -8,7 +8,7 @@ RewriteEngine On
 RewriteCond %{HTTP_HOST} ^www\.hispaniolaaquaticadventures\.com$ [NC]
 RewriteRule ^ https://hispaniolaaquaticadventures.com%{REQUEST_URI} [R=301,L]
 
-# --- 67 redirecciones de las URLs viejas en espanol ---
+# --- 70 redirecciones de las URLs viejas en espanol ---
 RewriteRule "^tours/semi-private-premium/?$" "/tours/caribbean-escape" [R=301,L]
 RewriteRule "^book/semi-private-premium/?$" "/book/caribbean-escape" [R=301,L]
 RewriteRule "^book/semi-private-premium/thank-you/?$" "/book/caribbean-escape/thank-you" [R=301,L]
@@ -76,6 +76,9 @@ RewriteRule "^travel-agent-registration\.php/?$" "/travel-agents" [R=301,L,QSD]
 RewriteRule "^webres\.php/?$" "/tours" [R=301,L,QSD]
 RewriteRule "^excursion-booking\.php/?$" "/tours" [R=301,L,QSD]
 RewriteRule "^mi-cuenta/?$" "/es/account" [R=301,L]
+RewriteRule "^agents/?$" "https://darkgrey-alligator-759168.hostingersite.com/" [R=302,L]
+RewriteRule "^es/agents/?$" "https://darkgrey-alligator-759168.hostingersite.com/" [R=302,L]
+RewriteRule "^es/agentes/?$" "https://darkgrey-alligator-759168.hostingersite.com/" [R=302,L]
 
 # --- 155 fotos renombradas (Guia SEO de fotografias, 27/11) ---
 RewriteRule "^fotos/ev-corporate-1\.webp$" "/fotos/corporate-catamaran-event-punta-cana.webp" [R=301,L]
