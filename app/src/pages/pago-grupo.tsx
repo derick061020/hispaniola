@@ -5,6 +5,7 @@ import { Footer } from '@/components/home/footer'
 import { Meta } from '@/components/seo/meta'
 import { FormularioStripe, type EstadoFormularioStripe } from '@/components/pagos/formulario-stripe'
 import { Spinner } from '@/components/ui/spinner'
+import { AvisoSpam } from '@/components/reservar/aviso-spam'
 import { confirmarPagoGrupo, obtenerConfig, obtenerPagoGrupo, pagarPagoGrupo, type PagoGrupo } from '@/lib/api/api'
 import { formatoDinero } from '@/data/home'
 import { idiomaUI, t, tp } from '@/lib/i18n'
@@ -126,6 +127,8 @@ export function PagoGrupoPage() {
                     ? tp('You paid for {n} people · {i}. Your receipt is on its way to your email.', { n: pagado.personas, i: formatoDinero(pagado.importe) })
                     : t('Your receipt is on its way to your email.')}
                 </p>
+                {/* [2026-12-16, Gerencia] El recibo también suele caer en Spam. */}
+                <AvisoSpam email={correoValido ? correo : null} que="recibo" className="mt-5" />
               </section>
             ) : !grupo.open ? (
               <section className="mt-6 rounded-card-grande bg-white p-6 text-center shadow-sm">

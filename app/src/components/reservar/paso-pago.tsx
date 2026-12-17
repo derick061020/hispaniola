@@ -9,6 +9,7 @@ import { t } from '@/lib/i18n'
 import { Spinner } from '@/components/ui/spinner'
 import { CasillasAceptacion } from '@/components/reservar/casillas-aceptacion'
 import type { EstadoAceptacion } from '@/lib/aceptacion-legal'
+import { LineaSpam } from '@/components/reservar/aviso-spam'
 
 // Sección 4 del funnel (Fase C, layout Viator): «Pago». El desglose completo
 // del precio vive en la columna derecha (ResumenReserva), así que aquí solo van
@@ -338,6 +339,11 @@ export function PasoPago({
         avisoTerminos={avisoTerminos}
         desactivado={procesando}
       />
+
+      {/* [2026-12-16, Gerencia] A dónde llega la confirmación, y que mire en
+          Spam: casi todas acaban ahí (ver aviso-spam.tsx). Visible también en
+          móvil, donde el botón de pagar vive en la barra de abajo. */}
+      <LineaSpam email={stripe.facturacion.email} />
 
       {/* [2026-08-21, auditoría móvil] En móvil este botón se esconde: la
           acción del paso vive en la barra fija de abajo, con el importe al

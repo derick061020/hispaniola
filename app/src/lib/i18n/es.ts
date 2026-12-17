@@ -27,6 +27,17 @@
  *  nombres propios (Maite, GrandMa, Bávaro Reefs Foundation), marcas y los
  *  códigos de idioma del propio selector. */
 export const ES: Record<string, string> = {
+  // [2026-12-16, Gerencia] Aviso de revisar Spam al reservar (components/reservar/aviso-spam.tsx).
+  "Your confirmation email is on its way": "Tu correo de confirmación va en camino",
+  "Your receipt email is on its way": "Tu correo con el recibo va en camino",
+  "We sent it to": "Lo enviamos a",
+  "Please check your Spam or Junk folder": "Revisa tu carpeta de Spam o Correo no deseado",
+  "— it often lands there. If you find it, mark it as “Not spam”.": "— muchas veces llega ahí. Si lo encuentras, márcalo como «No es spam».",
+  "Our emails come from {n}": "Nuestros correos llegan de {n}",
+  "Add this address to your contacts so the next ones reach your inbox.": "Añade esta dirección a tus contactos para que los siguientes lleguen a tu bandeja de entrada.",
+  "Your confirmation will be sent to": "Te enviaremos la confirmación a",
+  "Your confirmation will be sent by email.": "Te enviaremos la confirmación por correo.",
+  "If you don’t see it, check your Spam folder.": "Si no la ves, revisa tu carpeta de Spam.",
   // [2026-12-05, Melvin] «Leer más» y «Compartir» salían en español en la versión en inglés.
   'Read more': 'Leer más',
   'Read less': 'Leer menos',

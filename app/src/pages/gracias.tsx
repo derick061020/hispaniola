@@ -7,6 +7,7 @@ import { etiquetaOcasion } from '@/components/reservar/tipos'
 import { sumarDias, fechaLarga } from '@/lib/fechas'
 import { buscarReserva, type Reserva } from '@/lib/reservas'
 import { menuDeLaReserva } from '@/lib/menu-reserva'
+import { AvisoSpam } from '@/components/reservar/aviso-spam'
 import { dispararConfetti } from '@/lib/celebracion'
 import { confirmarPago, enviarFormulario, leerCheckout } from '@/lib/api/api'
 import { BotonCalendario } from '@/components/ui/boton-calendario'
@@ -272,6 +273,7 @@ export function GraciasPage() {
             <p className="text-xs font-semibold uppercase tracking-wide text-navy-soft">{t('Your booking code')}</p>
             <p className="font-mono text-2xl font-semibold tracking-wider text-navy sm:text-3xl">{codigo}</p>
           </div>
+          <AvisoSpam className="mt-6" />
           <p className="mt-6 text-sm">
             <Link to={`/my-booking?codigo=${codigo}`} className="font-semibold text-aqua-dark hover:underline">
               {t('See it in My booking (code + e-mail) →')}
@@ -382,6 +384,10 @@ export function GraciasPage() {
             <span className="font-medium text-navy">{reserva.contacto.email}</span> {t('and on WhatsApp.')}
           </p>
         </div>
+
+        {/* [2026-12-16, Gerencia] Casi todas las confirmaciones caen en Spam:
+            se avisa aquí, bien visible, para que no lo pregunten por WhatsApp. */}
+        <AvisoSpam email={reserva.contacto.email} className="mt-8" />
 
         {/* 2. CÓDIGO — destacado */}
         <div className="mt-8 flex flex-col items-center gap-2 rounded-card-grande border-2 border-linea-fuerte bg-papel-hueso px-6 py-5 text-center">
