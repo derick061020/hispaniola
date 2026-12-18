@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { SEO_POR_RUTA } from '@/data/seo'
+import { SEO_POR_RUTA, SEO_POR_RUTA_ES } from '@/data/seo'
 import { idiomaUI, rutaEnIdioma } from '@/lib/i18n'
 import { DOMINIO } from '@/lib/seo/dominio'
 
@@ -117,9 +117,10 @@ export function Meta({
   const url = idioma === 'es' && urlEs ? urlEs : urlEn
   // [2026-10-23, Marketing, SEO punto 3] Las rutas con texto de buscador
   // escrito por Marketing lo usan tal cual (ya incluye la marca donde cabe).
-  // Solo en inglés: está escrito en inglés. En /es/ va el título traducido de
-  // la página más la marca.
-  const seo = idioma === 'en' ? SEO_POR_RUTA[ruta] : undefined
+  // [2026-12-18, Gerencia, informe de Bing] Y en /es/ los suyos, escritos en
+  // español (SEO_POR_RUTA_ES). Una ruta que no esté en la lista de su idioma
+  // sigue con el título traducido de la página más la marca.
+  const seo = (idioma === 'en' ? SEO_POR_RUTA : SEO_POR_RUTA_ES)[ruta]
   const tituloFinal = tituloSeo || (seo ? seo.titulo : `${titulo} · ${NOMBRE_SITIO}`)
   const descripcionFinal = descripcionSeo || seo?.descripcion || descripcion
   const imagenAbs = imagen ? absoluta(imagen) : undefined

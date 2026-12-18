@@ -56,7 +56,15 @@ if (!original.includes('<div id="root"></div>')) {
 }
 
 // 1) La copia sin prerender, para el resto de rutas.
-writeFileSync(join(DIST, 'app.html'), original)
+// [2026-12-18, Gerencia (Sr. Fernando), informe de Bing: «18 páginas sin
+// título»] app.html no traía <title>: todo lo que sirve (el funnel de reserva,
+// la cuenta, las de gracias, un artículo de Odoo publicado después del build)
+// le llegaba sin título a un rastreador que no ejecuta JS. Lleva uno genérico
+// marcado `data-ssr-head`: main.tsx lo retira al arrancar y <Meta> pone el de
+// la página, igual que en las prerenderizadas. (genera-htaccess.mjs hace de
+// esta copia el 404.html, con su propio título y noindex.)
+const TITULO_APP = '<title data-ssr-head>Hispaniola Aquatic Adventures · Punta Cana</title>'
+writeFileSync(join(DIST, 'app.html'), original.replace('</head>', () => `    ${TITULO_APP}\n  </head>`))
 
 // 2) La cabecera de la home, en inglés y en español, con React en Node.
 const vite = await createServer({
@@ -265,6 +273,11 @@ try {
     // Fuera del sitemap pero enlazadas desde la web: van con su noindex.
     ...ARTICULOS.map((a) => `/blog/${a.slug}`),
     ...Object.values(LEGAL).map((d) => `/legal/${d.slug}`),
+    // [2026-12-18, Gerencia, informe de Bing] El registro de agentes salió del
+    // sitemap (va noindex), pero sigue enlazado en el menú: HTML propio con su
+    // noindex, en los dos idiomas, en vez de caer en el 404.
+    '/travel-agents',
+    '/es/travel-agents',
     // [2026-12-02, URLs /es/] La versión española de cada página que la tiene:
     // las que pone el sitemap (incluida la home, /es/) menos los artículos del
     // blog, que solo existen en inglés.

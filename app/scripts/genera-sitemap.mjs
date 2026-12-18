@@ -46,6 +46,7 @@ async function datos(fichero, nombres) {
 // Rutas fijas indexables. NO estan aqui, a proposito:
 //   · /book/*, /my-booking, /account y las de gracias — transaccionales, van
 //     `indexable={false}` en su propio <Meta>.
+//   · /travel-agents — el registro de agentes, `noindex` desde el 18/12.
 //   · /legal/* — tambien `noindex`: son documentos de servicio, no contenido
 //     que deba competir en buscadores.
 //   · /fundaciones — `Disallow` en robots.txt.
@@ -74,7 +75,8 @@ const FIJAS = [
   ['/guides', 0.7, 'weekly'],
   ['/blog', 0.7, 'weekly'],
   ['/contact', 0.6, 'monthly'],
-  ['/travel-agents', 0.5, 'monthly'],
+  // [2026-12-18, Gerencia, informe de Bing] /travel-agents (registro de
+  // agentes) ya no entra: va noindex (pages/agentes.tsx).
   ['/careers', 0.4, 'monthly'],
   ['/marine-park', 0.6, 'monthly'],
   ['/underwater-museum', 0.7, 'monthly'],

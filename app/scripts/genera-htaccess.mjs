@@ -9,7 +9,7 @@
  *  es lo que garantiza que las dos configuraciones no se separen nunca: si se
  *  añade un redirect en `vercel.json`, aparece solo en el `.htaccess`.
  */
-import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { dirname, join } from 'node:path'
 
@@ -62,6 +62,17 @@ for (const r of vercel.redirects) {
   // y arrastrar esos parametros a la web nueva no sirve de nada: no los lee
   // nadie y ensucian la analitica. La ruta limpia es la que hereda el SEO.
   const flags = r.source.includes('.php') ? `R=${codigo},L,QSD` : `R=${codigo},L`
+  // [2026-12-18, Gerencia (Sr. Fernando), informe de Bing: «casi todo viene de
+  // las URLs con parámetros (hotel_id, tour, lang…)»] La web vieja servía el
+  // español con `?lang=es` en la MISMA URL. Hasta hoy esas URLs acababan en la
+  // página inglesa; ahora la que traía `lang=es` va a su versión /es/, que es
+  // la que hereda lo que Bing tenía indexado en español. El resto de
+  // parámetros se sigue tirando (QSD). Solo .htaccess: Vercel no sirve el sitio.
+  if (r.source.includes('.php') && r.destination.startsWith('/')) {
+    const destinoEs = r.destination === '/' ? '/es/' : `/es${r.destination}`
+    lineas.push('RewriteCond %{QUERY_STRING} (^|&)lang=es(&|$) [NC]')
+    lineas.push(`RewriteRule "^${origen}/?$" "${destinoEs}" [${flags}]`)
+  }
   lineas.push(`RewriteRule "^${origen}/?$" "${r.destination}" [${flags}]`)
 }
 
@@ -126,6 +137,40 @@ lineas.push(
   '  Header always set Strict-Transport-Security "max-age=31536000"',
   '</IfModule>',
   '',
+  // [2026-12-18, Gerencia (Sr. Fernando), informe de Bing Webmaster Tools:
+  // «poner noindex en Voucher, webres.php, el registro de agentes, la 404 y el
+  // PDF de la guía de reservas»] Lo que no es HTML (un PDF) o no llega a
+  // pintarse (una redirección, un 404) no puede llevar <meta name="robots">:
+  // se dice con la cabecera X-Robots-Tag, que Bing y Google leen igual.
+  //  · Todos los PDF: son material de apoyo (guías, presentaciones de los
+  //    correos), no páginas que deban competir en el buscador.
+  //  · Las URLs viejas del motor de reservas y del voucher (webres.php,
+  //    excursion-booking.php, voucher*), y el registro de agentes viejo
+  //    (travel-agent-registration.php): ya redirigen o dan 404; la cabecera
+  //    es el segundo cinturón para que Bing las suelte.
+  //  · Las pantallas que solo pinta el navegador (funnel, cuenta, gracias,
+  //    pago por grupos) y las /es/ que no tienen versión propia (artículos del
+  //    blog y legales en /es/): sin esto, a un rastreador sin JS le llegaba
+  //    app.html, igual en todas. NO entran los /blog/<slug> ingleses: un
+  //    artículo publicado en Odoo después del build se sirve con app.html y
+  //    tiene que poder indexarse.
+  // El registro de agentes nuevo (/travel-agents) y la 404 llevan además su
+  // <meta name="robots" content="noindex"> en el propio HTML.
+  '# --- noindex por cabecera (informe de Bing, 18/12) ---',
+  '<IfModule mod_headers.c>',
+  '  <FilesMatch "\\.pdf$">',
+  '    Header set X-Robots-Tag "noindex, nofollow"',
+  '  </FilesMatch>',
+  '</IfModule>',
+  '<IfModule mod_setenvif.c>',
+  '  SetEnvIfNoCase Request_URI "^/(es/)?(voucher|webres\\.php|excursion-booking\\.php|travel-agent-registration\\.php)" HAA_NOINDEX=1',
+  '  SetEnvIfNoCase Request_URI "^/(es/)?(book/|my-booking|account|group-pay/|fundaciones|events/[^/]+/thank-you)" HAA_NOINDEX=1',
+  '  SetEnvIfNoCase Request_URI "^/es/(blog/[^/]+|legal/)" HAA_NOINDEX=1',
+  '</IfModule>',
+  '<IfModule mod_headers.c>',
+  '  Header always set X-Robots-Tag "noindex, nofollow" env=HAA_NOINDEX',
+  '</IfModule>',
+  '',
   '# --- Cache ---',
   '# Los ficheros de /assets llevan hash en el nombre: cachearlos un ano es',
   '# seguro, y es lo que hace Vercel. index.html NUNCA se cachea, o el',
@@ -145,7 +190,9 @@ lineas.push(
   '  </IfModule>',
   '</FilesMatch>',
   '',
-  'ErrorDocument 404 /app.html',
+  // [2026-12-18, informe de Bing] La 404 tiene su propio HTML (abajo): con
+  // título y noindex, en vez de app.html sin título.
+  'ErrorDocument 404 /404.html',
   '',
 )
 
@@ -185,7 +232,20 @@ writeFileSync(
 // viejo a quien caiga en una URL inexistente.
 // [2026-12-02] Copia de app.html (el HTML de la SPA sin prerender), no de
 // index.html, que ahora es solo la home.
-copyFileSync(join(raiz, 'dist', 'app.html'), join(raiz, 'dist', '404.html'))
+// [2026-12-18, Gerencia (Sr. Fernando), informe de Bing: «noindex en la 404»
+// y «18 páginas sin título»] Ya no es una copia literal: lleva SU título y
+// `noindex` (marcados `data-ssr-head`: main.tsx los retira al arrancar y la
+// SPA pinta NoEncontrado, que pone los mismos con <Meta>). Es el ErrorDocument
+// del .htaccess, así que cualquier URL inexistente le llega a Bing con 404,
+// título propio y noindex.
+const app = readFileSync(join(raiz, 'dist', 'app.html'), 'utf8')
+const cabeza404 = [
+  '<title data-ssr-head>Page not found · Hispaniola Aquatic Adventures</title>',
+  '<meta name="robots" content="noindex, nofollow" data-ssr-head />',
+].join('\n    ')
+const conTitulo = app.replace(/<title data-ssr-head>[^<]*<\/title>\s*/, '')
+if (conTitulo === app) throw new Error('genera-htaccess: app.html no trae el <title data-ssr-head> del prerender')
+writeFileSync(join(raiz, 'dist', '404.html'), conTitulo.replace('</head>', () => `    ${cabeza404}\n  </head>`))
 
 // [2026-12-02] En /.well-known, un 404 de texto plano y no la web: lo que
 // llega aquí es un agente buscando un fichero, no una persona.

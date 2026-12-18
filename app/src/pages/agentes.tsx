@@ -14,6 +14,11 @@ export function AgentesPage() {
         titulo={t('Travel agents')}
         descripcion={t('Registration for travel agencies and DMCs: direct coordination, formal invoicing and real availability.')}
         ruta="/travel-agents"
+        // [2026-12-18, Gerencia (Sr. Fernando), informe de Bing] El registro
+        // de agentes va noindex: es un formulario de alta, no una página que
+        // deba salir en buscadores. Fuera también del sitemap
+        // (genera-sitemap.mjs); el prerender la sigue pintando con su noindex.
+        indexable={false}
       />
       {/* [2026-12-02, Samuel: Accesibilidad ~100 en Lighthouse] La página no tenía <main>:
          Lighthouse (landmark-one-main) pedía exactamente uno. Envuelve del hero al
