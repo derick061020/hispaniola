@@ -176,7 +176,7 @@ export const FOTOS_SEO: Record<string, FotoSeo> = {
   "flota-joker-dron": { alt: "Joker two-deck catamaran with its slide, anchored in Punta Cana", title: "Joker – Fleet" },
   "flota-karaya-dron": { alt: "Aerial view of Karaya, the two-level event catamaran, anchored in Punta Cana", title: "Karaya – Fleet" },
   "charter-maite-dron": { alt: "Aerial view of the Maite private sailing catamaran in Punta Cana", title: "Maite – Private Boats" },
-  "charter-santa-maria-dron": { alt: "Aerial view of the Santa Maria private catamaran with guests on board in Punta Cana", title: "Santa Maria – Private Boats" },
+  "charter-santa-maria-dron-navegando": { alt: "Aerial view of the Santa Maria private catamaran under way with guests on board in Punta Cana", title: "Santa Maria – Private Boats" },
   "charter-forever-teresa-dron": { alt: "Aerial view of the Forever Teresa private catamaran in Punta Cana", title: "Forever Teresa – Private Boats" },
   "charter-follow-your-dreams-dron": { alt: "Aerial view of the Follow Your Dreams private boat in Punta Cana", title: "Follow Your Dreams – Private Boats" },
   "plato-chicken-bodegon": { alt: "Grilled chicken breast with fries and vegetables", title: "Grilled chicken breast – menu" },

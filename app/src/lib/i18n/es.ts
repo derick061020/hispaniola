@@ -3815,7 +3815,7 @@ export const ES: Record<string, string> = {
   "Joker two-deck catamaran with its slide, anchored in Punta Cana": "El Joker, catamarán de dos cubiertas con tobogán, fondeado en Punta Cana",
   "Aerial view of Karaya, the two-level event catamaran, anchored in Punta Cana": "Vista aérea del Karaya, el catamarán de eventos de dos niveles, fondeado en Punta Cana",
   "Aerial view of the Maite private sailing catamaran in Punta Cana": "Vista aérea del catamarán de vela privado Maite en Punta Cana",
-  "Aerial view of the Santa Maria private catamaran with guests on board in Punta Cana": "Vista aérea del catamarán privado Santa Maria con huéspedes a bordo en Punta Cana",
+  "Aerial view of the Santa Maria private catamaran under way with guests on board in Punta Cana": "Vista aérea del catamarán privado Santa Maria navegando con huéspedes a bordo en Punta Cana",
   "Aerial view of the Forever Teresa private catamaran in Punta Cana": "Vista aérea del catamarán privado Forever Teresa en Punta Cana",
   "Aerial view of the Follow Your Dreams private boat in Punta Cana": "Vista aérea del barco privado Follow Your Dreams en Punta Cana",
 }

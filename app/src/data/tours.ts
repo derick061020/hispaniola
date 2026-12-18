@@ -1054,6 +1054,8 @@ export const FICHAS: Record<string, FichaTour> = traducible({
     // su foto de dron, que es lo que pinta la tarjeta de h-56 a todo el ancho).
     // GrandMa no tiene foto de dron. Follow Your Dreams vive solo en Odoo: su
     // `photo` se cambió allí a `charter-follow-your-dreams-dron`.
+    // Santa Maria va con la toma navegando (`-navegando`): en la de cerca el barco
+    // es más alto que la franja de la tarjeta y salía sin toldo ni proa.
     //
     // Maite: 4h, 2 horarios, 2 tramos. Para 8 pax, US$ 625 por grupo
     // (+ US$ 25/pax meal/transport). Para 20 pax, US$ 99 por persona.
@@ -1163,7 +1165,7 @@ export const FICHAS: Record<string, FichaTour> = traducible({
         aforoMaximo: 45,
         duracion: '4 hours',
         duracionHoras: 4,
-        foto: 'charter-santa-maria-dron',
+        foto: 'charter-santa-maria-dron-navegando',
         horarios: [
           { hora: '9:00 AM', regreso: '12:55 PM' },
           { hora: '2:00 PM', regreso: '6:00 PM' },
