@@ -209,12 +209,21 @@ const VIDEO_BARCO = {
 } as const
 
 /** Las fotos que acompañan al vídeo, con su etiqueta de encuadre. */
-function galeriaDe(barco: BarcoFlota, extras: Array<[foto: string, etiqueta: string, alt: string]>): MediaBarco[] {
-  return [
-    { ...VIDEO_BARCO, alt: `Video tour of the ${barco.nombre}` },
+// [2026-12-17, Sr. Fernando: «utilizar una panorámica de dron para cada uno»]
+// Con `dronPrimero`, lo primero que se ve es la toma de dron del barco y el
+// vídeo genérico pasa al FINAL de la galería (sigue ahí, y con él el 360º).
+// Sin fotos de dron (GrandMa) se queda el orden de antes: vídeo primero.
+function galeriaDe(
+  barco: BarcoFlota,
+  extras: Array<[foto: string, etiqueta: string, alt: string]>,
+  dronPrimero = false,
+): MediaBarco[] {
+  const video: MediaBarco = { ...VIDEO_BARCO, alt: `Video tour of the ${barco.nombre}` }
+  const fotos: MediaBarco[] = [
     { tipo: 'foto', foto: barco.foto, etiqueta: 'Exterior', alt: barco.fotoAlt },
     ...extras.map(([foto, etiqueta, alt]): MediaBarco => ({ tipo: 'foto', foto, etiqueta, alt })),
   ]
+  return dronPrimero ? [...fotos, video] : [video, ...fotos]
 }
 
 // Las fotos de apoyo son REPETIDAS del repo (galerías de tours + cocina/bar
@@ -299,7 +308,8 @@ export const MEDIA_FLOTA: Record<string, MediaBarco[]> = traducible(Object.fromE
         ['galeria-isla-saona-3', 'At anchor', 'The boat anchored over shallow turquoise water'],
       ],
     ]
-    return [barco.nombre, galeriaDe(barco, DRON_FLOTA[barco.nombre] ?? juegos[i % juegos.length])]
+    const dron = DRON_FLOTA[barco.nombre]
+    return [barco.nombre, dron ? galeriaDe(barco, dron, true) : galeriaDe(barco, juegos[i % juegos.length])]
   }),
 ))
 
