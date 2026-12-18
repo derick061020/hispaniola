@@ -29,6 +29,14 @@ import { traducible } from '@/lib/i18n'
 //   cocina-flotante-plataforma.webp ← images/food/floating_kitchen.jpg
 //   bar-flotante.webp        ← images/food/floating_bar.jpg
 //
+// [2026-12-17, Sr. Fernando en Gerencia: «utilizar una panorámica de dron
+// para cada uno»] Santa María, Forever Teresa, Maite, Joker y Karaya pasan a
+// `flota-<barco>-dron.webp` (recorte 16:10 de sus fotos de dron; las otras
+// tres de cada barco van a su galería en data/flota.ts). Nombre NUEVO y no
+// el mismo archivo: /fotos se cachea 7 días. GrandMa no tiene fotos de dron
+// y sigue con la suya. Los `flota-*.webp` viejos se quedan: los usan otras
+// páginas (eventos, guías, «por qué reservar»).
+//
 // La donación/fundación/arrecife NO se duplica aquí — sigue viviendo SOLO en
 // /sostenibilidad; esta página solo menciona + enlaza (ArrecifeTeaser, sin
 // cambios), mismo límite que ya existía.
@@ -358,8 +366,8 @@ export const FLOTA: BarcoFlota[] = traducible([
     eslora: '41 ft',
     anio: '2013',
     descripcionCorta: 'Designed and built especially for our fleet. Stable and comfortable for the classic tour.',
-    foto: 'flota-santa-maria',
-    fotoAlt: 'Santa María catamaran sailing with passengers on board',
+    foto: 'flota-santa-maria-dron',
+    fotoAlt: 'Aerial view of the Santa María catamaran under way with guests on board',
     chipFoto: 'Shared tours',
     capacidad: 'Up to 20',
     idealPara: 'Ideal for the classic tour',
@@ -373,7 +381,7 @@ export const FLOTA: BarcoFlota[] = traducible([
     // Las descripciones van a `line-clamp-2` en la card (igual que en la de
     // tours): si no caben en dos líneas, el corte se lleva justo el final.
     descripcionCorta: 'Our longest catamaran, with room to spare on board.',
-    foto: 'flota-forever-teresa',
+    foto: 'flota-forever-teresa-dron',
     fotoAlt: 'Forever Teresa catamaran seen from the air',
     chipFoto: 'Large groups',
     capacidad: 'Up to 120',
@@ -386,8 +394,8 @@ export const FLOTA: BarcoFlota[] = traducible([
     eslora: '39 ft',
     anio: '2016',
     descripcionCorta: 'The most modern sailing cruise in Punta Cana / Bávaro. Romantic and calm.',
-    foto: 'flota-maite',
-    fotoAlt: 'Maite sailing catamaran under way with its sail unfurled',
+    foto: 'flota-maite-dron',
+    fotoAlt: 'Aerial view of the Maite sailing catamaran at anchor over turquoise water',
     chipFoto: 'Sailing',
     capacidad: 'Up to 20',
     idealPara: 'Ideal for couples and sunsets',
@@ -414,8 +422,8 @@ export const FLOTA: BarcoFlota[] = traducible([
     eslora: null,
     anio: null,
     descripcionCorta: 'Two decks, a slide, a bar and a sliding roof. Built for your group’s party.',
-    foto: 'flota-joker',
-    fotoAlt: 'Joker catamaran with passengers on the upper deck',
+    foto: 'flota-joker-dron',
+    fotoAlt: 'Joker two-deck catamaran with its slide, at anchor off the beach',
     chipFoto: 'Events',
     // Joker no entra en las tablas del charter ni en las specs con una cifra
     // propia — se cotiza. No se le pone un «hasta N» inventado.
@@ -429,7 +437,7 @@ export const FLOTA: BarcoFlota[] = traducible([
     eslora: '938 m² · 2 levels',
     anio: null,
     descripcionCorta: 'The largest in the Caribbean: the stage for weddings and celebrations.',
-    foto: 'flota-karaya',
+    foto: 'flota-karaya-dron',
     fotoAlt: 'Karaya, the largest events catamaran in the Caribbean, with two levels',
     chipFoto: 'Events',
     capacidad: 'Up to 350',

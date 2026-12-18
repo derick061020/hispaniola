@@ -168,6 +168,17 @@ export const FOTOS_SEO: Record<string, FotoSeo> = {
   "flota-grandma": { alt: "Aerial view of the GrandMa catamaran with guests on deck in Punta Cana", title: "GrandMa – Private Boats" },
   "flota-forever-teresa": { alt: "Forever Teresa catamaran sailing over turquoise water in Punta Cana", title: "Forever Teresa – Private Boats" },
   "flota-karaya": { alt: "Karaya, the two-level event catamaran, anchored in Punta Cana", title: "Karaya – Corporate & MICE" },
+  // [2026-12-17] Fotos de dron de cada barco (Gerencia 17/12). Las de la
+  // galería de /fleet llevan su alt en data/flota.ts.
+  "flota-santa-maria-dron": { alt: "Aerial view of the Santa Maria private catamaran under way in Punta Cana", title: "Santa Maria – Fleet" },
+  "flota-forever-teresa-dron": { alt: "Aerial view of the Forever Teresa catamaran at anchor in Punta Cana", title: "Forever Teresa – Fleet" },
+  "flota-maite-dron": { alt: "Aerial view of the Maite sailing catamaran at anchor in Punta Cana", title: "Maite – Fleet" },
+  "flota-joker-dron": { alt: "Joker two-deck catamaran with its slide, anchored in Punta Cana", title: "Joker – Fleet" },
+  "flota-karaya-dron": { alt: "Aerial view of Karaya, the two-level event catamaran, anchored in Punta Cana", title: "Karaya – Fleet" },
+  "charter-maite-dron": { alt: "Aerial view of the Maite private sailing catamaran in Punta Cana", title: "Maite – Private Boats" },
+  "charter-santa-maria-dron": { alt: "Aerial view of the Santa Maria private catamaran with guests on board in Punta Cana", title: "Santa Maria – Private Boats" },
+  "charter-forever-teresa-dron": { alt: "Aerial view of the Forever Teresa private catamaran in Punta Cana", title: "Forever Teresa – Private Boats" },
+  "charter-follow-your-dreams-dron": { alt: "Aerial view of the Follow Your Dreams private boat in Punta Cana", title: "Follow Your Dreams – Private Boats" },
   "plato-chicken-bodegon": { alt: "Grilled chicken breast with fries and vegetables", title: "Grilled chicken breast – menu" },
   "plato-fish-bodegon": { alt: "Grilled fish fillet with fries and vegetables", title: "Grilled fish fillet – menu" },
   "plato-mariscos": { alt: "Seafood plate with grilled lobster and shrimp skewers", title: "Seafood plate – menu" },

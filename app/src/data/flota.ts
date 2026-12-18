@@ -233,6 +233,38 @@ function galeriaDe(barco: BarcoFlota, extras: Array<[foto: string, etiqueta: str
 // mentira para quien navega con lector de pantalla, y una etiqueta de
 // encuadre equivocada lo es para todo el mundo. Si mañana se cambia un
 // archivo, hay que volver a mirarlo.
+// [2026-12-17, Sr. Fernando: «utilizar una panorámica de dron para cada uno»]
+// Los barcos con fotos de dron llevan en la galería SUS otras tres tomas, no
+// las fotos de apoyo de arriba. Cada una se miró antes de escribir su etiqueta.
+// GrandMa no tiene tomas de dron: sigue con su juego de apoyo.
+const DRON_FLOTA: Record<string, Array<[string, string, string]>> = {
+  'Santa María': [
+    ['flota-santa-maria-dron-2', 'From the air', 'The Santa María under way from behind, with its slide and guests on both decks'],
+    ['flota-santa-maria-dron-3', 'Under way', 'The Santa María crossing open water with its wake behind it'],
+    ['flota-santa-maria-dron-4', 'Open sea', 'The Santa María heading out to sea, seen from above'],
+  ],
+  'Forever Teresa': [
+    ['flota-forever-teresa-dron-2', 'At anchor', 'The Forever Teresa anchored over a reef, seen from the bow'],
+    ['flota-forever-teresa-dron-3', 'From the stern', 'The Forever Teresa from behind, with its blue canopy over the upper deck'],
+    ['flota-forever-teresa-dron-4', 'From above', 'Overhead view of the Forever Teresa and its upper deck'],
+  ],
+  Maite: [
+    ['flota-maite-dron-2', 'Close up', 'The Maite at anchor seen from above, with its deck and mast'],
+    ['flota-maite-dron-3', 'At anchor', 'The Maite anchored over a reef, seen from the stern'],
+    ['flota-maite-dron-4', 'From the air', 'The Maite at anchor in calm water, seen from the air'],
+  ],
+  Joker: [
+    ['flota-joker-dron-2', 'The hull', 'The Joker at anchor, with its name painted on the hull'],
+    ['flota-joker-dron-3', 'The slide', 'The Joker from the side, with the slide down to the water'],
+    ['flota-joker-dron-4', 'From the stern', 'The Joker from behind, with the slide and the boarding ladder'],
+  ],
+  Karaya: [
+    ['flota-karaya-dron-2', 'From the air', 'The Karaya at anchor over a reef, with its two levels and support boats'],
+    ['flota-karaya-dron-3', 'At sunset', 'The Karaya anchored off the coast in the late afternoon light'],
+    ['flota-karaya-dron-4', 'The upper deck', 'Close aerial view of the Karaya, with its mural and the octopus on deck'],
+  ],
+}
+
 export const MEDIA_FLOTA: Record<string, MediaBarco[]> = traducible(Object.fromEntries(
   FLOTA.map((barco, i) => {
     const juegos: Array<Array<[string, string, string]>> = [
@@ -267,7 +299,7 @@ export const MEDIA_FLOTA: Record<string, MediaBarco[]> = traducible(Object.fromE
         ['galeria-isla-saona-3', 'At anchor', 'The boat anchored over shallow turquoise water'],
       ],
     ]
-    return [barco.nombre, galeriaDe(barco, juegos[i % juegos.length])]
+    return [barco.nombre, galeriaDe(barco, DRON_FLOTA[barco.nombre] ?? juegos[i % juegos.length])]
   }),
 ))
 

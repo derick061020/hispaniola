@@ -1049,6 +1049,11 @@ export const FICHAS: Record<string, FichaTour> = traducible({
     // Santa Maria) o 3 (GrandMa, Forever Teresa 3h). Los precios vienen
     // verbatim del schema.org de la web del cliente (JSON-LD verificado).
     // Las fotos están en /fotos (flota-*).
+    // [2026-12-17, Sr. Fernando: «una panorámica de dron para cada uno»] Maite,
+    // Santa Maria y Forever Teresa usan `charter-<barco>-dron` (recorte 2,5:1 de
+    // su foto de dron, que es lo que pinta la tarjeta de h-56 a todo el ancho).
+    // GrandMa no tiene foto de dron. Follow Your Dreams vive solo en Odoo: su
+    // `photo` se cambió allí a `charter-follow-your-dreams-dron`.
     //
     // Maite: 4h, 2 horarios, 2 tramos. Para 8 pax, US$ 625 por grupo
     // (+ US$ 25/pax meal/transport). Para 20 pax, US$ 99 por persona.
@@ -1076,7 +1081,7 @@ export const FICHAS: Record<string, FichaTour> = traducible({
         aforoMaximo: 15,
         duracion: '4 hours',
         duracionHoras: 4,
-        foto: 'flota-maite',
+        foto: 'charter-maite-dron',
         horarios: [
           { hora: '9:00 AM', regreso: '1:00 PM' },
           { hora: '2:00 PM', regreso: '6:00 PM' },
@@ -1158,7 +1163,7 @@ export const FICHAS: Record<string, FichaTour> = traducible({
         aforoMaximo: 45,
         duracion: '4 hours',
         duracionHoras: 4,
-        foto: 'flota-santa-maria',
+        foto: 'charter-santa-maria-dron',
         horarios: [
           { hora: '9:00 AM', regreso: '12:55 PM' },
           { hora: '2:00 PM', regreso: '6:00 PM' },
@@ -1195,7 +1200,7 @@ export const FICHAS: Record<string, FichaTour> = traducible({
         aforoMaximo: 85,
         duracion: '3 hours',
         duracionHoras: 3,
-        foto: 'flota-forever-teresa',
+        foto: 'charter-forever-teresa-dron',
         horarios: [
           { hora: '9:00 AM', regreso: '12:00 PM' },
           { hora: '3:00 PM', regreso: '6:00 PM' },
@@ -1236,7 +1241,7 @@ export const FICHAS: Record<string, FichaTour> = traducible({
         aforoMaximo: 85,
         duracion: '4 hours',
         duracionHoras: 4,
-        foto: 'flota-forever-teresa',
+        foto: 'charter-forever-teresa-dron',
         horarios: [
           { hora: '9:00 AM', regreso: '12:55 PM' },
           { hora: '2:00 PM', regreso: '6:00 PM' },
