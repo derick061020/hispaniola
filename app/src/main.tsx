@@ -6,12 +6,15 @@ import App from './App.tsx'
 import { PREFIJO_ES, ProveedorIdioma, idiomaUI, preparaIdioma, useIdiomaUI } from '@/lib/i18n'
 import { ProveedorMoneda } from '@/lib/proveedor-moneda'
 import { recordarOrigenVisita } from '@/lib/origen-visita'
+import { recordarAgenteRef } from '@/lib/agente-ref'
 import { iniciaPausaAnimaciones } from '@/lib/pausa-animaciones'
 
 // Antes de pintar nada: si la URL trae la campaña (`?utm_campaign=…` de un
 // anuncio de Meta), se guarda para que llegue a Odoo aunque el visitante
 // navegue tres páginas antes de reservar. Ver lib/origen-visita.ts.
 recordarOrigenVisita()
+// [2026-12-18] Y el código del agente de viajes (?ref=), 30 días. Ver lib/agente-ref.ts.
+recordarAgenteRef()
 // [2026-12-01] Congela las animaciones CSS de lo que no está en pantalla.
 iniciaPausaAnimaciones()
 

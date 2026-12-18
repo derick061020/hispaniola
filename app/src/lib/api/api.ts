@@ -1,6 +1,7 @@
 import { llamar, llamarSobre, enviarBaliza } from './cliente'
 import { idiomaDelNavegador } from '@/lib/idioma'
 import { datosMeta, origenVisita } from '@/lib/origen-visita'
+import { agenteRef } from '@/lib/agente-ref'
 import type {
   ConfigPublica, Cotizacion, Disponibilidad, Hotel, IntencionPago, ParcheCheckout,
   Paquete, Pax, Pedido, Reserva, Tour,
@@ -401,6 +402,10 @@ export function metaOrigen() {
     language: idiomaDelNavegador(),
     // [2026-12-12] API de conversiones de Meta (fbp, fbc, fbclid).
     ...datosMeta(),
+    // [2026-12-18] Código del agente de viajes (`?ref=`, guardado 30 días):
+    // Odoo lo pone en «Código de agente (BRG)» de la reserva y avisa a la
+    // plataforma de agentes. Ver lib/agente-ref.ts.
+    ...agenteRef(),
   }
 }
 
