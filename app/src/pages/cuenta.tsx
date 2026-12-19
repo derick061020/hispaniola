@@ -76,7 +76,7 @@ export function CuentaPage() {
   return (
     <>
       <Meta
-        titulo={t('My account · Hispaniola Aquatic Adventures')}
+        titulo={t('My account | Hispaniola Aquatic Adventures')}
         descripcion={t('Sign in to see your bookings, choose your menu and update your details.')}
         ruta="/account"
         indexable={false}

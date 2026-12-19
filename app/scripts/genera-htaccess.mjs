@@ -110,8 +110,17 @@ lineas.push(
   // [2026-12-02, URLs /es/] La home española es dist/es/index.html: /es y /es/
   // la sirven sin redirección (el canonical dice /es/).
   'RewriteRule "^es/?$" "/es/index.html" [L]',
+  // [2026-12-19, Samuel: «arreglar el 500 de /es/blog/<slug>»] La condición
+  // mira el fichero EXACTO de la URL (%{DOCUMENT_ROOT}/$1.html), no
+  // %{REQUEST_FILENAME}.html. Con una carpeta que no existe, LiteSpeed deja
+  // REQUEST_FILENAME en el último trozo que sí existe y el resto va a
+  // PATH_INFO: /es/blog/<slug> daba REQUEST_FILENAME=.../es/blog, «es/blog.html
+  // existe» salía verdadero, reescribía a /es/blog/<slug>.html y vuelta a
+  // empezar hasta el 500. Lo mismo con /fleet/ (500) y /tours/ (404, iba a
+  // /tours/.html). Probado en el servidor real con una carpeta de prueba: allí
+  // DOCUMENT_ROOT es public_html.
   'RewriteCond %{REQUEST_FILENAME} !-f',
-  'RewriteCond %{REQUEST_FILENAME}.html -f',
+  'RewriteCond %{DOCUMENT_ROOT}/$1.html -f',
   'RewriteRule "^(.+)$" "/$1.html" [L]',
   'RewriteCond %{REQUEST_URI} "^/(.+)/$"',
   'RewriteCond %{DOCUMENT_ROOT}/%1.html -f',

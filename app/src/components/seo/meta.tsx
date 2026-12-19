@@ -121,7 +121,10 @@ export function Meta({
   // español (SEO_POR_RUTA_ES). Una ruta que no esté en la lista de su idioma
   // sigue con el título traducido de la página más la marca.
   const seo = (idioma === 'en' ? SEO_POR_RUTA : SEO_POR_RUTA_ES)[ruta]
-  const tituloFinal = tituloSeo || (seo ? seo.titulo : `${titulo} · ${NOMBRE_SITIO}`)
+  // [2026-12-19, Samuel: «limpiar los · que queden en títulos SEO»] El
+  // separador de respaldo es « | », igual que 404.html y app.html (3222f1d):
+  // los artículos del blog y las legales salían con «·» en el <title>.
+  const tituloFinal = tituloSeo || (seo ? seo.titulo : `${titulo} | ${NOMBRE_SITIO}`)
   const descripcionFinal = descripcionSeo || seo?.descripcion || descripcion
   const imagenAbs = imagen ? absoluta(imagen) : undefined
   const miga = indexable ? migas(ruta, titulo, idioma) : null

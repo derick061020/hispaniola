@@ -1448,7 +1448,7 @@ export const ES: Record<string, string> = {
   "Music & Dance": "Música y baile",
   "Mute video": "Silenciar vídeo",
   "My account": "Mi cuenta",
-  "My account · Hispaniola Aquatic Adventures": "Mi cuenta · Hispaniola Aquatic Adventures",
+  "My account | Hispaniola Aquatic Adventures": "Mi cuenta | Hispaniola Aquatic Adventures",
   "My booking": "Mi reserva",
   "My hotel isn’t on the list": "Mi hotel no está en la lista",
   "My mother is 71 and she got into the water with no trouble: the crew kept an eye on her the whole time.": "Mi madre tiene 71 años y pudo bajar al agua sin problema: la tripulación estuvo pendiente de ella todo el rato.",
