@@ -288,7 +288,7 @@ RewriteRule "^(\.well-known/|robots\.txt$|sitemap\.xml$|llms\.txt$)" - [R=404,L]
 # --- Paginas prerenderizadas: /ruta -> /ruta.html (sin redireccion) ---
 RewriteRule "^es/?$" "/es/index.html" [L]
 RewriteCond %{REQUEST_FILENAME} !-f
-RewriteCond %{REQUEST_FILENAME}.html -f
+RewriteCond %{DOCUMENT_ROOT}/$1.html -f
 RewriteRule "^(.+)$" "/$1.html" [L]
 RewriteCond %{REQUEST_URI} "^/(.+)/$"
 RewriteCond %{DOCUMENT_ROOT}/%1.html -f
