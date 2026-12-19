@@ -1086,6 +1086,7 @@ export const ES: Record<string, string> = {
   "Hispaniola catamaran ready to set sail": "Catamarán Hispaniola listo para zarpar",
   "Hispaniola catamaran sailing off the coast of Bávaro": "Catamarán de Hispaniola navegando frente a la costa de Bávaro",
   "Hispaniola crew running the floating bar out at sea": "Tripulación de Hispaniola atendiendo el bar flotante en el mar",
+  "Hispaniola catamaran sailing over the reefs of Punta Cana": "Catamarán de Hispaniola navegando sobre los arrecifes de Punta Cana",
   "Hispaniola host explaining how to choose the right excursion in Punta Cana": "Presentadora de Hispaniola explicando cómo elegir la excursión correcta en Punta Cana",
   "Hispaniola Premium Package": "Paquete Hispaniola Premium",
   "Hispaniola Premium Package: lobster, skewers and fries on a white plate": "Hispaniola Premium Package — langosta, brochetas y fries en plato blanco",

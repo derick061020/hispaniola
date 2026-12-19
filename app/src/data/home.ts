@@ -952,10 +952,18 @@ export const EXPERIENCIA_NARRATIVA: SegmentoNarrativa[][] = traducible([
 // YouTube), no una foto de la galería ni un frame inventado.
 export type VideoExperiencia = { src: string; poster: string; alt: string }
 
+//
+// [2026-12-19] VIDEO NUEVO DE MARKETING (grupo «MARKETING WEB», 16/12 y 19/12:
+// «Favor de colocar este video en el home / sustituir esto», señalando esta
+// sección). Sustituye a la presentadora por «video-home-v3-dembow.mp4»
+// (1920x1080, 1:58, 292 MB) — recodificado a 1280x720 H.264 + AAC estéreo,
+// faststart, ~14 MB. Sigue siendo 16:9, así que entra en el hueco sin recorte
+// ni bandas. El poster es su primer fotograma. La presentadora NO se borra del
+// repo: VIDEO_TESTIMONIOS (más abajo) aún la usa como placeholder.
 export const EXPERIENCIA_VIDEO: VideoExperiencia = traducible({
-  src: '/video/experiencia-presentadora.mp4',
-  poster: '/fotos/experiencia-presentadora-poster.webp',
-  alt: 'Hispaniola host explaining how to choose the right excursion in Punta Cana',
+  src: '/video/home-experiencia-v3.mp4',
+  poster: '/fotos/home-experiencia-v3-poster.webp',
+  alt: 'Hispaniola catamaran sailing over the reefs of Punta Cana',
 })
 
 /** Card del ticker del hero. Son DOS especies, no una: el tour se compra (tiene
