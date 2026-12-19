@@ -63,7 +63,7 @@ if (!original.includes('<div id="root"></div>')) {
 // marcado `data-ssr-head`: main.tsx lo retira al arrancar y <Meta> pone el de
 // la página, igual que en las prerenderizadas. (genera-htaccess.mjs hace de
 // esta copia el 404.html, con su propio título y noindex.)
-const TITULO_APP = '<title data-ssr-head>Hispaniola Aquatic Adventures · Punta Cana</title>'
+const TITULO_APP = '<title data-ssr-head>Hispaniola Aquatic Adventures | Punta Cana</title>'
 writeFileSync(join(DIST, 'app.html'), original.replace('</head>', () => `    ${TITULO_APP}\n  </head>`))
 
 // 2) La cabecera de la home, en inglés y en español, con React en Node.

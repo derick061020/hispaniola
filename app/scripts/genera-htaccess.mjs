@@ -240,7 +240,7 @@ writeFileSync(
 // título propio y noindex.
 const app = readFileSync(join(raiz, 'dist', 'app.html'), 'utf8')
 const cabeza404 = [
-  '<title data-ssr-head>Page not found · Hispaniola Aquatic Adventures</title>',
+  '<title data-ssr-head>Page not found | Hispaniola Aquatic Adventures</title>',
   '<meta name="robots" content="noindex, nofollow" data-ssr-head />',
 ].join('\n    ')
 const conTitulo = app.replace(/<title data-ssr-head>[^<]*<\/title>\s*/, '')

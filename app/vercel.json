@@ -342,18 +342,18 @@
     },
     {
       "source": "/agents",
-      "destination": "https://darkgrey-alligator-759168.hostingersite.com/",
-      "permanent": false
+      "destination": "https://brgtravelagents.com/",
+      "permanent": true
     },
     {
       "source": "/es/agents",
-      "destination": "https://darkgrey-alligator-759168.hostingersite.com/",
-      "permanent": false
+      "destination": "https://brgtravelagents.com/",
+      "permanent": true
     },
     {
       "source": "/es/agentes",
-      "destination": "https://darkgrey-alligator-759168.hostingersite.com/",
-      "permanent": false
+      "destination": "https://brgtravelagents.com/",
+      "permanent": true
     }
   ],
   "cleanUrls": true,
