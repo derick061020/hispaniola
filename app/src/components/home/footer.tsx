@@ -1,12 +1,12 @@
 import { whatsappConRef } from '@/lib/whatsapp-ref'
 import { useSyncExternalStore } from 'react'
-import { UserRound } from 'lucide-react'
+import { MapPin, UserRound } from 'lucide-react'
 import { escuchaMoneda, fechaTasas, instantaneaMoneda, monedaActiva } from '@/lib/moneda'
 import { SelectorMoneda } from '@/components/ui/selector-moneda'
 import { Link } from 'react-router-dom'
 import { useCatalogo } from '@/lib/api/use-catalogo'
 import { fusionarLista } from '@/lib/api/fusion-catalogo'
-import { TOURS, OCASIONES, MEDIOS_PAGO, REDES, RESENAS_AGREGADO } from '@/data/home'
+import { TOURS, OCASIONES, MEDIOS_PAGO, REDES, RESENAS_AGREGADO, URL_MAPA_GOOGLE } from '@/data/home'
 import { EnlacePrototipo } from '@/components/ui/enlace-prototipo'
 import { Logo } from '@/components/ui/logo'
 import { Boton } from '@/components/ui/boton'
@@ -55,7 +55,9 @@ const COLOR_RED: Record<string, string> = {
 // MISMA banda en la tanda v3 («Your Caribbean story starts here», plan 07 §5),
 // y el footer es único para toda la web. Prop con el de la home por defecto —
 // las páginas que no lo pasen siguen igual que hasta ahora.
-export function Footer({ cta = t('Ready for an unforgettable day?') }: { cta?: string }) {
+// [2026-12-18, Gerencia «Semana 2 SEO»] Sin «unforgettable» (adjetivo de
+// folleto prohibido por la guía de marca): «Ready for your day on the water?».
+export function Footer({ cta = t('Ready for your day on the water?') }: { cta?: string }) {
   // La moneda vive fuera de React (`lib/moneda.ts`): se lee con
   // `useSyncExternalStore` para que el propio selector se entere del cambio.
   // La instantánea lleva un contador además de la moneda: sin él, al llegar las
@@ -125,11 +127,49 @@ export function Footer({ cta = t('Ready for an unforgettable day?') }: { cta?: s
               píxeles — hace falta la variante reversed (texto blanco) que ya
               usa el header sobre fondos oscuros. */}
           <Logo sobreOscuro />
-          <p className="mt-3 text-sm text-white/70">
-            {t('C. P.º del Sol, Punta Cana 23500, Dominican Republic.')}
-            <br />
-            {t('Eco-friendly · Zero plastic · Since 2010.')}
-          </p>
+          {/* [2026-12-18, Gerencia (Sr. Fernando), «Semana 2 SEO»] El pie sale en
+              todas las páginas: aquí Google tiene que leer los MISMOS datos que
+              en el perfil de empresa. Dirección oficial (23000: el perfil de
+              Google sigue con 23500 solo porque cambiarlo movía el pin),
+              teléfono como TEXTO con enlace tel: + WhatsApp, el 800 para
+              EE. UU. y Canadá (el de WhatsApp primero: es el principal del
+              perfil) y «Get directions» a la ficha de Google Maps — enlace, no
+              mapa incrustado, para no ralentizar la página. La ficha es la
+              misma que ya usaba la tarjeta «Office» de /contact
+              (maps.app.goo.gl/iuu1EGaNYGCjhreC7 → «Hispaniola Aquatic
+              Adventures», CID 0x4c28605be492a998). */}
+          <address className="mt-3 text-sm not-italic text-white/70">
+            {t('Calle Paseo del Sol, Playa Bibijagua, Bávaro, Punta Cana 23000, Dominican Republic.')}
+          </address>
+          <ul className="mt-3 flex flex-col gap-1.5 text-sm text-white/80">
+            <li>
+              <a href="tel:+18293052804" className="font-semibold text-white hover:underline">
+                +1 (829) 305-2804
+              </a>{' '}
+              ·{' '}
+              <a href={whatsappConRef()} target="_blank" rel="noopener" className="hover:text-white hover:underline">
+                WhatsApp
+              </a>
+            </li>
+            <li>
+              <span className="text-white/60">{t('US & Canada toll-free:')}</span>{' '}
+              <a href="tel:+18006570016" className="hover:text-white hover:underline">
+                +1 (800) 657-0016
+              </a>
+            </li>
+            <li>
+              <a
+                href={URL_MAPA_GOOGLE}
+                target="_blank"
+                rel="noopener"
+                className="inline-flex items-center gap-1.5 hover:text-white hover:underline"
+              >
+                <MapPin className="size-4 shrink-0" aria-hidden="true" />
+                {t('Get directions')}
+              </a>
+            </li>
+          </ul>
+          <p className="mt-3 text-sm text-white/70">{t('Eco-friendly · Zero plastic · Since 2010.')}</p>
           {/* [2026-12-03, Melvin] Sin «#1 on TripAdvisor for 7 years»: no se puede
               comprobar y los anuncios lo rechazan. El 4.9 / 5.720 sí tiene
               fuente (ver RESENAS_AGREGADO en data/home.ts). */}

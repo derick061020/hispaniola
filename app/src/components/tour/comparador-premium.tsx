@@ -62,7 +62,7 @@ export function ComparadorPremium({ tour, ficha }: { tour: Tour; ficha: FichaTou
         {t('Light or Premium')}
       </p>
       <h2 className="mt-3 font-display text-h3 font-semibold text-navy">
-        {t('One unforgettable journey. One small upgrade.')}
+        {t('One day on the water. One small upgrade.')}
       </h2>
       {/* [v3 2026-08-07] Sin tope de ancho — misma petición de Samuel que ya
           documenta descripcion-tour.tsx, ahora a TODAS las secciones de ficha y

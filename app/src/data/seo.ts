@@ -22,10 +22,12 @@ export type SeoRuta = { titulo: string; descripcion?: string }
 
 export const SEO_POR_RUTA: Record<string, SeoRuta> = {
   // objetivo: catamaran punta cana · 2.514 impresiones
+  // [2026-12-18, Gerencia «Semana 2 SEO»] La descripción dice DE DÓNDE salen
+  // los tours (Playa Bibijagua) y que barcos y tripulación son propios.
   '/': {
     titulo: 'Catamaran Tours in Punta Cana | Hispaniola Aquatic',
     descripcion:
-      'Snorkeling in a real coral nursery, a secluded beach and food cooked on board. Small groups, 4.9 stars from 5,720 reviews. Book direct.',
+      'Catamaran and snorkeling tours in Punta Cana from Playa Bibijagua. Own boats and crew, food cooked on board. 4.9 stars from 5,720 reviews. Book direct.',
   },
   // objetivo: punta cana catamaran tours 303 + punta cana boat tours 558
   '/tours': {
@@ -160,7 +162,7 @@ export const SEO_POR_RUTA_ES: Record<string, SeoRuta> = {
   '/': {
     titulo: 'Tours en catamarán en Punta Cana | Hispaniola Aquatic',
     descripcion:
-      'Snorkel en un vivero de coral de verdad, playa apartada y comida hecha a bordo. Grupos pequeños, 4,9★ con 5.720 reseñas. Reserva directo.',
+      'Tours en catamarán y snorkel en Punta Cana desde Playa Bibijagua. Barcos y tripulación propios, comida hecha a bordo. 4,9★ con 5.720 reseñas. Reserva directo.',
   },
   '/tours': {
     titulo: 'Tours en catamarán y excursiones en barco en Punta Cana',

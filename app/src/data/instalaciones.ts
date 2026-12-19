@@ -171,7 +171,7 @@ export const INSTALACIONES = traducible({
   // sin él se lee como una errata, no como una decisión.
   seccionTitulo: 'Dream it. Arrive. Live it.',
   seccionLead:
-    'Before the boat leaves the shore, your unforgettable experience has already begun. Every space has been designed to welcome you, inspire you, and prepare you for an unforgettable day.',
+    'Before the boat leaves the shore, your day has already begun. Every space has been designed to welcome you and get you ready for the water.',
   /** Enlace discreto al pie de cada zona (slides 46-49). */
   zonaCta: 'Book your tour',
 
@@ -358,14 +358,14 @@ export const ZONAS: ZonaInstalacion[] = traducible([
     nombre: 'Foundation Store',
     claim: 'Take Home Something That Gives Back',
     descripcion:
-      'More than a gift shop, every purchase directly supports The Bávaro Reef Foundation. Take home locally inspired products and meaningful souvenirs while helping protect the coral reefs and marine life that made your day unforgettable.',
+      'More than a gift shop, every purchase directly supports The Bávaro Reef Foundation. Take home locally inspired products and meaningful souvenirs while helping protect the coral reefs and marine life you saw that day.',
     bullets: [
       'Official Foundation merchandise',
       'Local handcrafted products',
       'Every purchase supports conservation',
     ],
     cierre: 'Your souvenir helps protect the ocean you came to enjoy.',
-    vertical: { ...V_CATAMARAN, titulo: 'Take paradise home' },
+    vertical: { ...V_CATAMARAN, titulo: 'Take a piece of the Caribbean home' },
     fotos: [
       {
         src: 'bar-flotante',
@@ -384,7 +384,7 @@ export const ZONAS: ZonaInstalacion[] = traducible([
     nombre: 'Operations Center',
     claim: 'The Engine Behind Every Tour',
     descripcion:
-      'Behind every unforgettable experience is a team making thousands of decisions every day. Reservations, guest support, logistics, operations, sales, and conservation all work together from our headquarters to ensure your day runs seamlessly from start to finish.',
+      'Behind every tour is a team making thousands of decisions every day. Reservations, guest support, logistics, operations, sales, and conservation all work together from our headquarters to ensure your day runs seamlessly from start to finish.',
     bullets: [
       'Guest services & reservations',
       'Operations and logistics',

@@ -143,15 +143,15 @@ export const MARINE_PARK = traducible({
       titulo: 'Marine Monitoring & Patrols',
       claim: "Protecting Bávaro’s Reef and Our Beloved Sea Turtles",
       parrafos: [
-        "Years of conservation work helped lay the groundwork for the Bávaro Reef Lagoon’s designation as a protected area. Following that milestone and agreements signed with the Dominican Republic’s Ministry of Environment and Natural Resources, two park rangers joined a joint program run by the Ministry and the Bávaro Reefs Foundation. They patrol the lagoon daily to protect its habitats and marine wildlife, with special attention to our beloved sea turtles.",
+        "Years of conservation work helped lay the groundwork for the Bávaro Reef Lagoon’s official designation by the Ministry of Environment. Following that milestone and agreements signed with the Dominican Republic’s Ministry of Environment and Natural Resources, two park rangers joined a joint program run by the Ministry and the Bávaro Reefs Foundation. They patrol the lagoon daily to protect its habitats and marine wildlife, with special attention to our beloved sea turtles.",
       ],
       checks: [
-        'Daily patrols across the protected lagoon',
+        'Daily patrols across the reef lagoon',
         'Protection of marine habitats and biodiversity',
         'Special attention to sea turtles',
       ],
       foto: 'fundacion-area-protegida',
-      fotoAlt: 'A sea turtle swimming next to snorkelers in the protected lagoon',
+      fotoAlt: 'A sea turtle swimming next to snorkelers in the reef lagoon',
     },
   ] satisfies BloqueMarinePark[],
 })

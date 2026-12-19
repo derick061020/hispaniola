@@ -127,7 +127,7 @@ export const FAMILIA_FLOTA = traducible({
   // Sustituye a la redacción v2, que abría con «We started in 2012» — un año
   // que la propia timeline aprobada contradice: el primer barco es de 2010.
   recorridoTexto:
-    'Our journey began in 2010 with a single boat and one clear vision: to create unforgettable experiences at sea. Every new vessel was made possible by the success of the one before it, allowing us to grow step by step without ever compromising quality. Today, our fleet is the result of years of hard work, reinvestment, and an unwavering commitment to excellence.',
+    'Our journey began in 2010 with a single boat and one clear vision: to take guests out to sea the way we would want to go ourselves. Every new vessel was made possible by the success of the one before it, allowing us to grow step by step without ever compromising quality. Today, our fleet is the result of years of hard work, reinvestment, and an unwavering commitment to excellence.',
 
   // ── Banda de KPIs ───────────────────────────────────────────────────────
   // [v3 2026-08-07, pedido de Samuel] ESTA BANDA SE QUEDA CON LOS DOS DATOS DE
@@ -198,7 +198,7 @@ export const REJILLA_FLOTA = traducible({
   eyebrow: 'The fleet',
   titulo: 'More Than Boats. Your Home at Sea.',
   texto:
-    "Every vessel in our fleet has its own personality, its own purpose, and thousands of unforgettable stories. We own, design, and maintain every boat ourselves, so every detail reflects the experience we want you to live. Explore each vessel through photos, 360° tours, videos, technical specifications, and onboard features before choosing the one that's perfect for you.",
+    "Every vessel in our fleet has its own personality, its own purpose, and thousands of stories. We own, design, and maintain every boat ourselves, so every detail reflects the experience we want you to live. Explore each vessel through photos, 360° tours, videos, technical specifications, and onboard features before choosing the one that's perfect for you.",
 })
 
 const VIDEO_BARCO = {

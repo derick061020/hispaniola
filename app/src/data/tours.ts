@@ -546,14 +546,14 @@ export const FICHAS: Record<string, FichaTour> = traducible({
     //     del mismo cliente. Se porta el nombre de ESTE doc y se pide elegir
     //     uno (índice de planes, petición 9).
     descripcionLarga: [
-      "Experience a premium small-group catamaran tour in Punta Cana, designed for travelers who value comfort, exceptional service and unforgettable experiences. With no more than 35% of the catamaran's capacity, you'll enjoy plenty of personal space, the best spots on board and attentive, personalized service throughout the day.",
+      "Experience a premium small-group catamaran tour in Punta Cana, designed for travelers who value comfort, exceptional service and space on board. With no more than 35% of the catamaran's capacity, you'll enjoy plenty of personal space, the best spots on board and attentive, personalized service throughout the day.",
       // [2026-12-03, Melvin] Sin «the protected reef of Cabeza de Toro, one of
       // the Caribbean's most remarkable marine conservation areas»: no se afirma
       // que la zona esté protegida.
       "Departing from Bávaro, we cruise along the breathtaking coastline to the reef of Cabeza de Toro, home to our exclusive Marine Park for Hispaniola guests. Here you'll experience some of the best snorkeling in Punta Cana, exploring an exclusive Underwater Museum, artificial reefs that attract tropical marine life and more than 50 coral restoration structures developed by the Los Arrecifes de Bávaro Ecological Foundation.",
       "This is far more than a snorkeling stop, it's an opportunity to discover a living coral restoration project while swimming through one of Punta Cana's healthiest reef ecosystems.",
       'The adventure continues at a secluded beach where you can relax with a freshly prepared Coco Loco, followed by a visit to the famous Natural Pool of Punta Cana, featuring shallow, crystal-clear waters and artificial reefs that make snorkeling enjoyable for both beginners and experienced swimmers.',
-      'To complete the experience, our signature Floating Kitchen serves an unforgettable gourmet lunch prepared fresh on board. Enjoy certified Angus beef, fresh lobster, premium seafood and show cooking, replacing the typical buffet with restaurant-quality cuisine in the middle of the Caribbean Sea.',
+      'To complete the experience, our signature Floating Kitchen serves a gourmet lunch prepared fresh on board. Enjoy certified Angus beef, fresh lobster, premium seafood and show cooking, replacing the typical buffet with restaurant-quality cuisine in the middle of the Caribbean Sea.',
       "More than just another Punta Cana catamaran excursion, this is an experience where nature, marine conservation, gourmet dining and personalized service come together to create memories you'll never forget.",
     ],
     // ⚡ [2026-09-01, Samuel: «los horarios donde sean 9:15 AM y 1:15 PM que
@@ -1041,7 +1041,7 @@ export const FICHAS: Record<string, FichaTour> = traducible({
       // anunciarlo.
       'Our 4-hour charters include our signature Floating Kitchen, where every meal is freshly prepared on board. Guests can choose from seven gourmet menu options, including seafood, certified Angus beef, Surf & Turf, vegetarian dishes and more.',
       'For 3-hour charters, we serve our popular Taste of Hispaniola Menu, featuring freshly prepared grilled skewers with your choice of chicken, beef or shrimp, accompanied by sides and our open bar.',
-      "Every private charter is tailored to your group. Whether you're planning a birthday, family gathering, corporate event or celebration, our team will help you choose the perfect catamaran, route and menu for an unforgettable day at sea.",
+      "Every private charter is tailored to your group. Whether you're planning a birthday, family gathering, corporate event or celebration, our team will help you choose the perfect catamaran, route and menu for your day at sea.",
       'Not sure which catamaran is right for your group? Our sales team will be happy to help you choose the perfect option.',
     ],
     // v3 (2026-07-17, charter completo): el charter tiene 4 botes con
@@ -1620,7 +1620,7 @@ export const FICHAS: Record<string, FichaTour> = traducible({
     tituloLargo: 'Saona Island · full day, choose your boat',
     // [v3 2026-08-06, WEBSITE-TOURS pag. 21] Titulo APROBADO del bloque de
     // descripcion.
-    promesa: 'A Day in Paradise',
+    promesa: 'A Full Day at Saona Island',
     audiencia: 'Full day',
     duracion: 'Full day (8 hours)',
     // [v3 2026-08-06, WEBSITE-TOURS pags. 21-22] Los parrafos APROBADOS,

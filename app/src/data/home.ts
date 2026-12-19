@@ -171,7 +171,7 @@ export const TOURS: Tour[] = traducible([
     // [v3] Copy APROBADO (WEBSITE - INICIO, pág. 2).
     // [2026-12-03, Melvin] Sin «protected reefs» (ni en el texto ni en el chip).
     descripcionCorta:
-      'An all-ages experience where coral restoration, symbolic coral planting, an underwater museum, and the reefs of our exclusive Marine Park inspire unforgettable memories.',
+      'An all-ages experience where coral restoration, symbolic coral planting, an underwater museum, and the reefs of our exclusive Marine Park come together in one day.',
     foto: 'coral-quest-artificial-reef-tropical-fish',
     galeria: [
       'coral-quest-artificial-reef-tropical-fish',
@@ -242,7 +242,7 @@ export const TOURS: Tour[] = traducible([
     booking: 'completo',
     // [v3] Copy APROBADO (WEBSITE - INICIO, pág. 2).
     descripcionCorta:
-      'Paradise made personal. White-sand beaches, turquoise waters, private charters, and unforgettable Saona Island experiences.',
+      'White-sand beaches, turquoise water and the natural pool: a full day to Saona Island by catamaran or speedboat.',
     foto: 'galeria-isla-saona-1',
     galeria: [
       'galeria-isla-saona-1',
@@ -449,7 +449,7 @@ export const INCLUYE_CRUCERO: IncluyeItem[] = traducible([
   {
     id: 'entretenimiento',
     titulo: 'Onboard Experience',
-    texto: 'Our experienced crew keeps the atmosphere fun, relaxed, and unforgettable.',
+    texto: 'Our experienced crew keeps the atmosphere fun and relaxed.',
   },
   {
     id: 'snorkel',
@@ -532,7 +532,7 @@ export const NAV_NOSOTROS: ItemNav[] = traducible([
   {
     id: 'tripulacion',
     nombre: 'Crew',
-    descripcion: 'The passionate people behind every unforgettable Caribbean experience.',
+    descripcion: 'The people behind every tour: captains, guides, kitchen, marine biology and office.',
     to: '/crew',
   },
   {
@@ -916,7 +916,7 @@ export const EXPERIENCIA_NARRATIVA: SegmentoNarrativa[][] = traducible([
     { texto: ', ' },
     { texto: 'chef-prepared cuisine', fuerte: true },
     { texto: ', spacious catamarans designed for comfort, and genuine Caribbean hospitality come together to create ' },
-    { texto: 'unforgettable memories.', fuerte: true },
+    { texto: 'a full day on the water.', fuerte: true },
   ],
 ])
 
@@ -1434,7 +1434,7 @@ export type VideoTestimonio = {
 export const VIDEO_TESTIMONIOS: VideoTestimonio[] = traducible([
   {
     id: 'aniversario',
-    frase: 'We celebrated our anniversary and it was magical.',
+    frase: 'We celebrated our anniversary on board and loved every minute.',
     quienes: 'Marisol & Pedro',
     procedencia: 'visited us from Santo Domingo',
     plataforma: 'Google',
@@ -1477,6 +1477,11 @@ export type ContactoCard = {
   cta?: string
 }
 
+/** Ficha de Google Maps de la empresa (se resolvió a «Hispaniola Aquatic
+ *  Adventures», CID 0x4c28605be492a998 — la misma del placeid de reseñas).
+ *  La usan la tarjeta «Office» de /contact y el «Get directions» del pie. */
+export const URL_MAPA_GOOGLE = 'https://maps.app.goo.gl/iuu1EGaNYGCjhreC7'
+
 export const CONTACTO = traducible({
   // eyebrow/lead: chrome de la cabecera de /contacto (HeroInterna), NO del
   // bloque embebido en la home — `titulo` ya hacía ese trabajo ahí y sigue
@@ -1490,7 +1495,8 @@ export const CONTACTO = traducible({
   eyebrow: 'Contact',
   lead: 'Our local specialists work exclusively for Hispaniola Aquatic Adventures and are here to help you.',
   titulo: 'Speak with local experts',
-  direccion: 'Hispaniola Aquatic Adventures office, C. P.º del Sol, Punta Cana 23500, Dominican Republic',
+  // [2026-12-18, Gerencia «Semana 2 SEO»] Dirección oficial (23000), la misma del pie.
+  direccion: 'Hispaniola Aquatic Adventures office, Calle Paseo del Sol, Playa Bibijagua, Bávaro, Punta Cana 23000, Dominican Republic',
   email: 'info@hispaniolaaquaticadventures.com',
   mapaEmbedUrl: 'https://www.google.com/maps?q=18.669740,-68.401262&z=16&output=embed',
   confirmacion: 'We got your message. We reply within 24 hours (sooner on WhatsApp).',
@@ -1572,8 +1578,8 @@ export const CONTACTO = traducible({
     {
       id: 'oficina',
       titulo: 'Office',
-      dato: 'C. P.º del Sol, Punta Cana 23500, Dominican Republic',
-      href: 'https://maps.app.goo.gl/iuu1EGaNYGCjhreC7',
+      dato: 'Calle Paseo del Sol, Playa Bibijagua, Bávaro, Punta Cana 23000, Dominican Republic',
+      href: URL_MAPA_GOOGLE,
       cta: 'View on the map',
     },
   ] satisfies ContactoCard[],
@@ -1644,7 +1650,7 @@ export type Reel = {
 export const REELS: Reel[] = traducible([
   {
     id: 'martes-a-bordo',
-    titulo: 'Just another day in paradise',
+    titulo: 'Just another day on the water',
     foto: 'reel-1',
     fotoAlt: 'Group enjoying the catamaran deck',
     video: '/video/reels/reel-1.mp4',
@@ -1763,11 +1769,14 @@ export const MEDIOS_PAGO: MedioPago[] = traducible([
 // el componente pinta un EnlacePrototipo en vez de inventar un destino.
 export type RedSocial = { id: string; nombre: string; url: string | null }
 
+// [2026-12-18, Gerencia (Sr. Fernando), «Semana 2 SEO»] Las URLs llegan en el
+// documento (son las del `sameAs` del schema de la portada): los iconos del pie
+// dejan de ser EnlacePrototipo.
 export const REDES: RedSocial[] = traducible([
-  { id: 'instagram', nombre: 'Instagram', url: null },
-  { id: 'facebook', nombre: 'Facebook', url: null },
-  { id: 'tiktok', nombre: 'TikTok', url: null },
-  { id: 'youtube', nombre: 'YouTube', url: null },
+  { id: 'instagram', nombre: 'Instagram', url: 'https://www.instagram.com/hispaniolaaquaticadventures/' },
+  { id: 'facebook', nombre: 'Facebook', url: 'https://www.facebook.com/hispaniolaaquaticadventurespuntacana' },
+  { id: 'tiktok', nombre: 'TikTok', url: 'https://www.tiktok.com/@hispaniolaboatspuntacana' },
+  { id: 'youtube', nombre: 'YouTube', url: 'https://www.youtube.com/@hispaniolaaa-bestsnorkelin5595' },
 ])
 
 // Monedas. [2026-08-25] Ya NO es visual: el selector convierte de verdad, con

@@ -298,7 +298,7 @@ export const MUSEO = traducible({
       },
       {
         p: 'Who owns the museum?',
-        r: "The Underwater Museum is a protected heritage and ecological initiative, looked after by the Marine Conservation Foundation and supervised under Resolution 0008/2024 of the Ministry of Environment.",
+        r: "The Underwater Museum is a heritage and ecological initiative, looked after by the Marine Conservation Foundation and supervised under Resolution 0008/2024 of the Ministry of Environment.",
       },
     ],
   },

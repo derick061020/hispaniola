@@ -36,7 +36,7 @@ export type FotoSeo = { alt: string; title: string; caption?: string }
 // de archivo `sea-turtle-punta-cana-protected-waters` se queda: es una URL ya
 // publicada y renombrarla obligaría a otra redirección 301.
 export const FOTOS_SEO: Record<string, FotoSeo> = {
-  "caribbean-escape-guided-snorkeling-bavaro": { alt: "Guided snorkeling in the coral reefs of Bávaro", title: "Guided snorkeling in Bávaro – Caribbean Escape" },
+  "caribbean-escape-guided-snorkeling-bavaro": { alt: "Guided snorkeling on the Caribbean Escape tour in Bávaro", title: "Guided snorkeling in Bávaro – Caribbean Escape" },
   "guided-snorkeling-coral-reef-bavaro": { alt: "Guided snorkeling in the coral reefs of Bávaro", title: "Guided snorkeling – Caribbean Escape", caption: "Snorkel among sergeant majors and brain coral on the reefs of Bávaro, with a guide in the water." },
   "couple-coconuts-beach-punta-cana": { alt: "Couple relaxing with fresh coconuts on a beach in Punta Cana", title: "Beach stop – Caribbean Escape" },
   "snorkelers-coral-reef-bavaro": { alt: "Snorkelers exploring the coral reefs of Bávaro", title: "Snorkeling over the reef – Hispaniola Aquatic Adventures" },
@@ -53,7 +53,7 @@ export const FOTOS_SEO: Record<string, FotoSeo> = {
   "santa-maria-catamaran-group-punta-cana": { alt: "Group of guests cheering aboard the Santa Maria catamaran in Punta Cana", title: "Santa Maria catamaran – Caribbean Escape" },
   "catamaran-guests-anchored-beach-bavaro": { alt: "Catamaran with guests anchored near the beach in Bávaro", title: "Catamaran anchored – Caribbean Escape" },
   "guests-tasting-seafood-boat-punta-cana": { alt: "Guests tasting fresh seafood aboard a boat in Punta Cana", title: "Seafood tasting – Caribbean Escape" },
-  "coral-quest-artificial-reef-tropical-fish": { alt: "Tropical fish around an artificial reef in Punta Cana", title: "Artificial reef – Coral Quest" },
+  "coral-quest-artificial-reef-tropical-fish": { alt: "Tropical fish at the artificial reef on the Coral Quest tour", title: "Artificial reef – Coral Quest" },
   "artificial-reef-tropical-fish-punta-cana": { alt: "Tropical fish around an artificial reef in Punta Cana", title: "Artificial reef – Coral Quest", caption: "Artificial reef structures give shelter to schools of grunts and snappers in the marine park." },
   "coral-nursery-snorkeling-bavaro": { alt: "Coral nursery snorkeling experience in Bávaro", title: "Coral nursery – Coral Quest", caption: "Snorkelers visit the coral trees where new fragments grow before being replanted." },
   "kids-guided-snorkeling-punta-cana": { alt: "Kids enjoying a guided snorkeling experience in Punta Cana", title: "Kids snorkeling – Coral Quest" },
@@ -66,7 +66,7 @@ export const FOTOS_SEO: Record<string, FotoSeo> = {
   "family-catamaran-excursion-punta-cana": { alt: "Family catamaran excursion in Punta Cana", title: "Family lunch on board – Coral Quest" },
   "coral-restoration-exhibit-punta-cana": { alt: "Outdoor coral restoration exhibit with nursery structures in Punta Cana", title: "Coral restoration exhibit – Coral Quest" },
   "kids-coral-reef-restoration-punta-cana": { alt: "Kids helping with a coral reef restoration project in Punta Cana", title: "Coral restoration – Coral Quest", caption: "Young guests help attach coral fragments to a nursery frame that will go back to the reef." },
-  "private-catamaran-charter-palm-beach-punta-cana": { alt: "Private catamaran charter anchored off a palm-lined beach in Punta Cana", title: "Private catamaran charter – Private Boats" },
+  "private-catamaran-charter-palm-beach-punta-cana": { alt: "Private catamaran charter off a palm beach in Punta Cana", title: "Private catamaran charter – Private Boats" },
   "customized-private-boat-celebration-punta-cana": { alt: "Customized private boat celebration in Punta Cana", title: "Decorated private boat – Private Boats", caption: "Drapes and bunting on the bow: the boat is decorated for the group’s celebration." },
   "private-catamaran-cruise-bavaro-coast": { alt: "Group cruising the Bávaro coast aboard a private catamaran", title: "Cruising the coast – Private Boats" },
   "friends-coconuts-beach-private-boat-punta-cana": { alt: "Private boat cruise for groups of friends in Punta Cana", title: "Friends at the beach – Private Boats" },
@@ -168,6 +168,41 @@ export const FOTOS_SEO: Record<string, FotoSeo> = {
   "flota-grandma": { alt: "Aerial view of the GrandMa catamaran with guests on deck in Punta Cana", title: "GrandMa – Private Boats" },
   "flota-forever-teresa": { alt: "Forever Teresa catamaran sailing over turquoise water in Punta Cana", title: "Forever Teresa – Private Boats" },
   "flota-karaya": { alt: "Karaya, the two-level event catamaran, anchored in Punta Cana", title: "Karaya – Corporate & MICE" },
+  // ── [2026-12-18, Gerencia (Sr. Fernando), «Semana 2 SEO», sección Alt text] ──
+  // 171 de 248 imágenes de la portada y las 4 fichas salían con alt vacío. Las
+  // 3 de arriba (portada) llevan ya el alt que propone el documento; estas son
+  // las que faltaban. Las de galería se escribieron MIRANDO cada foto: una
+  // frase corta con lo que se ve, el tour y el lugar, sin repetir ninguna.
+  // catamaran-recorte y footer-oceano se quedan con alt="" a propósito
+  // (decorativas, lo dice el documento).
+  "hero-video-poster": { alt: "Hispaniola catamaran sailing off Bávaro, Punta Cana", title: "Hero – Hispaniola Aquatic Adventures" },
+  "banner-reserva-directo-aerea": { alt: "Aerial view of a Hispaniola catamaran in Punta Cana", title: "Book direct – Hispaniola Aquatic Adventures" },
+  "langosta": { alt: "Whole lobster for the lunch upgrade", title: "Lobster upgrade – Saona Island" },
+  "galeria-isla-saona-1": { alt: "Couple standing in turquoise water off Saona Island", title: "Turquoise water – Saona Island" },
+  "galeria-isla-saona-2": { alt: "Guests on the deck of a catamaran anchored off Saona Island", title: "Catamaran at anchor – Saona Island" },
+  "galeria-isla-saona-3": { alt: "Aerial view of a boat and swimmers in the shallow water of Saona Island", title: "Aerial view – Saona Island" },
+  "galeria-isla-saona-4": { alt: "Guest in a sun hat leaning on a palm tree on a Saona Island beach", title: "Beach and palms – Saona Island" },
+  "galeria-isla-saona-5": { alt: "Guests serving themselves from the beach buffet on Saona Island", title: "Beach buffet – Saona Island" },
+  "galeria-isla-saona-6": { alt: "Guests dancing in a line on deck on the way to Saona Island", title: "Dancing on deck – Saona Island" },
+  "galeria-isla-saona-7": { alt: "Guests having lunch at a long table on Saona Island", title: "Lunch on the island – Saona Island" },
+  "galeria-isla-saona-8": { alt: "Guests in life jackets on the speedboat to Saona Island", title: "Speedboat ride – Saona Island" },
+  "galeria-isla-saona-9": { alt: "Snorkelers swimming over starfish in the natural pool, Saona Island tour", title: "Starfish in the natural pool – Saona Island" },
+  "galeria-isla-saona-10": { alt: "Guest posing underwater in clear water on the Saona Island tour", title: "Underwater – Saona Island" },
+  "galeria-isla-saona-11": { alt: "Guest with a plate of food at the buffet on Saona Island", title: "Buffet plate – Saona Island" },
+  "galeria-semi-privado-1-v2": { alt: "Guests at the coral nursery tanks before the Caribbean Escape tour, Bávaro", title: "Coral nursery tanks – Caribbean Escape" },
+  "galeria-semi-privado-2-v2": { alt: "Couple with drinks on deck on the Caribbean Escape catamaran, Bávaro", title: "Drinks on deck – Caribbean Escape" },
+  "galeria-semi-privado-3": { alt: "Group with raised arms on Coconut Beach on the Caribbean Escape tour", title: "Coconut Beach – Caribbean Escape" },
+  "galeria-semi-privado-5-v2": { alt: "Guests with seafood plates from the floating kitchen on the Caribbean Escape tour", title: "Floating kitchen plates – Caribbean Escape" },
+  "galeria-snorkel-lovers-1": { alt: "Staghorn coral growing in the coral nursery on the Coral Quest tour, Bávaro", title: "Coral nursery – Coral Quest" },
+  "galeria-snorkel-lovers-2-v2": { alt: "Diver next to a statue at the underwater museum on the Coral Quest tour", title: "Underwater museum – Coral Quest" },
+  "galeria-snorkel-lovers-3": { alt: "Fish sheltering in the artificial reef blocks on the Coral Quest tour", title: "Artificial reef blocks – Coral Quest" },
+  "galeria-snorkel-lovers-5": { alt: "Snorkeler among sergeant majors over brain coral on the Coral Quest tour", title: "Brain coral – Coral Quest" },
+  "galeria-charter-privado-1-v2": { alt: "Crew member serving a tray of grilled lobster on a private catamaran charter", title: "Lobster tray – Private Boats" },
+  "galeria-charter-privado-2": { alt: "Friends holding fresh coconuts on the beach on a private charter, Punta Cana", title: "Coconuts on the beach – Private Boats" },
+  "galeria-charter-privado-3": { alt: "Guests at lunch tables on the deck of a private catamaran, Punta Cana", title: "Lunch on deck – Private Boats" },
+  "galeria-charter-privado-5": { alt: "Bride and friends cheering on a private boat charter in Punta Cana", title: "Wedding party – Private Boats" },
+  "galeria-charter-privado-6-v2": { alt: "Group toasting with coconuts on a beach, private catamaran anchored behind", title: "Beach toast – Private Boats" },
+  "galeria-charter-privado-7-v2": { alt: "Group with drinks in the natural pool on a private charter, Punta Cana", title: "Natural pool – Private Boats" },
   // [2026-12-17] Fotos de dron de cada barco (Gerencia 17/12). Las de la
   // galería de /fleet llevan su alt en data/flota.ts.
   "flota-santa-maria-dron": { alt: "Aerial view of the Santa Maria private catamaran under way in Punta Cana", title: "Santa Maria – Fleet" },

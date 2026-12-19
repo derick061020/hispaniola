@@ -97,7 +97,7 @@ export const DEPARTAMENTOS: Departamento[] = traducible([
     // mantiene tal cual: es su nombre, no una traducción nuestra.
     nombre: 'Sales & Marketing',
     descripcion:
-      'Behind every unforgettable adventure is a connection waiting to happen. Our Sales & Marketing team combines creativity, passion, and strategy to inspire travelers, build lasting relationships, and bring the magic of the Caribbean to the world.',
+      'Behind every booking is a conversation. Our Sales & Marketing team combines creativity, passion, and strategy to inspire travelers, build lasting relationships, and bring the Caribbean to the world.',
   },
   {
     id: 'fundacion',
@@ -246,7 +246,7 @@ export const EQUIPO_PAGINA = traducible({
   // ⚠️ Va ESCRITO A MANO y en letra, así que no se actualiza solo. Si mañana
   // entra otro departamento, hay que tocar esta línea Y el titular de
   // pages/tripulacion.tsx, que dice el mismo número.
-  lead: 'More than a crew, a team dedicated to you. More than 70 passionate professionals across seven specialized departments work together every day to make your Caribbean adventure unforgettable.',
+  lead: 'More than a crew, a team dedicated to you. More than 70 passionate professionals across seven specialized departments work together every day to look after your day on the water.',
   // Franja compacta bajo el hero (slide 37 del PDF v2 — los cuatro datos y su
   // redacción son del cliente). Los dos primeros valores se DERIVAN del array,
   // como todos los contadores de esta página; los dos últimos son texto fijo.

@@ -102,7 +102,7 @@ export function HomePage() {
         titulo={t('Original catamaran tours in Punta Cana')}
         // [2026-12-03, Melvin] Sin «#1 on TripAdvisor 7 years running»: no se
         // puede comprobar y Meta/Google rechazan la página del anuncio.
-        descripcion={t('Snorkeling in a real coral nursery, a secluded beach and food cooked on board. Small groups, 4.9★ from 5,720 reviews. Book direct, no middleman fees.')}
+        descripcion={t('Catamaran and snorkeling tours in Punta Cana from Playa Bibijagua. Own boats and crew, food cooked on board. 4.9 stars from 5,720 reviews. Book direct.')}
         ruta="/"
       />
       <SchemaJsonLd datos={schemaOrganizacion()} />

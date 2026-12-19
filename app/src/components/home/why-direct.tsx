@@ -1,3 +1,4 @@
+import { atributosFoto } from '@/data/fotos-seo'
 import { useRef, useState } from 'react'
 import { t } from '@/lib/i18n'
 import { Etiqueta } from '@/components/ui/etiqueta'
@@ -104,7 +105,7 @@ export function WhyDirect() {
               no está en la caché de nadie. La regla, para la próxima entrega:
               foto nueva con nombre viejo = sufijo nuevo, o el cliente seguirá
               viendo la anterior durante un año. */}
-          <img loading="lazy" decoding="async" src="/fotos/banner-reserva-directo-aerea.webp" alt="" />
+          <img loading="lazy" decoding="async" src="/fotos/banner-reserva-directo-aerea.webp" {...atributosFoto('banner-reserva-directo-aerea')} />
           <div className="wd-banner-overlay" />
         </div>
 

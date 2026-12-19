@@ -1,3 +1,4 @@
+import { atributosFoto } from '@/data/fotos-seo'
 import { Ship } from 'lucide-react'
 import { formatoDinero } from '@/data/home'
 import { aforoDe, precioDesde } from '@/lib/tarifas'
@@ -142,7 +143,7 @@ export function SubVariantePicker({
             {s.foto ? (
               <img
                 src={`/fotos/${s.foto}.webp`}
-                alt=""
+                alt={atributosFoto(s.foto).alt}
                 aria-hidden="true"
                 loading="lazy"
                 className="size-7 shrink-0 rounded object-cover"

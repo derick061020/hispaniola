@@ -3,52 +3,57 @@
   "@graph": [
     {
       "@id": "https://hispaniolaaquaticadventures.com/#empresa",
-      "@type": "LocalBusiness",
+      "@type": [
+        "LocalBusiness",
+        "TouristAttraction"
+      ],
       "name": "Hispaniola Aquatic Adventures",
       "legalName": "LAMY CATAMARAN TOURS COMPANY S.R.L",
-      "taxID": "130878161",
       "url": "https://hispaniolaaquaticadventures.com/",
-      "telephone": "+18006570016",
-      "email": "info@hispaniolaaquaticadventures.com",
-      "description": {
-        "@language": "es",
-        "@value": "Hispaniola Aquatic Adventures es un operador de excursiones marítimas en Bávaro y Punta Cana, República Dominicana. Organizamos salidas compartidas de snorkel, chárteres privados en catamarán y excursiones a Isla Saona para parejas, familias y grupos. En nuestras salidas por Bávaro ofrecemos experiencias vinculadas al arrecife, el museo submarino y la restauración de corales."
+      "telephone": "+18293052804",
+      "foundingDate": "2010",
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "telephone": "+18006570016",
+        "contactType": "reservations",
+        "contactOption": "TollFree",
+        "areaServed": [
+          "US",
+          "CA"
+        ]
       },
       "address": {
         "@type": "PostalAddress",
-        "streetAddress": "C. P.º del Sol",
-        "addressLocality": "Punta Cana",
+        "streetAddress": "Calle Paseo del Sol, Playa Bibijagua",
+        "addressLocality": "Bávaro, Punta Cana",
         "addressRegion": "La Altagracia",
-        "postalCode": "23500",
+        "postalCode": "23000",
         "addressCountry": "DO"
       },
-      "hasMap": "https://maps.app.goo.gl/iuu1EGaNYGCjhreC7",
-      "areaServed": {
-        "@type": "AdministrativeArea",
-        "name": "La Altagracia"
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 18.66974,
+        "longitude": -68.401262
       },
-      "hasOfferCatalog": {
-        "@id": "https://hispaniolaaquaticadventures.com/#excursiones"
+      "openingHoursSpecification": {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+          "Sunday"
+        ],
+        "opens": "08:00",
+        "closes": "19:00"
       },
-      "contactPoint": [
-        {
-          "@type": "ContactPoint",
-          "contactType": "reservations",
-          "url": "https://hispaniolaaquaticadventures.com/contact",
-          "telephone": "+18006570016",
-          "hoursAvailable": {
-            "@id": "https://hispaniolaaquaticadventures.com/#horario-reservas"
-          }
-        },
-        {
-          "@type": "ContactPoint",
-          "contactType": "reservations",
-          "url": "https://wa.me/18293052804",
-          "telephone": "+18293052804",
-          "hoursAvailable": {
-            "@id": "https://hispaniolaaquaticadventures.com/#horario-reservas"
-          }
-        }
+      "sameAs": [
+        "https://www.instagram.com/hispaniolaaquaticadventures/",
+        "https://www.facebook.com/hispaniolaaquaticadventurespuntacana",
+        "https://www.tiktok.com/@hispaniolaboatspuntacana",
+        "https://www.youtube.com/@hispaniolaaa-bestsnorkelin5595"
       ]
     },
     {

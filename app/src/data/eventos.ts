@@ -811,7 +811,7 @@ const PARTY_BOAT: FichaEvento = {
   // eyebrow ya existia en esta plantilla.
   eyebrow: 'Private Events & Party Boats',
   titulo: "Celebrate Life's Best Moments at Sea",
-  sub: 'Some celebrations deserve more than an ordinary venue. They deserve an unforgettable day on the Caribbean Sea.',
+  sub: 'Some celebrations deserve more than an ordinary venue. They deserve a day on the Caribbean Sea.',
   chips: ['10 to 120 guests', 'Your own route', 'Wi-Fi on board'],
   // Los 5 parrafos APROBADOS sustituyen a los 2 que habia (traduccion nuestra
   // del ingles de su web vieja). No es el mismo texto en otro idioma: el nuevo
@@ -821,7 +821,7 @@ const PARTY_BOAT: FichaEvento = {
     "Whether you're planning a birthday, wedding, anniversary, family reunion, corporate event, bachelor or bachelorette party, graduation, or simply gathering your favorite people together, we'll help you create memories that will last a lifetime.",
     'At Hispaniola Aquatic Adventures, every private charter is designed around you. Our fleet of catamarans can accommodate groups of all sizes, and our experienced team will take care of every detail so you can relax and enjoy the celebration.',
     'Spend the day cruising the beautiful coastline of Punta Cana, snorkeling, visiting a secluded beach and the famous natural pool, enjoying freshly prepared food, premium drinks, great music, and plenty of time to celebrate with your family and friends.',
-    "From the moment you contact us until the last guest steps off the boat, we're committed to making your event effortless, personal, and truly unforgettable.",
+    "From the moment you contact us until the last guest steps off the boat, we're committed to making your event effortless, personal, and done right.",
     "No matter the occasion, we'll make sure your celebration is one to remember.",
   ],
   // 9 tipos verbatim de la web del cliente + "Otro" para los casos que
@@ -1003,7 +1003,7 @@ const BODAS: FichaEvento = {
   quotePrincipal:
     '“May your Anchor be tight, your cork be loose, your rum be spiced, and your compass be true.”',
   descripcionLarga: [
-    'Your wedding may last one day, but the memories should last a lifetime. Treat your family and friends to an unforgettable celebration aboard a private catamaran, where stunning Caribbean views, exceptional food, refreshing drinks, and great music come together for an experience unlike any other.',
+    'Your wedding may last one day, but the memories should last a lifetime. Treat your family and friends to a celebration aboard a private catamaran, where stunning Caribbean views, exceptional food, refreshing drinks, and great music come together for an experience unlike any other.',
     "Whether you're celebrating before or after the big day, a private charter is the perfect way to thank your guests for sharing such an important milestone with you. Relax, celebrate, and spend quality time with the people you love while we take care of every detail.",
     'For the ultimate experience, we highly recommend our 4-hour Private Charter, giving you more time to enjoy freshly prepared buffet-style dining, swim in the famous natural pool, snorkel, dance, and celebrate together.',
     'Celebrate your love. Thank your guests. Create memories that will last forever.',
@@ -1098,7 +1098,7 @@ const BODAS: FichaEvento = {
     // incluye la regla de los novios gratis y el brindis, repetidos aqui a
     // proposito por el cliente (ya estan arriba en los perks).
     intro:
-      'Choose from one of our four all-inclusive wedding packages, each designed to give you and your guests an unforgettable celebration at sea. Every package includes the complete onboard experience listed in What’s Included above. The only differences are the menu, tour duration, and price, so you can select the option that best suits your wedding celebration and budget. As a special thank you for celebrating with us, the Bride & Groom sail complimentary with groups of 14 guests or more, and every wedding package includes a complimentary champagne toast to celebrate your special day. Simply choose your preferred package, and your total price will be calculated automatically based on the number of guests in your group.',
+      'Choose from one of our four all-inclusive wedding packages, each designed to give you and your guests a full celebration at sea. Every package includes the complete onboard experience listed in What’s Included above. The only differences are the menu, tour duration, and price, so you can select the option that best suits your wedding celebration and budget. As a special thank you for celebrating with us, the Bride & Groom sail complimentary with groups of 14 guests or more, and every wedding package includes a complimentary champagne toast to celebrate your special day. Simply choose your preferred package, and your total price will be calculated automatically based on the number of guests in your group.',
     items: PAQUETES_COMIDA,
     nota: NOTA_PAQUETES,
   },
@@ -1289,10 +1289,10 @@ const EMPRESAS: FichaEvento = {
   // Manda el copy aprobado: 300. Las otras dos se unifican en F5, que es donde
   // se toca la flota.
   descripcionLarga: [
-    'From executive retreats and incentive trips to conferences, product launches, team building events, and company celebrations, Hispaniola Aquatic Adventures transforms ordinary corporate gatherings into unforgettable experiences on the Caribbean Sea.',
+    'From executive retreats and incentive trips to conferences, product launches, team building events, and company celebrations, Hispaniola Aquatic Adventures turns an ordinary corporate gathering into a day on the Caribbean Sea.',
     "Our flagship MICE venue, Karaya Punta Cana by Hispaniola, is one of Punta Cana's premier event boats. With nearly 1,000 m² of event space and a capacity of up to 300 guests, it's the perfect setting for conferences, networking events, award ceremonies, gala dinners, cocktail receptions, live entertainment, and private celebrations.",
     'From freshly prepared buffet-style dining and premium open bars to live music, DJs, entertainment, branding opportunities, and seamless event coordination, we provide everything you need to create a truly memorable experience.',
-    'When business meets paradise, extraordinary events happen. Let us help you create one your guests will never forget.',
+    'Take your team out on the Caribbean. We plan the boat, the menu and the day around your group.',
   ],
   tiposEvento: [
     'Incentive',

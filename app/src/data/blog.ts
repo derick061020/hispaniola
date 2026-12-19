@@ -155,7 +155,7 @@ export const ARTICULOS: Articulo[] = traducible([
       {
         tipo: 'parrafo',
         texto:
-          'The foundation, founded and run by Hispaniola Aquatic Adventures, supports real environmental milestones with direct financial contributions and active collaboration: the creation and expansion of marine protected areas, the recovery and monitoring of the green turtle in the Dominican Republic, and coral restoration at Coral Garden, today one of the most effective reef restoration sites in the country.',
+          'The foundation, founded and run by Hispaniola Aquatic Adventures, supports real environmental milestones with direct financial contributions and active collaboration: the creation and expansion of managed marine areas, the recovery and monitoring of the green turtle in the Dominican Republic, and coral restoration at Coral Garden, today one of the most effective reef restoration sites in the country.',
       },
       { tipo: 'h4', id: 'aporte-por-huesped', texto: 'A direct contribution from every guest' },
       {

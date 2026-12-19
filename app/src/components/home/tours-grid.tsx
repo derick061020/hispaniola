@@ -57,7 +57,7 @@ export function ToursGrid({
             <Etiqueta>{t('Our tours')}</Etiqueta>
             <h2 className="mt-3 font-display text-h2 font-semibold text-navy">{t('Choose your Caribbean experience')}</h2>
             <p className="mx-auto mt-3 max-w-2xl text-lead text-navy-sub">
-              {t('Shared tours and private charters designed for unforgettable Caribbean experiences.')}
+              {t('Shared tours and private charters on our own boats in the Caribbean.')}
             </p>
           </div>
         )}

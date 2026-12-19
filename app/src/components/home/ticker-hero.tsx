@@ -1,3 +1,4 @@
+import { atributosFoto } from '@/data/fotos-seo'
 import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { TICKER_ITEMS, formatoDinero, type TickerItem, type TickerTour } from '@/data/home'
@@ -64,7 +65,7 @@ function TickerCard({ item, oculto = false }: { item: TickerItem; oculto?: boole
     'ticker-card flex h-ticker-alto w-ticker-ancho shrink-0 items-center gap-3 rounded-card bg-papel p-2 pr-4 shadow-card'
   const contenido = (
     <>
-      <img src={`/fotos/${item.foto}.webp`} alt="" className="aspect-square h-full shrink-0 rounded-lg object-cover" />
+      <img src={`/fotos/${item.foto}.webp`} {...atributosFoto(item.foto)} className="aspect-square h-full shrink-0 rounded-lg object-cover" />
       <div className="min-w-0">
         <p className="truncate font-display text-sm font-semibold text-navy">{item.nombre}</p>
         {item.tipo === 'tour' ? <MetaTour item={item} /> : <ChipOcasion />}

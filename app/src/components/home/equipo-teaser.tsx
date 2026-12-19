@@ -243,7 +243,7 @@ export function EquipoTeaser({
   //    peticiones porque su propia web decía otra cosa.
   etiqueta = t('Meet us'),
   titulo = t('Meet the team behind your Caribbean adventure'),
-  texto = t("Based in Punta Cana since 2010, we're the local team behind every tour, dedicated to creating unforgettable Caribbean experiences."),
+  texto = t("Based in Punta Cana since 2010, we're the local team behind every tour, and we own and crew every boat we sail."),
   cierre,
   enmarcada = true,
   hrefHistoria = '/crew',

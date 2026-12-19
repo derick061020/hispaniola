@@ -1,3 +1,4 @@
+import { atributosFoto } from '@/data/fotos-seo'
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
@@ -87,7 +88,10 @@ export function CarruselImagenes({
           <img
             key={foto}
             src={`/fotos/${foto}.webp`}
-            alt=""
+            // [2026-12-18, Gerencia «Semana 2 SEO»] Alt real del registro
+            // (data/fotos-seo.ts); sigue aria-hidden: el carrusel ya se anuncia
+            // con su aria-label.
+            alt={atributosFoto(foto).alt}
             aria-hidden="true"
             loading="lazy"
             className="size-full shrink-0 basis-full object-cover"

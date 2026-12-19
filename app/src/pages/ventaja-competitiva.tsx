@@ -143,7 +143,7 @@ export function VentajaCompetitivaPage() {
                 colisiones con tortugas verdes). */}
             <img
               src="/fotos/sostenibilidad-tortuga.webp"
-              alt={t('A green sea turtle in the shallow water of the protected marine area')}
+              alt={t('A green sea turtle in the shallow water of the marine area we help manage')}
               loading="lazy"
               className="h-56 w-full rounded-card object-cover lg:h-72"
             />

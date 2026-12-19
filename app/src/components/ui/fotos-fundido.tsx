@@ -1,3 +1,4 @@
+import { atributosFoto } from '@/data/fotos-seo'
 import { useEffect, useState } from 'react'
 
 // Crossfade reusable (PLAN-INTERNAS-V2.md §C1) — fondo del hero de las
@@ -57,7 +58,10 @@ export function FotosFundido({
         <img
           key={foto}
           src={`/fotos/${foto}.webp`}
-          alt=""
+          // [2026-12-18, Gerencia «Semana 2 SEO»] Alt real del registro: el
+          // aria-hidden sigue (el wrapper ya se anuncia con su aria-label),
+          // pero Google lee el alt y con alt vacío estas fotos no existían.
+          alt={atributosFoto(foto).alt}
           aria-hidden="true"
           // Solo la 1ª foto es eager: es la que se ve al pintar. El resto va
           // lazy — el navegador las trae en segundo plano (están en el

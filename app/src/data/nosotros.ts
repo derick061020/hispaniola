@@ -482,7 +482,7 @@ export const NOSOTROS = traducible({
   // Condensado de "Nuestra flota consta de... catamaranes modernos... Están
   // bien mantenidos y siempre limpios."
   flotaTexto:
-    "Every vessel in our fleet has its own personality, its own purpose, and thousands of unforgettable stories. We own, design, and maintain every boat ourselves, so every detail reflects the experience we want you to live. Explore each vessel through photos, 360° tours, videos, technical specifications, and onboard features before choosing the one that's perfect for you.",
+    "Every vessel in our fleet has its own personality, its own purpose, and thousands of stories. We own, design, and maintain every boat ourselves, so every detail reflects the experience we want you to live. Explore each vessel through photos, 360° tours, videos, technical specifications, and onboard features before choosing the one that's perfect for you.",
 
   arrecifeTitulo: 'The reef we are rebuilding',
   arrecifeTexto:

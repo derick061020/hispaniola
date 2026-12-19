@@ -20,13 +20,16 @@ const pagina = (ruta: string) => `${DOMINIO}${rutaEnIdioma(ruta, idiomaUI())}`
  *  (mismo 4.9 / 5.720 de las fichas), para no perderlos. */
 export function schemaOrganizacion() {
   const datos = JSON.parse(JSON.stringify(schemaHomeMiguel)) as { '@graph': Record<string, unknown>[] }
-  const empresa = datos['@graph'].find((n) => n['@type'] === 'LocalBusiness')
+  // [2026-12-18, Gerencia (Sr. Fernando), «Semana 2 SEO»] El nodo #empresa es
+  // ahora el del documento (LocalBusiness + TouristAttraction, teléfono
+  // principal el de WhatsApp, el 800 como TollFree para US/CA, dirección
+  // oficial con 23000, foundingDate, horario y sameAs). Se busca por @id: el
+  // @type ya es una lista. SIN aggregateRating: Google no enseña las estrellas
+  // que una empresa marca sobre sí misma; el total de reseñas va en el texto
+  // visible. Las coordenadas ya vienen en el JSON; aquí solo se suma el logo.
+  const empresa = datos['@graph'].find((n) => n['@id'] === `${SITIO()}/#empresa`)
   if (empresa) {
-    Object.assign(empresa, {
-      image: `${SITIO()}/marca/logo.png`,
-      geo: { '@type': 'GeoCoordinates', latitude: 18.66974, longitude: -68.401262 },
-      aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.9', reviewCount: '5720' },
-    })
+    Object.assign(empresa, { image: `${SITIO()}/marca/logo.png` })
   }
   return datos
 }

@@ -165,7 +165,7 @@ export const SOSTENIBILIDAD = traducible({
     'At Hispaniola Aquatic Adventures, we believe tourism should leave places better than it found them. Every guest who joins us helps restore coral reefs, protect marine wildlife, support local communities and fund long-term conservation through the Bávaro Reefs Foundation.',
   misionPuente: 'But our commitment goes far beyond reef restoration.',
   historia:
-    "Over the past few years, our team has led one of the Dominican Republic's most impactful marine conservation initiatives. After documenting repeated boat collisions with endangered green sea turtles, we helped drive the protection of one of the country's most important coastal ecosystems. Today, that protected marine area is actively managed through a collaboration between our Foundation and the Ministry of Environment, with dedicated park rangers working every day to safeguard its future.",
+    "Over the past few years, our team has led one of the Dominican Republic's most impactful marine conservation initiatives. After documenting repeated boat collisions with endangered green sea turtles, we helped drive the protection of one of the country's most important coastal ecosystems. Today, that marine area is actively managed through a collaboration between our Foundation and the Ministry of Environment, with dedicated park rangers working every day to safeguard its future.",
   letaniaIntro: "When you sail with us, you're not simply booking a tour.",
   letania: [
     "You're helping restore coral reefs.",
@@ -205,15 +205,15 @@ export const SOSTENIBILIDAD = traducible({
       // Titulares en caja baja, como el resto de esta página: el cliente
       // escribe este en versales y el del punto 2 en Title Case, o sea no hay
       // señal de estilo que respetar — y son tres epígrafes de una misma lista.
-      titulo: 'Conservation & protected areas',
+      titulo: 'Conservation & marine areas',
       texto:
         'Every conservation project we lead has one shared purpose: protecting the ecosystems that make Punta Cana extraordinary. Together with our guests, scientists and environmental authorities, we restore reefs, protect endangered wildlife and create measurable impact that will benefit the Caribbean for generations to come.',
       hitos: [
         {
-          titulo: 'Marine protected areas',
+          titulo: 'Marine area management',
           claim: 'Protecting an ecosystem is the greatest form of conservation.',
           texto:
-            "Our conservation work helped support the creation of a protected marine area, now managed in collaboration with the Dominican Republic's Ministry of Environment. Together, we're implementing long-term actions that safeguard one of Punta Cana's most valuable coastal ecosystems.",
+            "Our conservation work helped support the creation of a managed marine area, now run in collaboration with the Dominican Republic's Ministry of Environment. Together, we're implementing long-term actions that safeguard one of Punta Cana's most valuable coastal ecosystems.",
         },
         {
           titulo: 'Green sea turtle conservation',
@@ -371,7 +371,7 @@ export const SOSTENIBILIDAD = traducible({
       // left over—ensuring…») pasan a comas, que es lo que se está haciendo en
       // todo el copy de esta tanda.
       detalle: [
-        'Coral reef restoration, green sea turtle conservation, environmental education, protected marine areas and community initiatives through the Bávaro Reefs Foundation.',
+        'Coral reef restoration, green sea turtle conservation, environmental education, marine area management and community initiatives through the Bávaro Reefs Foundation.',
         "Every contribution is fixed per guest, not based on what's left over, ensuring continuous investment in both our people and the protection of Punta Cana's marine ecosystems.",
       ],
     },

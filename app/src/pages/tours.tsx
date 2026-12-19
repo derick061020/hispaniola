@@ -36,7 +36,7 @@ export function ToursPage() {
       <Meta
         titulo={t('Our tours')}
         descripcion={t(
-          'Shared tours and private charters designed for unforgettable Caribbean experiences.',
+          'Shared tours and private charters on our own boats in the Caribbean.',
         )}
         ruta="/tours"
       />
@@ -51,7 +51,7 @@ export function ToursPage() {
           eyebrow={t('Our tours')}
           titulo={t('Choose your Caribbean experience')}
           lead={t(
-            'Shared tours and private charters designed for unforgettable Caribbean experiences.',
+            'Shared tours and private charters on our own boats in the Caribbean.',
           )}
         />
       </HeroInterna>

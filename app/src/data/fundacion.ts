@@ -78,7 +78,7 @@ export const FUNDACION = traducible({
   // the leading» sigue diciendo «one of the leading».
   hitos: [
     { cifra: '2016', texto: 'Foundation established' },
-    { cifra: 'Protected marine area', texto: 'working alongside the Ministry of Environment' },
+    { cifra: 'Co-managed marine area', texto: 'working alongside the Ministry of Environment' },
     { cifra: 'Coral restoration', texto: "one of the Dominican Republic's leading programs" },
     { cifra: 'Green sea turtles', texto: 'largest population in the Dominican Republic' },
   ],
@@ -237,7 +237,7 @@ export const FUNDACION = traducible({
   // nadie escriba un pie que dé por hecho lo que la foto no enseña.
   // [v3 2026-08-06, WEBSITE-SOSTENIBILIDAD pags. 9-10 + PowerPoint slide 81]
   // LOS SEIS PROYECTOS con el copy APROBADO. Eran cinco: el cliente añade uno
-  // NUEVO —«06 Marine Protected Area Management»— que es justo el que faltaba
+  // NUEVO —«06 Marine Area Co-Management»— que es justo el que faltaba
   // para cerrar la historia de las tortugas de /ventaja-competitiva: el area
   // protegida existe, y ademas la gestionan ellos con el Ministerio.
   //
@@ -321,15 +321,15 @@ export const FUNDACION = traducible({
       fotoAlt: 'A Hispaniola guide explaining the coral nursery to a visiting group',
     },
     {
-      clave: 'Protected area',
-      titulo: 'Marine Protected Area Management',
+      clave: 'Marine area',
+      titulo: 'Marine Area Co-Management',
       claim: 'Turning protection into action.',
       texto:
-        'Working alongside the Ministry of Environment, we help manage the protected marine area where we operate through monitoring, scientific data collection and on-the-water conservation efforts.',
+        'Working alongside the Ministry of Environment, we help manage the marine area where we operate through monitoring, scientific data collection and on-the-water conservation efforts.',
       // [2026-08-21] Foto REAL, `MARINE PROTECTED AREA MANAGEMENT.jpg`. Antes
       // tiraba de la textura de fondo de los banners, que es agua sin sujeto.
       foto: 'fundacion-area-protegida',
-      fotoAlt: 'A sea turtle over the reef of the protected marine area',
+      fotoAlt: 'A sea turtle over the reef in the marine area we help manage',
       contexto: true,
     },
     // [2026-11-19, Sr. Fernando, Gerencia] El mismo punto nuevo del Marine Park
@@ -342,9 +342,9 @@ export const FUNDACION = traducible({
       titulo: 'Marine Monitoring & Patrols',
       claim: "Protecting Bávaro’s Reef and Our Beloved Sea Turtles",
       texto:
-        "Years of conservation work helped lay the groundwork for the Bávaro Reef Lagoon’s designation as a protected area. Following that milestone and agreements signed with the Dominican Republic’s Ministry of Environment and Natural Resources, two park rangers joined a joint program run by the Ministry and the Bávaro Reefs Foundation. They patrol the lagoon daily to protect its habitats and marine wildlife, with special attention to our beloved sea turtles.",
+        "Years of conservation work helped lay the groundwork for the Bávaro Reef Lagoon’s official designation by the Ministry of Environment. Following that milestone and agreements signed with the Dominican Republic’s Ministry of Environment and Natural Resources, two park rangers joined a joint program run by the Ministry and the Bávaro Reefs Foundation. They patrol the lagoon daily to protect its habitats and marine wildlife, with special attention to our beloved sea turtles.",
       foto: 'marine-park-tortuga',
-      fotoAlt: 'A green sea turtle swimming in the protected lagoon',
+      fotoAlt: 'A green sea turtle swimming in the Bávaro reef lagoon',
     },
   ],
 
@@ -391,7 +391,7 @@ export const FUNDACION = traducible({
   teaserClaim: 'Protecting the place that has given us everything.',
   teaserTexto: [
     'Founded in 2016, the Bávaro Reefs Foundation was created with a simple belief: if our business depends on the ocean, we have a responsibility to protect it.',
-    "Working alongside the Dominican Republic's Ministry of Environment, we've helped restore coral reefs, protect one of the country's most important green sea turtle habitats and contribute to the conservation of the protected marine area where we operate today. Every guest who sails with us helps make this work possible.",
+    "Working alongside the Dominican Republic's Ministry of Environment, we've helped restore coral reefs, protect one of the country's most important green sea turtle habitats and contribute to the conservation of the marine area where we operate today. Every guest who sails with us helps make this work possible.",
   ],
   // El credo, entre los dos párrafos: dos frases que se contestan y que en
   // párrafo corrido se perderían. Es la misma figura que la letanía de esta

@@ -1,3 +1,4 @@
+import { atributosFoto } from '@/data/fotos-seo'
 import { Check, Plus } from 'lucide-react'
 import { formatoDinero } from '@/data/home'
 import type { AddOnDeMenu } from '@/data/tours'
@@ -73,7 +74,7 @@ export function BannerLangosta({
           pisando la palabra «person». */}
       <img
         src="/fotos/langosta.webp"
-        alt=""
+        alt={atributosFoto('langosta').alt}
         aria-hidden="true"
         loading="lazy"
         className="pointer-events-none absolute -right-6 top-1/2 hidden h-24 -translate-y-1/2 transition-transform duration-500 ease-out motion-safe:group-hover:-translate-y-[calc(50%+0.35rem)] motion-safe:group-hover:-rotate-6 sm:block"
