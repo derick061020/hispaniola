@@ -53,32 +53,76 @@ RewriteRule "^reservar/:slug/gracias/?$" "/es/book/:slug/thank-you" [R=301,L]
 RewriteRule "^reservar/:slug/?$" "/es/book/:slug" [R=301,L]
 RewriteRule "^eventos/:slug/gracias/?$" "/es/events/:slug/thank-you" [R=301,L]
 RewriteRule "^eventos/:slug/?$" "/es/events/:slug" [R=301,L]
+RewriteCond %{QUERY_STRING} (^|&)lang=es(&|$) [NC]
+RewriteRule "^index\.php/?$" "/es/" [R=301,L,QSD]
 RewriteRule "^index\.php/?$" "/" [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} (^|&)lang=es(&|$) [NC]
+RewriteRule "^private-catamaran-charter-excursion\.php/?$" "/es/tours/private-charter" [R=301,L,QSD]
 RewriteRule "^private-catamaran-charter-excursion\.php/?$" "/tours/private-charter" [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} (^|&)lang=es(&|$) [NC]
+RewriteRule "^semi-private-catamaran-excursion\.php/?$" "/es/tours/caribbean-escape" [R=301,L,QSD]
 RewriteRule "^semi-private-catamaran-excursion\.php/?$" "/tours/caribbean-escape" [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} (^|&)lang=es(&|$) [NC]
+RewriteRule "^party-boat\.php/?$" "/es/events/party-boat" [R=301,L,QSD]
 RewriteRule "^party-boat\.php/?$" "/events/party-boat" [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} (^|&)lang=es(&|$) [NC]
+RewriteRule "^weddings\.php/?$" "/es/events/weddings" [R=301,L,QSD]
 RewriteRule "^weddings\.php/?$" "/events/weddings" [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} (^|&)lang=es(&|$) [NC]
+RewriteRule "^contact\.php/?$" "/es/contact" [R=301,L,QSD]
 RewriteRule "^contact\.php/?$" "/contact" [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} (^|&)lang=es(&|$) [NC]
+RewriteRule "^private-saona-island-excursion\.php/?$" "/es/tours/saona-island" [R=301,L,QSD]
 RewriteRule "^private-saona-island-excursion\.php/?$" "/tours/saona-island" [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} (^|&)lang=es(&|$) [NC]
+RewriteRule "^semi-private-snorkeling-catamaran-excursion-puntacana\.php/?$" "/es/tours/caribbean-escape" [R=301,L,QSD]
 RewriteRule "^semi-private-snorkeling-catamaran-excursion-puntacana\.php/?$" "/tours/caribbean-escape" [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} (^|&)lang=es(&|$) [NC]
+RewriteRule "^tips-for-punta-cana-snorkeling-and-sailing\.php/?$" "/es/guides" [R=301,L,QSD]
 RewriteRule "^tips-for-punta-cana-snorkeling-and-sailing\.php/?$" "/guides" [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} (^|&)lang=es(&|$) [NC]
+RewriteRule "^private-catamaran-snorkeling-excursion-puntacana\.php/?$" "/es/tours/private-charter" [R=301,L,QSD]
 RewriteRule "^private-catamaran-snorkeling-excursion-puntacana\.php/?$" "/tours/private-charter" [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} (^|&)lang=es(&|$) [NC]
+RewriteRule "^educational-snorkeling-for-snorkel-lovers\.php/?$" "/es/tours/coral-quest" [R=301,L,QSD]
 RewriteRule "^educational-snorkeling-for-snorkel-lovers\.php/?$" "/tours/coral-quest" [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} (^|&)lang=es(&|$) [NC]
+RewriteRule "^about-hispaniola\.php/?$" "/es/competitive-advantage" [R=301,L,QSD]
 RewriteRule "^about-hispaniola\.php/?$" "/competitive-advantage" [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} (^|&)lang=es(&|$) [NC]
+RewriteRule "^events-party-boat-puntacana\.php/?$" "/es/events/party-boat" [R=301,L,QSD]
 RewriteRule "^events-party-boat-puntacana\.php/?$" "/events/party-boat" [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} (^|&)lang=es(&|$) [NC]
+RewriteRule "^pevents-party-boat-puntacana\.php/?$" "/es/events/party-boat" [R=301,L,QSD]
 RewriteRule "^pevents-party-boat-puntacana\.php/?$" "/events/party-boat" [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} (^|&)lang=es(&|$) [NC]
+RewriteRule "^why-book-with-us\.php/?$" "/es/why-book-direct" [R=301,L,QSD]
 RewriteRule "^why-book-with-us\.php/?$" "/why-book-direct" [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} (^|&)lang=es(&|$) [NC]
+RewriteRule "^competitive-advantage\.php/?$" "/es/competitive-advantage" [R=301,L,QSD]
 RewriteRule "^competitive-advantage\.php/?$" "/competitive-advantage" [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} (^|&)lang=es(&|$) [NC]
+RewriteRule "^sustainability\.php/?$" "/es/competitive-advantage" [R=301,L,QSD]
 RewriteRule "^sustainability\.php/?$" "/competitive-advantage" [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} (^|&)lang=es(&|$) [NC]
+RewriteRule "^mice\.php/?$" "/es/events/corporate" [R=301,L,QSD]
 RewriteRule "^mice\.php/?$" "/events/corporate" [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} (^|&)lang=es(&|$) [NC]
+RewriteRule "^frequently-asked-questions\.php/?$" "/es/faq" [R=301,L,QSD]
 RewriteRule "^frequently-asked-questions\.php/?$" "/faq" [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} (^|&)lang=es(&|$) [NC]
+RewriteRule "^travel-agent-registration\.php/?$" "/es/travel-agents" [R=301,L,QSD]
 RewriteRule "^travel-agent-registration\.php/?$" "/travel-agents" [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} (^|&)lang=es(&|$) [NC]
+RewriteRule "^webres\.php/?$" "/es/tours" [R=301,L,QSD]
 RewriteRule "^webres\.php/?$" "/tours" [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} (^|&)lang=es(&|$) [NC]
+RewriteRule "^excursion-booking\.php/?$" "/es/tours" [R=301,L,QSD]
 RewriteRule "^excursion-booking\.php/?$" "/tours" [R=301,L,QSD]
 RewriteRule "^mi-cuenta/?$" "/es/account" [R=301,L]
-RewriteRule "^agents/?$" "https://darkgrey-alligator-759168.hostingersite.com/" [R=302,L]
-RewriteRule "^es/agents/?$" "https://darkgrey-alligator-759168.hostingersite.com/" [R=302,L]
-RewriteRule "^es/agentes/?$" "https://darkgrey-alligator-759168.hostingersite.com/" [R=302,L]
+RewriteRule "^agents/?$" "https://brgtravelagents.com/" [R=301,L]
+RewriteRule "^es/agents/?$" "https://brgtravelagents.com/" [R=301,L]
+RewriteRule "^es/agentes/?$" "https://brgtravelagents.com/" [R=301,L]
 
 # --- 155 fotos renombradas (Guia SEO de fotografias, 27/11) ---
 RewriteRule "^fotos/ev-corporate-1\.webp$" "/fotos/corporate-catamaran-event-punta-cana.webp" [R=301,L]
@@ -261,6 +305,21 @@ RewriteRule "^(es/)?(book/.+|my-booking|group-pay/[^/]+|account|events/[^/]+/tha
   Header always set Strict-Transport-Security "max-age=31536000"
 </IfModule>
 
+# --- noindex por cabecera (informe de Bing, 18/12) ---
+<IfModule mod_headers.c>
+  <FilesMatch "\.pdf$">
+    Header set X-Robots-Tag "noindex, nofollow"
+  </FilesMatch>
+</IfModule>
+<IfModule mod_setenvif.c>
+  SetEnvIfNoCase Request_URI "^/(es/)?(voucher|webres\.php|excursion-booking\.php|travel-agent-registration\.php)" HAA_NOINDEX=1
+  SetEnvIfNoCase Request_URI "^/(es/)?(book/|my-booking|account|group-pay/|fundaciones|events/[^/]+/thank-you)" HAA_NOINDEX=1
+  SetEnvIfNoCase Request_URI "^/es/(blog/[^/]+|legal/)" HAA_NOINDEX=1
+</IfModule>
+<IfModule mod_headers.c>
+  Header always set X-Robots-Tag "noindex, nofollow" env=HAA_NOINDEX
+</IfModule>
+
 # --- Cache ---
 # Los ficheros de /assets llevan hash en el nombre: cachearlos un ano es
 # seguro, y es lo que hace Vercel. index.html NUNCA se cachea, o el
@@ -279,4 +338,4 @@ RewriteRule "^(es/)?(book/.+|my-booking|group-pay/[^/]+|account|events/[^/]+/tha
   </IfModule>
 </FilesMatch>
 
-ErrorDocument 404 /app.html
+ErrorDocument 404 /404.html
