@@ -156,9 +156,12 @@ export function Experiencia() {
                 todo el recorrido pineado, que lo mueve y lo escala.
                 .exp-video-controles deshace esa escala — si no, el botón
                 crecería con el vídeo; el porqué, en componentes.css. */}
+            {/* [2026-12-21, Sr. Fernando] Pastilla «Watch with sound» arriba a la
+                derecha: abajo están los subtítulos y rótulos del propio vídeo. */}
             <BotonSonido
               videoRef={videoRef}
-              className="exp-video-controles absolute bottom-4 right-4 z-10"
+              conEtiqueta
+              className="exp-video-controles absolute right-3 top-3 z-10 sm:right-4 sm:top-4"
             />
           </figure>
         </div>

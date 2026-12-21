@@ -73,6 +73,16 @@ Fuera del recorrido automático (pintan solo en el navegador o dependen del visi
   - espera: una experiencia de conservación
 - cómo probar a mano: en cualquier página pulsar ES → misma página en /es/…; EN → vuelve a la inglesa; «atrás» del navegador vuelve al idioma anterior. A 390 el selector está dentro del menú.
 
+### Vídeo de la home con sonido («Watch with sound»)
+- ruta: /
+- automatica: no
+- cómo probar a mano: bajar hasta el vídeo de marketing bajo el cintillo Eco-friendly. Arriba a la derecha, pastilla coral «Watch with sound» (/es/: «Ver con sonido»). Al pulsarla el vídeo vuelve al principio y suena; la pastilla pasa a dos mandos oscuros: pausa/reanudar y «Mute» («Silenciar»). Con «Mute» vuelve la pastilla coral. Ningún mando tapa los subtítulos ni los rótulos del vídeo, que van abajo.
+
+### Línea «100% real images» bajo las galerías
+- ruta: /tours/coral-quest
+- automatica: no
+- cómo probar a mano: debajo del mosaico de fotos de cada ficha de tour y de evento (coral-quest, caribbean-escape, private-charter, saona-island, party-boat, weddings, corporate) sale «100% real images captured in our tour area.»; en /es/, «Imágenes 100% reales, capturadas en nuestra área de operación.». Sobre el agua de fondo va en claro y sobre tarjeta blanca en gris navy.
+
 ### Página que no existe (404 real)
 - ruta: /no-existe-qa
 - automatica: no

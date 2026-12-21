@@ -1226,10 +1226,15 @@
    todo el recorrido (verificado: 36px constantes de punta a punta).
    transform-origin en la esquina donde se ancla: al deshacer la escala desde
    el centro se despegaría de ella. El margen a la esquina SÍ sigue escalando
-   — y está bien, un vídeo más grande pide más aire. */
+   — y está bien, un vídeo más grande pide más aire.
+   [2026-12-21, Sr. Fernando, pastilla «Watch with sound»] El botón sube a la
+   esquina SUPERIOR derecha: el vídeo de marketing lleva incrustados abajo los
+   subtítulos y los rótulos («Exclusive snorkel spots», «Discover our marine
+   sanctuary snorkel above») y la pastilla, más ancha que el circulito, los
+   tapaba. Arriba solo hay chips a la izquierda. El origen sigue a la esquina. */
 .exp-video-controles {
   transform: scale(calc(1 / var(--exp-video-escala, 1)));
-  transform-origin: bottom right;
+  transform-origin: top right;
 }
 
 .exp-video video {

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { useVideoDiferido } from '@/lib/use-video-diferido'
+import { VIDEO_HERO, srcVideoHero } from '@/lib/video-hero'
 import { ArrowRight } from 'lucide-react'
 import { Boton } from '@/components/ui/boton'
 import { InsigniaConfianza } from '@/components/ui/insignia-confianza'
@@ -31,7 +32,9 @@ export function Hero() {
   // ve el `poster`, que pesa 48 KB. Ver lib/use-video-diferido.ts.
   // [2026-12-01] En móvil (<768 px) o con «ahorro de datos», el poster se
   // queda hasta la primera interacción: 2,5 MB menos para quien solo mira.
-  useVideoDiferido(videoRef, '/video/hero.mp4', 'tras-carga')
+  // [2026-12-21, Marketing 19/12] Vídeo de fondo nuevo, con corte móvil
+  // vertical aparte. Pesos y porqué de los nombres en lib/video-hero.ts.
+  useVideoDiferido(videoRef, srcVideoHero(), 'tras-carga')
   // [dev-mode] ?dev-hero=poster congela el video en el poster — es el frame
   // que viaja a Figma (a Figma no va video, va el poster). Ver dev-registry.ts
   const [forzarPoster, setForzarPoster] = useState(false)
@@ -155,7 +158,7 @@ export function Hero() {
                 con prioridad alta sí se apunta al pintarse, y la que monta
                 React después, del mismo tamaño, ya no cuenta como nueva. */}
             <img
-              src="/fotos/hero-video-poster.webp"
+              src={VIDEO_HERO.poster}
               alt=""
               aria-hidden="true"
               width={1600}

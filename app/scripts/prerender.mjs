@@ -99,12 +99,16 @@ try {
 // móvil el ticker está bajo el pliegue; en escritorio las miniaturas tardan
 // un instante más en aparecer, sin mover nada (su caja tiene tamaño fijo).
 const sinSrc = (html) =>
-  html.replace(/<img([^>]*?) src="(?!\/fotos\/hero-video-poster\.webp)([^"]+)"/g, '<img$1 data-src="$2"')
+  html.replace(/<img([^>]*?) src="(?!\/fotos\/hero-fondo-v3-poster\.webp)([^"]+)"/g, '<img$1 data-src="$2"')
 const limpia = (html) => sinSrc(html.replace(/<link rel="preload" as="image"[^>]*\/?>/g, ''))
 en = limpia(en)
 
+// [2026-12-21] El póster del banner es el del vídeo de fondo nuevo
+// (hero-fondo-v3-poster.webp, ver src/lib/video-hero.ts). Las 4 menciones de
+// este fichero van juntas: si una se queda en el nombre viejo, el LCP pierde
+// su preload o se difiere.
 const PRELOAD_POSTER =
-  '<link rel="preload" as="image" href="/fotos/hero-video-poster.webp" fetchpriority="high" />'
+  '<link rel="preload" as="image" href="/fotos/hero-fondo-v3-poster.webp" fetchpriority="high" />'
 
 let html = original
   .replace('<div id="root"></div>', `<div id="root">${en}</div>`)
@@ -162,7 +166,7 @@ function diferirJS(h, soloPoster) {
   const modulos = [...h.matchAll(/<link rel="modulepreload" crossorigin href="([^"]+)">/g)].map((m) => m[1])
   const entrada = h.match(/<script type="module" crossorigin src="([^"]+)"><\/script>/)
   if (!entrada || !modulos.length) throw new Error('prerender: no se encontraron el script de entrada o los modulepreload de Vite')
-  const condicion = soloPoster ? 'e.url&&e.url.indexOf("/fotos/hero-video-poster.webp")>-1' : 'true'
+  const condicion = soloPoster ? 'e.url&&e.url.indexOf("/fotos/hero-fondo-v3-poster.webp")>-1' : 'true'
   const cargaJS =
     '<script>(function(){var hecho=false;function carga(){if(hecho)return;hecho=true;' +
     `${JSON.stringify(modulos)}.forEach(function(h){var l=document.createElement("link");l.rel="modulepreload";l.crossOrigin="";l.href=h;document.head.appendChild(l)});` +
@@ -319,7 +323,7 @@ try {
     // se anuncia con prioridad alta, igual que en la home.
     // [2026-12-02] Desde hoy el póster de hero-interna.tsx es una <img>, no el
     // `poster` del <video>: se reconocen las dos formas.
-    if (/(poster|src)="\/fotos\/hero-video-poster\.webp"/.test(pagina)) {
+    if (/(poster|src)="\/fotos\/hero-fondo-v3-poster\.webp"/.test(pagina)) {
       pagina = pagina.replace('<meta charset="UTF-8" />', () => `<meta charset="UTF-8" />\n    ${PRELOAD_POSTER}`)
     }
     // El JS de React, después del primer pintado (ver diferirJS, paso 4).

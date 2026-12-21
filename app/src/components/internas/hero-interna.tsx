@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Header } from '@/components/home/header'
 import { useDevFlag } from '@/dev/use-dev-flag'
 import { useVideoDiferido } from '@/lib/use-video-diferido'
+import { VIDEO_HERO, srcVideoHero } from '@/lib/video-hero'
 
 // Hero compartido de las páginas internas (PLAN-INTERNAS-V2.md §C1) — ficha
 // de tour y landing de evento. Reproduce el lenguaje del hero de la home
@@ -93,7 +94,9 @@ export function HeroInterna({
   // (home/hero.tsx): tras la carga en escritorio y con la primera interacción
   // en móvil. Hasta entonces se ve la <img> del poster, igual que antes. Con
   // <source> en el JSX el móvil bajaba hero.mp4 compitiendo con el LCP.
-  useVideoDiferido(videoRef, '/video/hero.mp4', 'tras-carga')
+  // [2026-12-21, Marketing 19/12: «sustituir el background de los banner
+  // principales»] El mismo vídeo nuevo que el banner de la home.
+  useVideoDiferido(videoRef, srcVideoHero(), 'tras-carga')
 
   // [dev-mode] ?dev-hero-interna=pausado congela el video en el poster —
   // igual mecánica que ?dev-hero=poster en el hero de la home: es el frame
@@ -159,7 +162,7 @@ export function HeroInterna({
                 Con el poster en el <video>, Lighthouse tomaba el vídeo como LCP
                 y en /tours/coral-quest móvil daba 11,2 s. */}
             <img
-              src="/fotos/hero-video-poster.webp"
+              src={VIDEO_HERO.poster}
               alt=""
               aria-hidden="true"
               width={1600}

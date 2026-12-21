@@ -1,6 +1,6 @@
 import { useState, type CSSProperties, type RefObject, useEffect, useRef } from 'react'
 import { medirVideo, observarVisto } from '@/lib/medir-video'
-import { Play, Volume2 } from 'lucide-react'
+import { BadgeCheck, Play, Volume2 } from 'lucide-react'
 import { GaleriaLightbox } from '@/components/tour/galeria-lightbox'
 import { useOrigenExpansion } from '@/lib/use-expansion-flip'
 import { SliderComida } from '@/components/internas/slider-comida'
@@ -420,6 +420,17 @@ export function GaleriaMosaico({
           {rejilla}
         </div>
       )}
+
+      {/* [2026-12-19, Sr. Fernando en Gerencia] Debajo de la galería, que se lea
+          que las fotos son reales y de la zona donde se hace el tour.
+          [2026-12-21, QA] `text-navy-sub` y no `text-navy/75`: en escritorio la
+          galería va directamente sobre el agua de fondo (styles/marino.css), y
+          marino.css solo pasa a blanco las clases de color con nombre. Con
+          navy/75 la línea quedaba navy sobre turquesa oscuro, casi invisible. */}
+      <p className="mt-2 flex items-center gap-1.5 text-xs font-medium text-navy-sub sm:text-sm">
+        <BadgeCheck aria-hidden="true" className="size-4 shrink-0" />
+        {t('100% real images captured in our tour area.')}
+      </p>
 
       {lightbox !== null ? (
         <GaleriaLightbox
