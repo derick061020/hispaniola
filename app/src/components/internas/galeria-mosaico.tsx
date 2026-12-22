@@ -444,9 +444,11 @@ export function GaleriaMosaico({
           agua turquesa (escritorio, styles/marino.css) y sobre las tarjetas
           blancas (móvil). Como `rounded-full` es «tarjeta» para marino.css, no
           se vuelve transparente, y `.bg-white` ya le devuelve el navy.
+          [2026-12-22, Samuel] A TODO EL ANCHO de la columna (w-full), de borde a
+          borde con el mosaico y las tarjetas de debajo, contenido centrado.
           El texto sigue siendo UNA sola cadena traducida; solo se envuelve su
           arranque en <strong> (ver `destacaFotosReales`). */}
-      <p className="mt-3 inline-flex max-w-full items-center gap-2 self-start rounded-full border border-navy/10 bg-white py-1.5 pl-2 pr-4 text-sm font-medium leading-snug text-navy shadow-md sm:mt-4 sm:text-[15px]">
+      <p className="mt-3 flex w-full items-center justify-center gap-2 rounded-full border border-navy/10 bg-white px-4 py-2 text-center text-sm font-medium leading-snug text-navy shadow-md sm:mt-4 sm:text-[15px]">
         <BadgeCheck aria-hidden="true" className="size-5 shrink-0 text-coral" />
         <span>{destacaFotosReales(t('100% real images captured in our tour area.'))}</span>
       </p>
