@@ -8,7 +8,7 @@ RewriteEngine On
 RewriteCond %{HTTP_HOST} ^www\.hispaniolaaquaticadventures\.com$ [NC]
 RewriteRule ^ https://hispaniolaaquaticadventures.com%{REQUEST_URI} [R=301,L]
 
-# --- 70 redirecciones de las URLs viejas en espanol ---
+# --- 76 redirecciones de las URLs viejas en espanol ---
 RewriteRule "^tours/semi-private-premium/?$" "/tours/caribbean-escape" [R=301,L]
 RewriteRule "^book/semi-private-premium/?$" "/book/caribbean-escape" [R=301,L]
 RewriteRule "^book/semi-private-premium/thank-you/?$" "/book/caribbean-escape/thank-you" [R=301,L]
@@ -123,6 +123,14 @@ RewriteRule "^mi-cuenta/?$" "/es/account" [R=301,L]
 RewriteRule "^agents/?$" "https://brgtravelagents.com/" [R=301,L]
 RewriteRule "^es/agents/?$" "https://brgtravelagents.com/" [R=301,L]
 RewriteRule "^es/agentes/?$" "https://brgtravelagents.com/" [R=301,L]
+RewriteRule "^private-charter\.htm/?$" "/tours/private-charter" [R=301,L]
+RewriteRule "^private-tours/?$" "/tours/private-charter" [R=301,L]
+RewriteRule "^our-crew-2/?$" "/crew" [R=301,L]
+RewriteRule "^about-us/careers/?$" "/careers" [R=301,L]
+RewriteCond %{QUERY_STRING} (^|&)lang=es(&|$) [NC]
+RewriteRule "^sustainability-experience\.php/?$" "/es/competitive-advantage" [R=301,L,QSD]
+RewriteRule "^sustainability-experience\.php/?$" "/competitive-advantage" [R=301,L,QSD]
+RewriteRule "^gallery\.htm/?$" "/tours" [R=301,L]
 
 # --- 155 fotos renombradas (Guia SEO de fotografias, 27/11) ---
 RewriteRule "^fotos/ev-corporate-1\.webp$" "/fotos/corporate-catamaran-event-punta-cana.webp" [R=301,L]
