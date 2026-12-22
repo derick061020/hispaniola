@@ -216,7 +216,18 @@ function FlujoReserva({
   // sin salir del checkout (antes había que volver a la ficha).
   const [paquete, setPaquete] = useState<Paquete>(paqueteInicial)
   const [horarioIdx, setHorarioIdx] = useState(horarioInicial)
-  const horario = ficha.horarios[horarioIdx] ?? ficha.horarios[0]
+  // [2026-12-22, Rossanna: «no me sale elegir horario» (Follow Your Dreams y Maite)] En el
+  // charter cada barco tiene SUS horarios (igual que en la ficha, widget-reserva.tsx
+  // `horariosActivos`); aquí se leían los generales del tour, que en el charter están vacíos:
+  // el resumen decía «Horario por confirmar» y no dejaba elegir. Odoo ya recibía bien el
+  // `schedule_index` (es el índice dentro de los horarios del barco).
+  const horariosBarco: typeof ficha.horarios = (() => {
+    const sub = (ficha.subVariantes ?? []).find((v: { id: string }) => v.id === varianteInicial) as
+      | { horarios?: typeof ficha.horarios }
+      | undefined
+    return sub?.horarios && sub.horarios.length > 0 ? sub.horarios : ficha.horarios
+  })()
+  const horario = horariosBarco[horarioIdx] ?? horariosBarco[0]
   // Fecha y personas son ESTADO desde 2026-08-07 (antes: props de solo lectura
   // leídas de la URL). Cambiarlas aquí evita el viaje de vuelta a la ficha —y,
   // en el caso de la fecha, cierra un agujero: entrando directo a /book/:slug
@@ -628,7 +639,7 @@ function FlujoReserva({
         // el charter llevaba la comida opcional contratada o no, y volvían a
         // ofrecer plato en reservas sin comida. Ver lib/menu-reserva.ts.
         addOns: ficha.addOns,
-        horarios: ficha.horarios,
+        horarios: horariosBarco,
         upgradePremium: ficha.upgradePremium,
       },
       paquete,
@@ -1162,7 +1173,7 @@ function FlujoReserva({
                 tour={tour}
                 fechaISO={fechaISO}
                 onFecha={cambiarFecha}
-                horarios={ficha.horarios}
+                horarios={horariosBarco}
                 horarioIdx={horarioIdx}
                 onHorario={cambiarHorario}
                 horarioTxt={horarioTxt}
