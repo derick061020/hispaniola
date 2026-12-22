@@ -354,6 +354,36 @@
       "source": "/es/agentes",
       "destination": "https://brgtravelagents.com/",
       "permanent": true
+    },
+    {
+      "source": "/private-charter.htm",
+      "destination": "/tours/private-charter",
+      "permanent": true
+    },
+    {
+      "source": "/private-tours",
+      "destination": "/tours/private-charter",
+      "permanent": true
+    },
+    {
+      "source": "/our-crew-2",
+      "destination": "/crew",
+      "permanent": true
+    },
+    {
+      "source": "/about-us/careers",
+      "destination": "/careers",
+      "permanent": true
+    },
+    {
+      "source": "/sustainability-experience.php",
+      "destination": "/competitive-advantage",
+      "permanent": true
+    },
+    {
+      "source": "/gallery.htm",
+      "destination": "/tours",
+      "permanent": true
     }
   ],
   "cleanUrls": true,
