@@ -58,6 +58,20 @@ import { atributosFoto, tituloVideo } from '@/data/fotos-seo'
 // de fotos del menú»). No es una tira a ancho completo: es la misma celda, con
 // el mismo tamaño y estética, pero pasando en bucle todos los platos del menú
 // de ese tour/evento, con flechas al hover. Ver slider-comida.tsx.
+// Pone en semibold el arranque de la frase («100% real images» / «Imágenes 100%
+// reales»), que es lo que tiene que leerse de un vistazo. Si la traducción
+// cambiara y no casara, se devuelve el texto tal cual.
+function destacaFotosReales(texto: string) {
+  const m = texto.match(/^(100% real images|Imágenes 100% reales)(.*)$/)
+  if (!m) return texto
+  return (
+    <>
+      <strong className="font-semibold">{m[1]}</strong>
+      {m[2]}
+    </>
+  )
+}
+
 export function GaleriaMosaico({
   fotos,
   etiqueta,
@@ -423,13 +437,18 @@ export function GaleriaMosaico({
 
       {/* [2026-12-19, Sr. Fernando en Gerencia] Debajo de la galería, que se lea
           que las fotos son reales y de la zona donde se hace el tour.
-          [2026-12-21, QA] `text-navy-sub` y no `text-navy/75`: en escritorio la
-          galería va directamente sobre el agua de fondo (styles/marino.css), y
-          marino.css solo pasa a blanco las clases de color con nombre. Con
-          navy/75 la línea quedaba navy sobre turquesa oscuro, casi invisible. */}
-      <p className="mt-2 flex items-center gap-1.5 text-xs font-medium text-navy-sub sm:text-sm">
-        <BadgeCheck aria-hidden="true" className="size-4 shrink-0" />
-        {t('100% real images captured in our tour area.')}
+          [2026-12-22, Samuel: «demasiado discreto, que sea bastante más
+          llamativo»] Pasa de línea gris a PÍLDORA de confianza: fondo blanco
+          con borde y sombra, 14-15 px, y «100% real images» en semibold. Blanco
+          opaco a propósito: es la única forma de que contraste igual sobre el
+          agua turquesa (escritorio, styles/marino.css) y sobre las tarjetas
+          blancas (móvil). Como `rounded-full` es «tarjeta» para marino.css, no
+          se vuelve transparente, y `.bg-white` ya le devuelve el navy.
+          El texto sigue siendo UNA sola cadena traducida; solo se envuelve su
+          arranque en <strong> (ver `destacaFotosReales`). */}
+      <p className="mt-3 inline-flex max-w-full items-center gap-2 self-start rounded-full border border-navy/10 bg-white py-1.5 pl-2 pr-4 text-sm font-medium leading-snug text-navy shadow-md sm:mt-4 sm:text-[15px]">
+        <BadgeCheck aria-hidden="true" className="size-5 shrink-0 text-coral" />
+        <span>{destacaFotosReales(t('100% real images captured in our tour area.'))}</span>
       </p>
 
       {lightbox !== null ? (
