@@ -14,6 +14,7 @@ import {
 } from '@/lib/api/api'
 import { BotonCalendario } from '@/components/ui/boton-calendario'
 import { PagoSaldo } from '@/components/mi-reserva/pago-saldo'
+import { AvisoSpam, LineaSpam } from '@/components/reservar/aviso-spam'
 import { reservaDesdeOdoo } from '@/lib/api/desde-odoo'
 import { ErrorApi } from '@/lib/api/cliente'
 import { menuDeLaReserva } from '@/lib/menu-reserva'
@@ -568,6 +569,9 @@ function DetalleReserva({
     accesoInicial?.token ?? (paramsDetalle.get('acceso') || paramsDetalle.get('token') || null),
   )
   const [recargas, setRecargas] = useState(0)
+  // [2026-12-24, Gerencia] Tras pagar aquí (enlace de pago, bot de WhatsApp) se
+  // avisa del voucher y de Spam, como en la pantalla de gracias.
+  const [pagoHecho, setPagoHecho] = useState(false)
 
   const codigo = codigoIngresado.toUpperCase()
 
@@ -589,6 +593,7 @@ function DetalleReserva({
     if (!remate || !token || rematado.current === remate) return
     rematado.current = remate
     const ids = ordenPaypal ? { paypalOrderId: ordenPaypal } : { paymentIntentId: remate }
+    setPagoHecho(true)
     actualizarReservaTrasPago(codigo, token, ids).finally(() => setRecargas((n) => n + 1))
   }, [remate, ordenPaypal, token, codigo])
 
@@ -733,11 +738,18 @@ function DetalleReserva({
           </span>
         </div>
 
+        {pagoHecho ? (
+          <AvisoSpam email={reservaParaMostrar.contacto.email} className="mt-6" />
+        ) : null}
+
         {/* 2. RESUMEN + PAGO DE SALDO */}
         <BloqueReserva
           reserva={reservaParaMostrar}
           token={token}
-          onPagado={() => setRecargas((n) => n + 1)}
+          onPagado={() => {
+            setPagoHecho(true)
+            setRecargas((n) => n + 1)
+          }}
         />
 
         {/* Los tres bloques llevan `key` con lo que editan: al guardar, la
@@ -906,6 +918,11 @@ function BloqueReserva({
       ) : null}
       {reserva.saldo > 0 ? (
         token ? (
+          <>
+          <LineaSpam
+            email={reserva.contacto.email && !esCorreoPropio(reserva.contacto.email) ? reserva.contacto.email : null}
+            className="mt-4"
+          />
           <PagoSaldo
             codigo={reserva.codigo}
             token={token}
@@ -927,6 +944,7 @@ function BloqueReserva({
             }}
             onPagado={onPagado}
           />
+          </>
         ) : null
       ) : (
         <p className="mt-4 inline-flex items-center gap-1.5 rounded-chip bg-menta px-3 py-1.5 text-sm font-semibold text-menta-texto">

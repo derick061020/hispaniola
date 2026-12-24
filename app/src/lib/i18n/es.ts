@@ -81,6 +81,14 @@ export const ES: Record<string, string> = {
   "Your confirmation will be sent to": "Te enviaremos la confirmación a",
   "Your confirmation will be sent by email.": "Te enviaremos la confirmación por correo.",
   "If you don’t see it, check your Spam folder.": "Si no la ves, revisa tu carpeta de Spam.",
+  // [2026-12-24, Gerencia (Blanka)] Aviso de Spam: el voucher con los detalles del tour.
+  "We’ve emailed your voucher with all the tour details": "Te enviamos por correo el voucher con todos los detalles del tour",
+  "If you don’t see it in a few minutes,": "Si no lo ves en unos minutos,",
+  "check your SPAM / Junk folder": "revisa tu carpeta de SPAM / Correo no deseado",
+  "and mark it as “Not spam”.": "y márcalo como «No es spam».",
+  "Your voucher with all the tour details will be emailed to": "Te enviaremos por correo el voucher con todos los detalles del tour a",
+  "Your voucher with all the tour details will be emailed to you.": "Te enviaremos por correo el voucher con todos los detalles del tour.",
+  "If you don’t see it, check your SPAM / Junk folder.": "Si no lo ves, revisa tu carpeta de SPAM / Correo no deseado.",
   // [2026-12-05, Melvin] «Leer más» y «Compartir» salían en español en la versión en inglés.
   'Read more': 'Leer más',
   'Read less': 'Leer menos',
